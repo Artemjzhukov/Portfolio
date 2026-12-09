@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "subject_id": "social_studies",
+  "note": "Запись 2024 помечена unverified: рубрика data/criteria/social_studies/task_24.json в проекте — ПРИМЕР, а не официальные критерии ФИПИ. Поэтому в выдачу (retrieval) она НЕ попадает, пока не будет заменена официальной рубрикой и статус не изменится на official/internal.",
+  "years": [
+    {
+      "year": 2024,
+      "status": "unverified",
+      "citation": "data/criteria/social_studies/task_24.json (ПРИМЕР)",
+      "total_tasks": null,
+      "structure": {
+        "24": "essay_mini"
+      },
+      "note": "Пример; заменить официальной рубрикой ФИПИ перед продакшеном."
+    }
+  ]
+}

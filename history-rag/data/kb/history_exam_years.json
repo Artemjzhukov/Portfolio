@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "subject_id": "history",
+  "note": "Покрытие: 2015-2023 — часть 2 по спецификациям ФИПИ и критериям оценивания из демоверсий (63 номера, все типизированы; без типа — 0) и 2025 — частично (задания 18-21 по проектным рубрикам). total_tasks — общее число заданий КИМ по спецификации года; structure описывает ТОЛЬКО часть 2, часть 1 не покрыта. Задание-задача (2015: 38; 2016-2021: 23) сведена в cause_effect по решению D3=b: официальные критерии ФИПИ найдены в демоверсиях и тождественны критериям cause_effect 2022-2023. Статус internal: структура сверена со спецификациями ФИПИ, критерии оценивания — с демоверсиями (docs/kb_d3_criteria_sourcing.md), но официальный прогон рубрик не выполнен.",
+  "years": [
+    {
+      "year": 2015,
+      "status": "internal",
+      "citation": "corpus_raw/kb_sources/history/2015/pdf/ИС_СПЕЦИФ 2015.pdf, стр. 3 (номер и максимум задания 38); corpus_raw/kb_sources/history/2015/pdf/ИС_ДЕМО 2015.pdf, стр. 12-13 (критерии оценивания задания 38); docs/kb_task_type_taxonomy.md; docs/kb_d3_criteria_sourcing.md",
+      "total_tasks": 40,
+      "structure": {
+        "35": "source_attribution",
+        "36": "source_information_retrieval",
+        "37": "source_analysis",
+        "38": "cause_effect",
+        "39": "argumentation",
+        "40": "free_form_writing"
+      },
+      "note": "Часть 2: задания 35-40 (типизированы все 6). Задание 38 (задание-задача, «приведите три объяснения») - cause_effect по решению D3=b: официальные критерии ФИПИ найдены в демоверсии 2015 г. (стр. 12-13: уровни 3/2/1/0, максимум 3, открытый перечень «могут быть приведены другие объяснения») и тождественны критериям cause_effect 2022-2023 (2022: 17; 2023: 18). Merge выполнен по тождеству текста критериев, а не по коду умения 2.5: кодовый merge отвергнут, потому что захватывает и comparison. Разбор рубрики и источников - docs/kb_d3_criteria_sourcing.md. Задание 40 - исторический портрет, тип free_form_writing (D4)."
+    },
+    {
+      "year": 2016,
+      "status": "internal",
+      "citation": "corpus_raw/kb_sources/history/2016/pdf/ИС_СПЕЦИФ_2016.pdf, стр. 5 (номер и максимум задания 23); corpus_raw/kb_sources/history/2016/pdf/ИС_ДЕМО_2016.pdf, стр. 10 (критерии оценивания задания 23); docs/kb_task_type_taxonomy.md; docs/kb_d3_criteria_sourcing.md",
+      "total_tasks": 25,
+      "structure": {
+        "20": "source_attribution",
+        "21": "source_information_retrieval",
+        "22": "source_analysis",
+        "23": "cause_effect",
+        "24": "argumentation",
+        "25": "free_form_writing"
+      },
+      "note": "Часть 2: задания 20-25 (типизированы все 6). Задание 23 (задание-задача, «приведите три объяснения») - cause_effect по решению D3=b: официальные критерии ФИПИ найдены в демоверсии 2016 г. (стр. 10: уровни 3/2/1/0, максимум 3, открытый перечень «могут быть приведены другие объяснения») и тождественны критериям cause_effect 2022-2023 (2022: 17; 2023: 18). Merge выполнен по тождеству текста критериев, а не по коду умения 2.5: кодовый merge отвергнут, потому что захватывает и comparison. Разбор рубрики и источников - docs/kb_d3_criteria_sourcing.md. Задание 25 - историческое сочинение (три периода на выбор), тип free_form_writing (D4)."
+    },
+    {
+      "year": 2017,
+      "status": "internal",
+      "citation": "corpus_raw/kb_sources/history/2017/pdf/ИС_СПЕЦИФ_2017.pdf, стр. 5 (номер и максимум задания 23); corpus_raw/kb_sources/history/2017/pdf/ИС_ДЕМО_2017.pdf, стр. 11 (критерии оценивания задания 23); docs/kb_task_type_taxonomy.md; docs/kb_d3_criteria_sourcing.md",
+      "total_tasks": 25,
+      "structure": {
+        "20": "source_attribution",
+        "21": "source_information_retrieval",
+        "22": "source_analysis",
+        "23": "cause_effect",
+        "24": "argumentation",
+        "25": "free_form_writing"
+      },
+      "note": "Часть 2: задания 20-25 (типизированы все 6). Задание 23 (задание-задача, «приведите три объяснения») - cause_effect по решению D3=b: официальные критерии ФИПИ найдены в демоверсии 2017 г. (стр. 11: уровни 3/2/1/0, максимум 3, открытый перечень «могут быть приведены другие объяснения») и тождественны критериям cause_effect 2022-2023 (2022: 17; 2023: 18). Merge выполнен по тождеству текста критериев, а не по коду умения 2.5: кодовый merge отвергнут, потому что захватывает и comparison. Разбор рубрики и источников - docs/kb_d3_criteria_sourcing.md. Задание 25 - историческое сочинение (три периода на выбор), тип free_form_writing (D4)."
+    },
+    {
+      "year": 2018,
+      "status": "internal",
+      "citation": "corpus_raw/kb_sources/history/2018/pdf/ИС_ЕГЭ_СПЕЦИФ_2018.pdf, стр. 5 (номер и максимум задания 23); corpus_raw/kb_sources/history/2018/pdf/ИС_ЕГЭ_ДЕМО_2018.pdf, стр. 11 (критерии оценивания задания 23); docs/kb_task_type_taxonomy.md; docs/kb_d3_criteria_sourcing.md",
+      "total_tasks": 25,
+      "structure": {
+        "20": "source_attribution",
+        "21": "source_information_retrieval",
+        "22": "source_analysis",
+        "23": "cause_effect",
+        "24": "argumentation",
+        "25": "free_form_writing"
+      },
+      "note": "Часть 2: задания 20-25 (типизированы все 6). Задание 23 (задание-задача, «приведите три объяснения») - cause_effect по решению D3=b: официальные критерии ФИПИ найдены в демоверсии 2018 г. (стр. 11: уровни 3/2/1/0, максимум 3, открытый перечень «могут быть приведены другие объяснения») и тождественны критериям cause_effect 2022-2023 (2022: 17; 2023: 18). Merge выполнен по тождеству текста критериев, а не по коду умения 2.5: кодовый merge отвергнут, потому что захватывает и comparison. Разбор рубрики и источников - docs/kb_d3_criteria_sourcing.md. Задание 25 - историческое сочинение (три периода на выбор), тип free_form_writing (D4)."
+    },
+    {
+      "year": 2019,
+      "status": "internal",
+      "citation": "corpus_raw/kb_sources/history/2019/pdf/ИС_СПЕЦИФ_2019.pdf, стр. 5 (номер и максимум задания 23); corpus_raw/kb_sources/history/2019/pdf/ИС_ДЕМО_2019.pdf, стр. 11 (критерии оценивания задания 23); docs/kb_task_type_taxonomy.md; docs/kb_d3_criteria_sourcing.md",
+      "total_tasks": 25,
+      "structure": {
+        "20": "source_attribution",
+        "21": "source_information_retrieval",
+        "22": "source_analysis",
+        "23": "cause_effect",
+        "24": "argumentation",
+        "25": "free_form_writing"
+      },
+      "note": "Часть 2: задания 20-25 (типизированы все 6). Задание 23 (задание-задача, «приведите три объяснения») - cause_effect по решению D3=b: официальные критерии ФИПИ найдены в демоверсии 2019 г. (стр. 11: уровни 3/2/1/0, максимум 3, открытый перечень «могут быть приведены другие объяснения») и тождественны критериям cause_effect 2022-2023 (2022: 17; 2023: 18). Merge выполнен по тождеству текста критериев, а не по коду умения 2.5: кодовый merge отвергнут, потому что захватывает и comparison. Разбор рубрики и источников - docs/kb_d3_criteria_sourcing.md. Задание 25 - историческое сочинение (три периода на выбор), тип free_form_writing (D4)."
+    },
+    {
+      "year": 2020,
+      "status": "internal",
+      "citation": "corpus_raw/kb_sources/history/2020/pdf/ИС-11 ЕГЭ 2020 СПЕЦ.pdf, стр. 5 (номер и максимум задания 23); corpus_raw/kb_sources/history/2020/pdf/ИС-11 ЕГЭ 2020 ДЕМО.pdf, стр. 11 (критерии оценивания задания 23); docs/kb_task_type_taxonomy.md; docs/kb_d3_criteria_sourcing.md",
+      "total_tasks": 25,
+      "structure": {
+        "20": "source_attribution",
+        "21": "source_information_retrieval",
+        "22": "source_analysis",
+        "23": "cause_effect",
+        "24": "argumentation",
+        "25": "free_form_writing"
+      },
+      "note": "Часть 2: задания 20-25 (типизированы все 6). Задание 23 (задание-задача, «назовите любые три причины») - cause_effect по решению D3=b: официальные критерии ФИПИ найдены в демоверсии 2020 г. (стр. 11: уровни 3/2/1/0, максимум 3, открытый перечень «могут быть названы другие причины») и тождественны критериям cause_effect 2022-2023 (2022: 17; 2023: 18). Merge выполнен по тождеству текста критериев, а не по коду умения 2.5: кодовый merge отвергнут, потому что захватывает и comparison. Разбор рубрики и источников - docs/kb_d3_criteria_sourcing.md. Задание 25 - историческое сочинение (период/процесс на выбор), тип free_form_writing (D4)."
+    },
+    {
+      "year": 2021,
+      "status": "internal",
+      "citation": "corpus_raw/kb_sources/history/2021/pdf/ИС-11 ЕГЭ 2021 СПЕЦ.pdf, стр. 5 (номер и максимум задания 23); corpus_raw/kb_sources/history/2021/pdf/ИС-11 ЕГЭ 2021 ДЕМО.pdf, стр. 12 (критерии оценивания задания 23); docs/kb_task_type_taxonomy.md; docs/kb_d3_criteria_sourcing.md",
+      "total_tasks": 25,
+      "structure": {
+        "20": "source_attribution",
+        "21": "source_information_retrieval",
+        "22": "source_analysis",
+        "23": "cause_effect",
+        "24": "argumentation",
+        "25": "free_form_writing"
+      },
+      "note": "Часть 2: задания 20-25 (типизированы все 6). Задание 23 (задание-задача, «назовите любые три причины») - cause_effect по решению D3=b: официальные критерии ФИПИ найдены в демоверсии 2021 г. (стр. 12: уровни 3/2/1/0, максимум 3, открытый перечень «могут быть названы другие причины») и тождественны критериям cause_effect 2022-2023 (2022: 17; 2023: 18). Merge выполнен по тождеству текста критериев, а не по коду умения 2.5: кодовый merge отвергнут, потому что захватывает и comparison. Разбор рубрики и источников - docs/kb_d3_criteria_sourcing.md. Задание 25 - историческое сочинение (период/процесс или личность на выбор), тип free_form_writing (D4)."
+    },
+    {
+      "year": 2022,
+      "status": "internal",
+      "citation": "corpus_raw/kb_sources/history/2022/pdf/ИС-11 ЕГЭ 2022 СПЕЦ.pdf; docs/kb_task_type_taxonomy.md",
+      "total_tasks": 19,
+      "structure": {
+        "12": "source_attribution",
+        "13": "source_information_retrieval",
+        "14": "image_analysis",
+        "15": "image_analysis",
+        "16": "source_analysis",
+        "17": "cause_effect",
+        "18": "concept_and_fact",
+        "19": "argumentation"
+      },
+      "note": "Часть 2: задания 12-19 (типизированы все 8). Задание 16 (работа с двумя письменными источниками по теме ВОВ: атрибуция, контекст, извлечение - коды 2.1 + 2.2) сведено в source_analysis по решению D2: отдельного тематического типа нет, тема ВОВ фиксируется здесь. Заданий без типа в этом году нет."
+    },
+    {
+      "year": 2023,
+      "status": "internal",
+      "citation": "corpus_raw/kb_sources/history/2023/pdf/ИС-11 ЕГЭ 2023 СПЕЦ.pdf; docs/kb_task_type_taxonomy.md",
+      "total_tasks": 21,
+      "structure": {
+        "13": "source_attribution",
+        "14": "source_information_retrieval",
+        "15": "image_analysis",
+        "16": "image_analysis",
+        "17": "source_analysis",
+        "18": "cause_effect",
+        "19": "concept_and_fact",
+        "20": "comparison",
+        "21": "argumentation"
+      },
+      "note": "Часть 2: задания 13-21 (типизированы все 9). Задание 17 (работа с двумя письменными источниками по теме ВОВ: атрибуция, контекст, извлечение - коды 2.1 + 2.2) сведено в source_analysis по решению D2: отдельного тематического типа нет, тема ВОВ фиксируется здесь. Заданий без типа в этом году нет."
+    },
+    {
+      "year": 2025,
+      "status": "internal",
+      "citation": "data/criteria/history/task_18_2025.json; data/criteria/history/task_19_2025.json; data/criteria/history/task_20_2025.json; data/criteria/history/task_21_2025.json",
+      "total_tasks": null,
+      "structure": {
+        "18": "cause_effect",
+        "19": "concept_and_fact",
+        "20": "comparison",
+        "21": "argumentation"
+      },
+      "note": "Маппинг номер->тип выведен из поля note в проектных рубриках 2025."
+    }
+  ]
+}

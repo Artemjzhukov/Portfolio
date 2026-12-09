@@ -30,6 +30,7 @@ from app.schemas import (
 )
 from app.services.answer_keys import AnswerKeyStore, resolve_answer_key
 from app.services.checker_ege import EGEEvaluator
+from app.services.knowledge_base import AssessmentKnowledgeBase
 from app.services.llm import OpenAIJSONClient
 from app.services.ocr import ExtractionService
 from app.services.pipeline import AssessmentPipeline
@@ -57,6 +58,7 @@ def _build_pipeline() -> AssessmentPipeline:
         ege_evaluator=EGEEvaluator(llm=llm, settings=settings, factcheck=FactChecker(retriever)),
         retriever=retriever,
         key_store=AnswerKeyStore(settings),
+        knowledge_base=AssessmentKnowledgeBase(settings.knowledge_base_dir),
     )
 
 

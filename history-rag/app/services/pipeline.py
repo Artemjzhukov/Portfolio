@@ -14,6 +14,7 @@ from app.schemas import (
 from app.services.answer_keys import AnswerKeyStore, resolve_answer_key
 from app.services.checker_ege import EGEEvaluator
 from app.services.checker_test import answers_match, check_standard_test
+from app.services.knowledge_base import AssessmentKnowledgeBase
 from app.services.ocr import ExtractionService
 from app.services.rag import TheoryRetriever
 
@@ -149,11 +150,13 @@ class AssessmentPipeline:
         ege_evaluator: EGEEvaluator,
         retriever: TheoryRetriever,
         key_store: AnswerKeyStore | None = None,
+        knowledge_base: AssessmentKnowledgeBase | None = None,
     ) -> None:
         self.extraction = extraction
         self.ege = ege_evaluator
         self.retriever = retriever
         self.key_store = key_store
+        self.knowledge_base = knowledge_base
 
     def run(
         self,
@@ -253,6 +256,19 @@ class AssessmentPipeline:
                 warnings.append(
                     f"Рубрики года '{payload.year_variant}' не найдены — оценка по "
                     f"имеющимся вариантам ({', '.join(sorted(years))}). Сверьте год варианта."
+                )
+        if self.knowledge_base is not None:
+            try:
+                kb_year: int | None = int(str(payload.year_variant).strip())
+            except (TypeError, ValueError):
+                kb_year = None
+            if kb_year is not None and not self.knowledge_base.is_year_verified(
+                payload.subject_id, kb_year
+            ):
+                warnings.append(
+                    f"Год варианта '{payload.year_variant}' не верифицирован в базе знаний "
+                    f"({payload.subject_id}): рубрика могла измениться между годами. "
+                    f"Сверьте год с ФИПИ; оценка выполнена по имеющимся рубрикам."
                 )
         answer_key = effective_key
         segments = {s.task_number: s for s in extracted.segments if s.task_number is not None}

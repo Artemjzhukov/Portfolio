@@ -51,6 +51,7 @@ class Settings(BaseSettings):
     criteria_dir: Path = Path("data/criteria")
     answer_keys_dir: Path = Path("data/answer_keys")  # эталоны: {subject_id}.json
     materials_dir: Path = Path("data/materials")  # материалы тем учителя: {subject_id}.json
+    knowledge_base_dir: Path = Path("data/kb")  # база знаний: формат КИМ по годам, типы заданий
 
     # --- RAG-рекомендации ---
     rag_top_k: int = 5

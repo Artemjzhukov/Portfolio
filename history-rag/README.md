@@ -1,5 +1,15 @@
 # Local Knowledge Assistant (RAG) — Design Notes
 
+## Оценка ЕГЭ: Assessment Knowledge Base
+Скоринг работ (0/1/2/3) — в `TaskRubric` (`data/criteria/{subject}/task_{N}_{год}.json`,
+дискретные ступени `deduction_ladder`). Знание о формате экзамена по годам
+(типы заданий, структура КИМ, изменения формата) — отдельные реестры
+`data/kb/{subject}_{task_types,exam_years,format_changes}.json`, код —
+`app/kb_schemas.py` + `app/services/knowledge_base.py`. Полный дизайн:
+[`docs/assessment_knowledge_base.md`](docs/assessment_knowledge_base.md),
+решение — [`docs/adr/0001-assessment-kb.md`](docs/adr/0001-assessment-kb.md).
+Неверифицированные записи (`status=unverified`) в выдачу не попадают.
+
 ## Status
 In progress. Current corpus: 5000 documents, 15000 pages, Russian.
 

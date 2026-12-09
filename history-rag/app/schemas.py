@@ -174,6 +174,25 @@ class RubricCriterion(BaseModel):
         default_factory=list,
         description="Темы для фактчек-запроса в Qdrant, если балл снижен.",
     )
+    # --- Расширение Assessment Knowledge Base (обратносовместимо, все поля опциональны) ---
+    common_mistakes: list[str] = Field(
+        default_factory=list,
+        description="Частые ошибки на этой ступени — основа шаблона обратной связи и приоритета повторения.",
+    )
+    feedback_priority: Optional[int] = Field(
+        default=None, ge=1, le=3,
+        description="Приоритет акцента в обратной связи: 1 = критично, 3 = второстепенно. "
+        "None = не задан (приоритет повторения не выводится).",
+    )
+    repetition_type: Optional[Literal["understanding", "drill", "error_analysis"]] = Field(
+        default=None,
+        description="Рекомендованный тип повторения при потере балла на этой ступени.",
+    )
+    citation: str = Field(
+        default="",
+        description="Источник критерия (URL/документ ФИПИ или путь в проекте). "
+        "Пусто = критерий не верифицирован по официальному источнику.",
+    )
 
     @model_validator(mode="after")
     def ladder_matches_max(self) -> "RubricCriterion":
