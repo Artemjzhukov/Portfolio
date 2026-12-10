@@ -255,12 +255,26 @@ class TestEGEEvaluator:
         assert result.earned(rubric) == 2  # K1=1 (медиана [2,1,0]) + K2=1
         assert len(evaluator.llm.calls) == 3
 
-    def test_social_studies_rubric_valid(self, settings):
-        """Вторая предметная рубрика проходит те же инварианты Pydantic."""
+    def test_social_studies_essay_example_not_served_as_task_24(self, settings):
+        """Рубрика-пример эссе лежит вне загружаемого namespace (решение D4).
+
+        ``load_rubrics`` видит только ``task_*.json`` в корне папки предмета, поэтому
+        эссе-рубрика (K1–K4) больше не может оценить задание 24 — план 2022–2025.
+        """
+        from pathlib import Path
+
         evaluator = EGEEvaluator(llm=FakeLLM(), settings=settings)
-        rubrics = evaluator.load_rubrics("social_studies")
-        assert 24 in rubrics
-        assert rubrics[24].max_points == 6
+        assert 24 not in evaluator.load_rubrics("social_studies", "2024")
+
+        example = (
+            Path(settings.criteria_dir) / "social_studies" / "examples"
+            / "essay_mini_2015_2021.json"
+        )
+        rubric = TaskRubric.model_validate_json(example.read_text(encoding="utf-8"))
+        assert rubric.task_number == 29  # 2016–2021; в 2015 г. это задание 36
+        assert rubric.year_variant == "2016-2021"
+        assert [c.criterion_id for c in rubric.criteria] == ["K1", "K2", "K3", "K4"]
+        assert rubric.max_points == 6
 
 
 class TestPipelineEGE:
@@ -270,6 +284,38 @@ class TestPipelineEGE:
             ege_evaluator=EGEEvaluator(llm=fake_llm, settings=settings),
             retriever=TheoryRetriever(settings),
         )
+
+    def test_social_studies_without_rubrics_warns_not_crashes(self, settings):
+        """У обществознания нет ни одной рубрики -> предупреждение, а не 500.
+
+        До D4 задание 24 оценивалось эссе-рубрикой K1–K4 (подмена задания);
+        теперь честная деградация: задания не оцениваются, причина в warnings.
+        """
+        from app.schemas import ExtractedSubmission, OCRSegment, SubmissionInput
+
+        pipeline = self._pipeline(settings, FakeLLM())
+        extracted = ExtractedSubmission(
+            source_type="plain_text",
+            segments=[OCRSegment(task_number=24, text="план ответа")],
+        )
+
+        class FixedExtraction:
+            def extract(self, *, file_bytes, file_name):
+                return extracted
+
+        pipeline.extraction = FixedExtraction()
+        payload = SubmissionInput(**ege_payload())
+        payload.subject_id = "social_studies"
+        result = pipeline.run(payload, b"x", "work.txt")
+
+        assert any("не найдено ни одной рубрики" in w for w in result.warnings)
+        assert len(result.task_breakdown) == 1
+        task24 = result.task_breakdown[0]
+        assert task24.task_number == 24
+        assert task24.earned_points == 0
+        assert task24.needs_human_review is True
+        assert "Нет ни ключа, ни рубрики" in task24.deduction_reason
+        assert result.needs_human_review  # ручная проверка, а не выдуманные баллы
 
     def test_rubric_and_key_tasks_combined(self, settings, tmp_path):
         from app.schemas import ExtractedSubmission, OCRSegment, SubmissionInput

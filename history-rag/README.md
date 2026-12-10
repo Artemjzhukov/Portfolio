@@ -245,10 +245,13 @@ GET  /results/{job_id}                  # {"status": "queued|running|done|error"
 `sum(criteria.max_points) == max_points`, у каждого критерия ровно одна
 ступень с `points == max_points` и одна с `points == 0`, уникальные `K*`-ID.
 
-В комплекте: `history/task_19.json`, `social_studies/task_24.json` — рабочие
-примеры; `history/task_18.json` (аргументация), `task_20.json` (анализ
-ситуации), `task_21.json` (сравнение) — **шаблоны** (`"year_variant": "TEMPLATE"`,
-пометка в `note`): сверьте ступени с официальной рубрикой ФИПИ нужного года.
+В комплекте: `history/task_18_2025.json` … `task_21_2025.json` — рабочие рубрики
+2025 г. (аргументация, причинно-следственные связи, анализ ситуации, сравнение).
+`social_studies/examples/essay_mini_2015_2021.json` — **пример** мини-сочинения
+2016–2021 гг.: он не ФИПИ, лежит вне шаблона `task_*.json` и поэтому в
+`load_rubrics` не попадает. Официальной рубрики задания 24 (план, критерии
+24.1/24.2) в комплекте нет намеренно — см. `docs/kb_social_studies_task_type_taxonomy.md`,
+решение D4.
 
 **Как добавить задание 22–27** (скопируйте и заполните):
 

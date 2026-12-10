@@ -107,10 +107,50 @@ class TestProductionRegistries:
         assert kb.resolve_task_type("history", 2015, 41) is None
 
     def test_social_unverified_excluded(self):
-        """task_24.json помечен ПРИМЕР -> unverified -> в выдачу не идёт."""
+        """Год 2024 помечен unverified -> в выдачу не идёт (официальной рубрики нет)."""
         kb = AssessmentKnowledgeBase(KB_DIR)
         assert kb.resolve_task_type("social_studies", 2024, 24) is None
         assert kb.is_year_verified("social_studies", 2024) is False
+
+    def test_social_2024_task_24_is_response_plan(self):
+        """D4: истина — спецификация (2024, стр. 4), задание 24 — план, а не эссе.
+
+        Тип фиксируется даже при статусе unverified: иначе после подтверждения
+        рубрики KB начала бы отдавать essay_mini для задания-плана.
+        """
+        years = ExamYearRegistry.model_validate_json(
+            (KB_DIR / "social_studies_exam_years.json").read_text(encoding="utf-8"))
+        y2024 = years.get(2024)
+        assert y2024 is not None
+        assert y2024.structure[24] == "response_plan"
+        assert y2024.status == "unverified"
+        assert y2024.citation.strip()
+
+    def test_social_response_plan_registered(self):
+        """type_id из structure обязан существовать в реестре типов."""
+        kb = AssessmentKnowledgeBase(KB_DIR)
+        tt = kb.task_type("social_studies", "response_plan")
+        assert tt is not None and tt.name_ru
+
+    @pytest.mark.parametrize("subject", ["history", "social_studies"])
+    def test_structure_type_ids_registered_for_every_year(self, subject):
+        """Все type_id в structure существуют в реестре — включая unverified годы.
+
+        ``_validate_structure_refs`` пропускает черновики, поэтому «висячий»
+        type_id в unverified-годе прошёл бы молча и выстрелил при смене статуса.
+        """
+        types = TaskTypeRegistry.model_validate_json(
+            (KB_DIR / f"{subject}_task_types.json").read_text(encoding="utf-8"))
+        years = ExamYearRegistry.model_validate_json(
+            (KB_DIR / f"{subject}_exam_years.json").read_text(encoding="utf-8"))
+        known = types.type_ids()
+        dangling = {
+            f"{y.year}:{number}": type_id
+            for y in years.years
+            for number, type_id in y.structure.items()
+            if type_id not in known
+        }
+        assert dangling == {}
 
     def test_task_type_lookup(self):
         kb = AssessmentKnowledgeBase(KB_DIR)
