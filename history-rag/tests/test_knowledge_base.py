@@ -132,6 +132,42 @@ class TestProductionRegistries:
         tt = kb.task_type("social_studies", "response_plan")
         assert tt is not None and tt.name_ru
 
+    def test_social_2024_task_25_is_report_questions(self):
+        """D3: задание 25 (2022–2025) — вопросы к докладу, а не эссе.
+
+        Номер 25 переиспользован: в 2016–2021 это было раскрытие смысла
+        понятия. Если бы 25 остался ``essay_mini`` (или его вариантом), KB
+        после подтверждения рубрики отдавала бы для 25 критерии К1–К4.
+        """
+        years = ExamYearRegistry.model_validate_json(
+            (KB_DIR / "social_studies_exam_years.json").read_text(encoding="utf-8"))
+        y2024 = years.get(2024)
+        assert y2024 is not None
+        assert y2024.structure[25] == "report_questions"
+        assert y2024.structure[24] == "response_plan"
+        assert y2024.status == "unverified"
+        assert "25" in y2024.citation
+        assert "essay_mini" not in y2024.structure.values()
+
+    def test_social_report_questions_registered(self):
+        """Тип 25 заведён с критериями 2023–2025 и не выдан за эссе."""
+        kb = AssessmentKnowledgeBase(KB_DIR)
+        tt = kb.task_type("social_studies", "report_questions")
+        assert tt is not None and tt.name_ru
+        assert "25.1" in tt.description_ru and "25.3" in tt.description_ru
+
+    def test_social_essay_does_not_own_number_25(self):
+        """Переиспользование номера 25 зафиксировано в описании essay_mini.
+
+        Иначе при следующем чтении реестра легко снова решить, что 25 —
+        «наследник эссе»: рубрики у них разные (К1–К4 против 25.1–25.3).
+        """
+        kb = AssessmentKnowledgeBase(KB_DIR)
+        tt = kb.task_type("social_studies", "essay_mini")
+        assert tt is not None
+        assert "переиспользован" in tt.description_ru
+        assert "report_questions" in tt.description_ru
+
     @pytest.mark.parametrize("subject", ["history", "social_studies"])
     def test_structure_type_ids_registered_for_every_year(self, subject):
         """Все type_id в structure существуют в реестре — включая unverified годы.
