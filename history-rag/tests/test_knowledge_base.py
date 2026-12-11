@@ -18,6 +18,7 @@ from app.kb_schemas import (
     ExamYearRegistry,
     FormatChange,
     FormatChangeRegistry,
+    TaskType,
     TaskTypeRegistry,
 )
 from app.services.knowledge_base import AssessmentKnowledgeBase, KnowledgeBaseError
@@ -71,6 +72,19 @@ class TestSchemas:
         }))
         assert reg.get(2025).structure == {18: "cause_effect"}
 
+    def test_task_type_has_exactly_three_fields(self):
+        """Тип задания — только type_id / name_ru / description_ru, лишние поля запрещены.
+
+        Решение D2 (вариант (г)) опирается на это: смена контекста плана живёт
+        в описании типа, а не в новом поле вроде ``variant``.
+        """
+        assert set(TaskType.model_fields) == {"type_id", "name_ru", "description_ru"}
+        assert TaskType.model_config["extra"] == "forbid"
+
+    def test_task_type_rejects_variant_field(self):
+        with pytest.raises(ValidationError, match="variant"):
+            TaskType(type_id="response_plan", name_ru="Сложный план", variant="report_plan")
+
 
 # ---------------------------------------------------------------------------
 # Production-данные из data/kb
@@ -86,6 +100,13 @@ class TestProductionRegistries:
             (KB_DIR / f"{subject}_exam_years.json").read_text(encoding="utf-8"))
         FormatChangeRegistry.model_validate_json(
             (KB_DIR / f"{subject}_format_changes.json").read_text(encoding="utf-8"))
+
+    @pytest.mark.parametrize("subject", ["history", "social_studies"])
+    def test_task_types_have_only_schema_fields(self, subject):
+        """В данных нет полей сверх схемы (D2: у типа нет ``variant``)."""
+        raw = json.loads((KB_DIR / f"{subject}_task_types.json").read_text(encoding="utf-8"))
+        for entry in raw["task_types"]:
+            assert set(entry) == {"type_id", "name_ru", "description_ru"}, entry.get("type_id")
 
     def test_resolve_history_2025(self):
         kb = AssessmentKnowledgeBase(KB_DIR)
