@@ -665,11 +665,13 @@ K1–K4 (`Смысл высказывания раскрыт`, `Характер
 25.3 — 3, ДЕМО 2024, стр. 17), причём рубрика 25 — с вариантом по годам (2022 против 2023–2025).
 
 Регрессии закреплены тестами
-`tests/test_knowledge_base.py::test_social_2024_task_25_is_report_questions` (в 2024 г. 25 —
-это `report_questions`, и в структуре нет `essay_mini`),
-`test_social_report_questions_registered` (тип заведён вместе с критериями 25.1–25.3),
-`test_social_essay_does_not_own_number_25` (эссе не забирает номер 25 обратно) и общий инвариант
-`test_structure_type_ids_registered_for_every_year`.
+`tests/test_knowledge_base.py::test_social_2024_task_25_is_report_questions` (в 2024 г. структура
+целиком равна `{24: response_plan, 25: report_questions}`),
+`test_social_report_questions_registered` (набор типов, реально использованных в `structure`,
+равен `{response_plan, report_questions}`, а `essay_mini` зарегистрирован и не привязан ни к
+одному номеру), `test_social_essay_does_not_own_number_25` (номер 25 во всех годах реестра ведёт
+только в `report_questions`; проверка падает, если номер 25 не типизирован вовсе) и общий
+инвариант `test_structure_type_ids_registered_for_every_year`.
 
 ### D4. Конфликт `exam_years["24"] = "essay_mini"` с `task_24.json` (решено: вариант A)
 
