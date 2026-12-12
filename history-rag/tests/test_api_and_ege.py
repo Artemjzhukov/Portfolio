@@ -1,6 +1,7 @@
 """Тесты ЕГЭ-оценщика (LLM замокан) и API-эндпоинтов."""
 
 import base64
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -255,16 +256,21 @@ class TestEGEEvaluator:
         assert result.earned(rubric) == 2  # K1=1 (медиана [2,1,0]) + K2=1
         assert len(evaluator.llm.calls) == 3
 
-    def test_social_studies_essay_example_not_served_as_task_24(self, settings):
-        """Рубрика-пример эссе лежит вне загружаемого namespace (решение D4).
+    def test_social_studies_task_24_is_plan_not_essay(self, settings):
+        """Задание 24 обслуживает рубрика плана, а эссе остаётся вне namespace (D4).
 
-        ``load_rubrics`` видит только ``task_*.json`` в корне папки предмета, поэтому
-        эссе-рубрика (K1–K4) больше не может оценить задание 24 — план 2022–2025.
+        После появления ``task_24_2024.json`` задание 24 загружается, но это
+        рубрика сложного плана (24.1/24.2 → K1/K2, 4 балла). Эссе-рубрика
+        (K1–K4, 6 баллов) по-прежнему лежит в ``examples/`` и не может
+        подменить задание 24 — исходный смысл теста сохранён.
         """
-        from pathlib import Path
-
         evaluator = EGEEvaluator(llm=FakeLLM(), settings=settings)
-        assert 24 not in evaluator.load_rubrics("social_studies", "2024")
+        rubrics = evaluator.load_rubrics("social_studies", "2024")
+        assert 24 in rubrics
+        plan = rubrics[24]
+        assert [c.criterion_id for c in plan.criteria] == ["K1", "K2"]
+        assert plan.max_points == 4
+        assert plan.year_variant == "2024"
 
         example = (
             Path(settings.criteria_dir) / "social_studies" / "examples"
@@ -277,6 +283,76 @@ class TestEGEEvaluator:
         assert rubric.max_points == 6
 
 
+class TestSocialStudiesTask24Rubric:
+    """Рубрика задания 24 (сложный план) из ДЕМО 2024: 24.1 → K1, 24.2 → K2."""
+
+    RUBRIC_PATH = Path("data/criteria/social_studies/task_24_2024.json")
+
+    @pytest.fixture
+    def rubric(self) -> TaskRubric:
+        return TaskRubric.model_validate_json(self.RUBRIC_PATH.read_text(encoding="utf-8"))
+
+    def test_identity_matches_file_name(self, rubric):
+        """Папка, номер и год внутри файла должны совпасть с именем файла.
+
+        ``load_rubrics`` сверяет именно это и падает при расхождении, поэтому
+        инвариант проверяется отдельно от загрузчика.
+        """
+        assert rubric.subject_id == "social_studies"
+        assert rubric.task_number == 24
+        assert rubric.year_variant == "2024"
+        assert rubric.part == 2
+        assert rubric.max_points == 4
+        assert self.RUBRIC_PATH.name == f"task_{rubric.task_number}_{rubric.year_variant}.json"
+
+    def test_official_codes_kept_in_titles(self, rubric):
+        """Схема допускает только ``K<цифры>``, поэтому код ФИПИ обязан остаться в title_ru."""
+        assert [c.criterion_id for c in rubric.criteria] == ["K1", "K2"]
+        assert "24.1" in rubric.criteria[0].title_ru
+        assert "24.2" in rubric.criteria[1].title_ru
+
+    def test_points_match_specification_2024(self, rubric):
+        assert {c.criterion_id: c.max_points for c in rubric.criteria} == {"K1": 3, "K2": 1}
+
+    def test_ladders_match_demo(self, rubric):
+        k1, k2 = rubric.criteria
+        assert sorted((s.points for s in k1.deduction_ladder), reverse=True) == [3, 2, 1, 0]
+        assert sorted((s.points for s in k2.deduction_ladder), reverse=True) == [1, 0]
+        zero = next(s for s in k1.deduction_ladder if s.points == 0)
+        assert "не является сложным планом" in zero.condition_ru
+
+    def test_two_point_rung_keeps_both_alternatives_verbatim(self, rubric):
+        """У 2 баллов в ДЕМО два альтернативных условия — оба обязаны сохраниться."""
+        two = next(s for s in rubric.criteria[0].deduction_ladder if s.points == 2)
+        assert "ИЛИ" in two.condition_ru
+        assert two.condition_ru.count("возможны только два подпункта") == 2
+
+    def test_dependency_rule_reaches_the_prompt(self, rubric):
+        """Правило «24.2 = 1 только при 24.1 = 3» должно быть видно оценщику.
+
+        ``_build_user_prompt`` читает только title_ru, description_ru и ступени,
+        поэтому правило обязано жить в description_ru, а не в note.
+        """
+        k2 = rubric.criteria[1]
+        assert (
+            "1 балл по критерию 24.2 может быть выставлен только в случае, "
+            "если по критерию 24.1 выставлено 3 балла" in k2.description_ru
+        )
+        prompt_visible = k2.title_ru + k2.description_ru + k2.ladder_text()
+        assert "24.1" in prompt_visible
+
+    def test_note_declares_missing_guard(self, rubric):
+        """Рубрика не должна выглядеть полной: детерминированной защиты нет (D6)."""
+        assert rubric.note
+        assert "D6" in rubric.note
+        assert "детерминированной защиты" in rubric.note
+
+    def test_citations_point_to_demo_pages(self, rubric):
+        k1, k2 = rubric.criteria
+        assert "2024" in k1.citation and "с. 15–16" in k1.citation
+        assert "2024" in k2.citation and "с. 16" in k2.citation
+
+
 class TestPipelineEGE:
     def _pipeline(self, settings, fake_llm):
         return AssessmentPipeline(
@@ -285,13 +361,18 @@ class TestPipelineEGE:
             retriever=TheoryRetriever(settings),
         )
 
-    def test_social_studies_without_rubrics_warns_not_crashes(self, settings):
-        """У обществознания нет ни одной рубрики -> предупреждение, а не 500.
+    def test_subject_without_rubrics_warns_not_crashes(self, settings, tmp_path):
+        """Предмет без единой рубрики -> предупреждение, а не 500.
 
-        До D4 задание 24 оценивалось эссе-рубрикой K1–K4 (подмена задания);
-        теперь честная деградация: задания не оцениваются, причина в warnings.
+        Папка рубрик изолирована в ``tmp_path``: контракт деградации не должен
+        зависеть от того, какие рубрики уже лежат в KB (``social_studies``
+        получил рубрику 24, поэтому боевой ``criteria_dir`` для этого теста
+        непригоден).
         """
         from app.schemas import ExtractedSubmission, OCRSegment, SubmissionInput
+
+        settings.criteria_dir = tmp_path / "criteria"
+        (settings.criteria_dir / "social_studies").mkdir(parents=True)
 
         pipeline = self._pipeline(settings, FakeLLM())
         extracted = ExtractedSubmission(
