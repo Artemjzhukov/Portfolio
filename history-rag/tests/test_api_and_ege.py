@@ -341,11 +341,18 @@ class TestSocialStudiesTask24Rubric:
         prompt_visible = k2.title_ru + k2.description_ru + k2.ladder_text()
         assert "24.1" in prompt_visible
 
-    def test_note_declares_missing_guard(self, rubric):
-        """Рубрика не должна выглядеть полной: детерминированной защиты нет (D6)."""
+    def test_note_points_to_enforcing_code(self, rubric):
+        """Заметка должна указывать на реальную защиту, а не обещать её.
+
+        До реализации D6 здесь фиксировалось отсутствие защиты; теперь заметка
+        обязана называть модуль, который правило применяет, и не может врать
+        про «пригодность» — статус 2024 остаётся unverified до акта приёмки.
+        """
         assert rubric.note
         assert "D6" in rubric.note
-        assert "детерминированной защиты" in rubric.note
+        assert "app/rules.py" in rubric.note
+        assert "unverified" in rubric.note
+        assert "детерминированной защиты" not in rubric.note
 
     def test_citations_point_to_demo_pages(self, rubric):
         k1, k2 = rubric.criteria
@@ -969,3 +976,181 @@ class TestAPI:
             subject_id="history", student_id="s1", answer_key={"1": "3"},
         ))
         assert JobStore(settings.jobs_db_path).get_result_record(resp.json()["job_id"]) is None
+
+
+class TestCrossCriterionRules:
+    """D6, вариант (б1): межкритериальные правила ФИПИ детерминированы кодом.
+
+    Правило «1 балл по 24.2 может быть выставлен только при 24.1 = 3» задано
+    таблицей в ``app/rules.py``: схема (``app/schemas.py``) остаётся неизменной
+    с D1, а текст правила — в ``description_ru`` затронутого критерия, потому
+    что ``note`` до промпта не доходит.
+    """
+
+    ANSWER = (
+        "1. Понятие брака.\n"
+        "2. Условия заключения брака: а) взаимное согласие; б) брачный возраст.\n"
+        "3. Обстоятельства, препятствующие заключению брака.\n"
+    )
+
+    def _rubric(self, settings):
+        return EGEEvaluator(llm=FakeLLM(), settings=settings).load_rubrics(
+            "social_studies", "2024"
+        )[24]
+
+    @staticmethod
+    def _verdict(k1_points: int, k2_points: int) -> dict:
+        return {
+            "criteria_evaluations": [
+                {
+                    "criterion_id": "K1",
+                    "earned_points": k1_points,
+                    "quote_from_answer": "3. Обстоятельства, препятствующие заключению брака.",
+                    "deduction_reason_ru": (
+                        "" if k1_points == 3 else "Третий пункт не детализирован в подпунктах."
+                    ),
+                },
+                {
+                    "criterion_id": "K2",
+                    "earned_points": k2_points,
+                    "quote_from_answer": "",
+                    "deduction_reason_ru": "",
+                },
+            ],
+            "uncovered_answer_fragments": [],
+            "review_reasons_ru": [],
+        }
+
+    def test_rule_zeroes_dependent_criterion(self, settings):
+        """24.1 = 2 и 24.2 = 1 -> итог 2, а не 3 (ДЕМО 2024, PDF с. 16, п. 2)."""
+        rubric = self._rubric(settings)
+        result = EGEEvaluator(
+            llm=FakeLLM([self._verdict(2, 1)]), settings=settings
+        ).evaluate_task(rubric, self.ANSWER)
+
+        by_id = {e.criterion_id: e for e in result.criteria_evaluations}
+        assert by_id["K1"].earned_points == 2
+        assert by_id["K2"].earned_points == 0
+        assert result.earned(rubric) == 2
+        assert result.needs_human_review is True
+        assert any("24.2" in r and "24.1" in r for r in result.review_reasons_ru)
+
+    def test_zeroed_verdict_passes_validation(self, settings):
+        """Обнулённый вердикт проходит ``validate_evaluation`` — инвариант не ослаблен.
+
+        Цитата наследуется у критерия-условия: раз 24.1 снижен, цитата у него
+        есть по тем же правилам, поэтому пустой ``quote_from_answer`` при
+        снижении не появляется.
+        """
+        from app.schemas import validate_evaluation
+
+        rubric = self._rubric(settings)
+        result = EGEEvaluator(
+            llm=FakeLLM([self._verdict(1, 1)]), settings=settings
+        ).evaluate_task(rubric, self.ANSWER)
+
+        by_id = {e.criterion_id: e for e in result.criteria_evaluations}
+        k1, k2 = by_id["K1"], by_id["K2"]
+        assert k1.earned_points == 1
+        assert k2.earned_points == 0
+        assert k2.quote_from_answer == k1.quote_from_answer != ""
+        assert k2.deduction_reason_ru.strip()
+        validate_evaluation(k2, rubric.criterion("K2"))  # не бросает
+        assert result.earned(rubric) == 1
+
+    def test_rule_keeps_points_when_condition_met(self, settings):
+        """24.1 = 3 -> 24.2 = 1 сохраняется, лишних review-причин нет."""
+        rubric = self._rubric(settings)
+        result = EGEEvaluator(
+            llm=FakeLLM([self._verdict(3, 1)]), settings=settings
+        ).evaluate_task(rubric, self.ANSWER)
+
+        by_id = {e.criterion_id: e for e in result.criteria_evaluations}
+        assert by_id["K2"].earned_points == 1
+        assert result.earned(rubric) == 4
+        assert result.needs_human_review is False
+        assert not any("24.2" in r for r in result.review_reasons_ru)
+
+
+    def test_rule_applied_after_consistency_reconciliation(self, settings):
+        """Голоса 24.1: 2, 3, 3 -> медиана 3, поэтому 24.2 = 1 выживает.
+
+        Правило считается после ``_reconcile_borderline``: если бы оно
+        применялось к первому голосу (2 балла), балл по 24.2 был бы обнулён.
+        """
+        rubric = self._rubric(settings)
+        settings.consistency_votes = 3
+        evaluator = EGEEvaluator(
+            llm=FakeLLM([self._verdict(2, 1), self._verdict(3, 1), self._verdict(3, 1)]),
+            settings=settings,
+        )
+        result = evaluator.evaluate_task(rubric, self.ANSWER)
+
+        by_id = {e.criterion_id: e for e in result.criteria_evaluations}
+        assert by_id["K1"].earned_points == 3
+        assert by_id["K2"].earned_points == 1
+        assert result.earned(rubric) == 4
+        assert len(evaluator.llm.calls) == 3
+
+    def test_no_rule_for_other_subjects_and_tasks(self, settings, rubric_task19):
+        """История и другие задания не затрагиваются: таблица правил адресная."""
+        from app.rules import rules_for
+
+        evaluator = EGEEvaluator(llm=FakeLLM(), settings=settings)
+        assert rules_for(self._rubric(settings))
+        assert rules_for(rubric_task19) == ()
+        assert rules_for(self._rubric(settings).model_copy(update={"task_number": 25})) == ()
+        history = evaluator.load_rubrics("history", "2025")
+        assert set(history) == {18, 19, 20, 21}
+        assert all(rules_for(r) == () for r in history.values())
+
+        result = EGEEvaluator(
+            llm=FakeLLM([llm_verdict(k1_points=1, k2_points=1)]), settings=settings
+        ).evaluate_task(rubric_task19, "ответ ученика")
+        assert result.earned(rubric_task19) == 2
+        assert result.needs_human_review is False
+        assert result.review_reasons_ru == []
+
+    def test_missing_quote_flags_instead_of_zeroing_silently(self, settings):
+        """Нет цитаты у критерия-условия -> обнуление не применяется, но и не молчит.
+
+        Обнулить без цитаты значило бы нарушить инвариант схемы («снижение
+        требует цитату»), а менять схему на этом этапе нельзя. Поэтому балл
+        остаётся, а причина уходит в review — не тихий лишний балл.
+        """
+        from app.rules import apply_cross_criterion_rules
+        from app.schemas import CriterionEvaluation
+
+        rubric = self._rubric(settings)
+        verdicts = [
+            CriterionEvaluation(
+                criterion_id="K1", earned_points=2,
+                quote_from_answer="", deduction_reason_ru="нет подпунктов",
+            ),
+            CriterionEvaluation(criterion_id="K2", earned_points=1),
+        ]
+        reasons = apply_cross_criterion_rules(rubric, verdicts)
+
+        by_id = {v.criterion_id: v for v in verdicts}
+        assert by_id["K2"].earned_points == 1
+        assert reasons, "проблема должна попасть в review-причины"
+        assert any("не применено" in r for r in reasons)
+
+    def test_every_rule_text_is_in_rubric(self, settings):
+        """Правило живёт в двух местах: таблица в коде и description_ru критерия.
+
+        Тест не даёт им разойтись: появилось правило в таблице — обязан быть
+        его текст в рубрике, иначе модель о нём не узнает.
+        """
+        from app.rules import CROSS_CRITERION_RULES
+
+        assert CROSS_CRITERION_RULES, "таблица правил пуста"
+        evaluator = EGEEvaluator(llm=FakeLLM(), settings=settings)
+        for (subject_id, task_number), rules in CROSS_CRITERION_RULES.items():
+            rubric = evaluator.load_rubrics(subject_id, None)[int(task_number)]
+            for rule in rules:
+                crit = rubric.criterion(rule.criterion_id)
+                assert rule.rule_text_ru in crit.description_ru, (
+                    subject_id, task_number, rule.criterion_id
+                )
+

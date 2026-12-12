@@ -5,6 +5,7 @@
 - дискретные ступени (deduction_ladder) вместо «придуманных» баллов;
 - обязательная дословная цитата ученика для любого снижения;
 - санити-чеки и валидация в Pydantic, retry, флаг needs_human_review;
+- межкритериальные правила ФИПИ детерминированно (app/rules.py, решение D6);
 - фактчек сниженных критериев через RAG-хранилище.
 """
 
@@ -16,6 +17,7 @@ import statistics
 from pathlib import Path
 
 from app.config import Settings
+from app.rules import apply_cross_criterion_rules
 from app.schemas import (
     CriterionEvaluation,
     EGEEvaluation,
@@ -198,6 +200,11 @@ class EGEEvaluator:
         # Самосогласованность: спорные критерии (0 < earned < max) при votes > 1.
         if self.s.consistency_votes > 1:
             verdicts = self._reconcile_borderline(rubric, student_answer, verdicts)
+
+        # Межкритериальные правила ФИПИ (D6): детерминированное обнуление
+        # зависимого критерия. Место строгое: после сверки голосов (считаем по
+        # итоговому баллу) и до фактчека (он считает deducted от earned_points).
+        review_reasons.extend(apply_cross_criterion_rules(rubric, verdicts))
 
         # Фактчек сниженных критериев через RAG: только ДОБАВЛЯЕТ review-флаги,
         # баллы не меняет. Статусы: retrieval_hit / unconfirmed / unavailable / not_required.
