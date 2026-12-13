@@ -58,6 +58,29 @@ def llm_verdict(k1_points=1, k2_points=1):
     }
 
 
+def llm_verdict25(k1=2, k2=1, k3=3):
+    """Вердикт по трём критериям задания 25; снижение всегда с цитатой и причиной."""
+
+    def item(criterion_id, points, max_points):
+        deducted = points < max_points
+        return {
+            "criterion_id": criterion_id,
+            "earned_points": points,
+            "quote_from_answer": "цитата" if deducted else "",
+            "deduction_reason_ru": "не всё" if deducted else "",
+        }
+
+    return {
+        "criteria_evaluations": [
+            item("K1", k1, 2),
+            item("K2", k2, 1),
+            item("K3", k3, 3),
+        ],
+        "uncovered_answer_fragments": [],
+        "review_reasons_ru": [],
+    }
+
+
 class TestOpenRouterConfig:
     def test_openrouter_base_url_and_model(self, settings):
         """OpenRouter: ключ и модели те же, меняется только base_url."""
@@ -358,6 +381,127 @@ class TestSocialStudiesTask24Rubric:
         k1, k2 = rubric.criteria
         assert "2024" in k1.citation and "с. 15–16" in k1.citation
         assert "2024" in k2.citation and "с. 16" in k2.citation
+
+
+class TestSocialStudiesTask25Rubric:
+    """Рубрика задания 25 (обоснование / вопрос / примеры) из ДЕМО 2024: 25.1–25.3 → K1–K3."""
+
+    RUBRIC_PATH = Path("data/criteria/social_studies/task_25_2024.json")
+
+    @pytest.fixture
+    def rubric(self) -> TaskRubric:
+        return TaskRubric.model_validate_json(self.RUBRIC_PATH.read_text(encoding="utf-8"))
+
+    def test_identity_matches_file_name(self, rubric):
+        """Папка, номер, год и часть внутри файла совпадают с именем файла.
+
+        ``load_rubrics`` падает при расхождении, поэтому инвариант проверяется
+        отдельно от загрузчика — как и для рубрики 24.
+        """
+        assert rubric.subject_id == "social_studies"
+        assert rubric.task_number == 25
+        assert rubric.year_variant == "2024"
+        assert rubric.part == 2
+        assert rubric.max_points == 6
+        assert self.RUBRIC_PATH.name == f"task_{rubric.task_number}_{rubric.year_variant}.json"
+
+    def test_official_codes_kept_in_titles(self, rubric):
+        """Схема допускает только ``K<цифры>``, поэтому коды ФИПИ обязаны остаться в title_ru."""
+        assert [c.criterion_id for c in rubric.criteria] == ["K1", "K2", "K3"]
+        for code, crit in zip(("25.1", "25.2", "25.3"), rubric.criteria):
+            assert code in crit.title_ru
+
+    def test_points_match_specification_2024(self, rubric):
+        assert {c.criterion_id: c.max_points for c in rubric.criteria} == {"K1": 2, "K2": 1, "K3": 3}
+        assert sum(c.max_points for c in rubric.criteria) == rubric.max_points == 6
+
+    def test_ladders_match_demo(self, rubric):
+        k1, k2, k3 = rubric.criteria
+        assert sorted((s.points for s in k1.deduction_ladder), reverse=True) == [2, 1, 0]
+        assert sorted((s.points for s in k2.deduction_ladder), reverse=True) == [1, 0]
+        assert sorted((s.points for s in k3.deduction_ladder), reverse=True) == [3, 2, 1, 0]
+
+    def test_rung_wording_kept_verbatim(self, rubric):
+        """Ключевые формулировки ФИПИ сохранены, включая альтернативу через «ИЛИ» у 25.3-1."""
+        k3_zero = next(s for s in rubric.criteria[2].deduction_ladder if s.points == 0)
+        assert "3, 2 и 1 балла" in k3_zero.condition_ru
+        k1_zero = next(s for s in rubric.criteria[0].deduction_ladder if s.points == 0)
+        assert "на бытовом уровне" in k1_zero.condition_ru
+        k3_one = next(s for s in rubric.criteria[2].deduction_ladder if s.points == 1)
+        assert "ИЛИ" in k3_one.condition_ru
+        assert k3_one.condition_ru.count("В соответствии с требованиями конкретного задания") == 2
+
+    def test_requirements_reach_the_prompt(self, settings, rubric):
+        """Требования задания 25 должны быть видны модели, а не только в note.
+
+        ``_build_user_prompt`` читает title_ru, description_ru и ступени, поэтому
+        проверяется собранный промпт, а не файл.
+        """
+        evaluator = EGEEvaluator(llm=FakeLLM([llm_verdict25()]), settings=settings)
+        evaluator.evaluate_task(rubric, "ответ ученика")
+        prompt = evaluator.llm.calls[0]["user"]
+        for expected in (
+            "25.1", "25.2", "25.3",
+            "Назовите любые три меры",
+            "развёрнуто",
+            "сущности",
+            "количество примеров считай явно",
+        ):
+            assert expected in prompt, expected
+
+    def test_loader_returns_both_tasks_2024(self, settings):
+        """После появления файла 25 загружаются обе рубрики части 2 за 2024 г."""
+        evaluator = EGEEvaluator(llm=FakeLLM(), settings=settings)
+        rubrics = evaluator.load_rubrics("social_studies", "2024")
+        assert set(rubrics) == {24, 25}
+        assert rubrics[25].year_variant == "2024"
+        assert rubrics[25].max_points == 6
+
+    def test_three_criteria_summed(self, settings, rubric):
+        evaluator = EGEEvaluator(llm=FakeLLM([llm_verdict25(k1=1, k2=0, k3=2)]), settings=settings)
+        result = evaluator.evaluate_task(rubric, "ответ ученика")
+        assert [ce.criterion_id for ce in result.criteria_evaluations] == ["K1", "K2", "K3"]
+        assert result.earned(rubric) == 3
+        assert result.needs_human_review is False
+
+    def test_partial_verdict_is_not_a_zero(self, settings, rubric):
+        """Пропавший критерий — review и частичная сумма, а не 0 ученику.
+
+        ``LLMVerdictError`` допустим только когда невалидны все критерии.
+        """
+        from app.services.llm import LLMVerdictError
+
+        partial = llm_verdict25()
+        partial["criteria_evaluations"] = [
+            item for item in partial["criteria_evaluations"] if item["criterion_id"] != "K2"
+        ]
+        evaluator = EGEEvaluator(llm=FakeLLM([partial, partial]), settings=settings)
+        result = evaluator.evaluate_task(rubric, "ответ ученика")
+        assert result.earned(rubric) == 5  # K1=2 + K3=3
+        assert result.needs_human_review is True
+        assert any("критерий K2 не оценён" in reason for reason in result.review_reasons_ru)
+        assert len(evaluator.llm.calls) == 2  # ровно одна повторная попытка
+
+        broken = llm_verdict25()
+        for item in broken["criteria_evaluations"]:
+            item["earned_points"] = 9
+        with pytest.raises(LLMVerdictError, match="LLM_INVALID_VERDICT"):
+            EGEEvaluator(llm=FakeLLM([broken, broken]), settings=settings).evaluate_task(
+                rubric, "ответ ученика"
+            )
+
+    def test_demo_wording_discrepancy_recorded(self, rubric):
+        """В ДЕМО 2024 вопрос 2) записан по-разному на с. 8 и с. 17.
+
+        В рубрике взята редакция КИМ (её видит ученик), а расхождение и источник
+        записи зафиксированы в note — иначе следующий читатель решит, что цитата
+        искажена.
+        """
+        k2 = rubric.criteria[1]
+        assert "Какие меры российского государства направлены" in k2.description_ru
+        assert "принимаемые российским государством" not in k2.description_ru
+        assert "Какие меры российского государства направлены" in rubric.note
+        assert "с. 17" in rubric.note
 
 
 class TestPipelineEGE:
