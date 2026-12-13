@@ -1,6 +1,7 @@
 """Тесты ЕГЭ-оценщика (LLM замокан) и API-эндпоинтов."""
 
 import base64
+import re
 from pathlib import Path
 
 import pytest
@@ -233,7 +234,83 @@ class TestEGEEvaluator:
         with pytest.raises(ValueError, match="year_variant"):
             evaluator.load_rubrics("subj", "2025")
 
-    def test_borderline_median_of_three_votes(self, settings):
+    @staticmethod
+    def _write_rubric(directory, file_name: str, year: str, task_number: int = 1) -> None:
+        """Минимальная валидная рубрика в файле с заданным именем (D7b-тесты)."""
+        import json
+
+        directory.mkdir(parents=True, exist_ok=True)
+        (directory / file_name).write_text(json.dumps({
+            "schema_version": 1, "subject_id": "subj", "task_number": task_number,
+            "year_variant": year, "max_points": 1, "part": 2,
+            "criteria": [{"criterion_id": "K1", "title_ru": "T", "description_ru": "D",
+                          "max_points": 1,
+                          "deduction_ladder": [{"points": 0, "condition_ru": "нет"},
+                                               {"points": 1, "condition_ru": "да"}]}],
+        }), encoding="utf-8")
+
+    def test_requested_year_without_file_gives_no_rubric(self, settings, tmp_path):
+        """D7b: года нет среди файлов -> рубрики нет, а не рубрика другого года.
+
+        До D7b ``load_rubrics`` подставляла ``sorted(variants)[0]``: запрос 2022
+        получал рубрику 2025 (у задания 25 это +2 балла сверх максимума 2024).
+        """
+        d = tmp_path / "criteria" / "subj"
+        self._write_rubric(d, "task_1_2025.json", "2025")
+        settings.criteria_dir = tmp_path / "criteria"
+        evaluator = EGEEvaluator(llm=FakeLLM(), settings=settings)
+
+        assert evaluator.load_rubrics("subj", "2022") == {}
+        assert set(evaluator.load_rubrics("subj", "2025")) == {1}
+
+    def test_yearless_file_is_universal_fallback(self, settings, tmp_path):
+        """Файл без года — явный «универсальный» путь: годится под любой запрос."""
+        d = tmp_path / "criteria" / "subj"
+        self._write_rubric(d, "task_1.json", "universal")
+        settings.criteria_dir = tmp_path / "criteria"
+        evaluator = EGEEvaluator(llm=FakeLLM(), settings=settings)
+
+        assert evaluator.load_rubrics("subj", "2022")[1].year_variant == "universal"
+        assert evaluator.load_rubrics("subj", "2025")[1].year_variant == "universal"
+
+    def test_existing_year_wins_over_yearless(self, settings, tmp_path):
+        """Запрошенный год точный: файл года побеждает «универсальный»."""
+        d = tmp_path / "criteria" / "subj"
+        self._write_rubric(d, "task_1.json", "universal")
+        self._write_rubric(d, "task_1_2024.json", "2024")
+        settings.criteria_dir = tmp_path / "criteria"
+        evaluator = EGEEvaluator(llm=FakeLLM(), settings=settings)
+
+        assert evaluator.load_rubrics("subj", "2024")[1].year_variant == "2024"
+        assert evaluator.load_rubrics("subj", "2022")[1].year_variant == "universal"
+
+    def test_no_year_request_is_unambiguous_or_empty(self, settings, tmp_path):
+        """Год не запрошен: единственный вариант берём, несколько — не угадываем."""
+        d = tmp_path / "criteria" / "subj"
+        self._write_rubric(d, "task_1_2025.json", "2025")
+        settings.criteria_dir = tmp_path / "criteria"
+        evaluator = EGEEvaluator(llm=FakeLLM(), settings=settings)
+        assert set(evaluator.load_rubrics("subj", None)) == {1}
+
+        self._write_rubric(d, "task_1_2024.json", "2024")
+        assert evaluator.load_rubrics("subj", None) == {}
+
+    def test_history_rubrics_cover_only_2025(self, settings):
+        """Зафиксировано решением по D7b: для истории рубрики есть только за 2025.
+
+        Появится файл другого года — тест упадёт и потребует обновить
+        ``docs/kb_social_studies_rubric_year_fallback.md`` (§1.4).
+        """
+        files = sorted(Path(settings.criteria_dir, "history").glob("task_*.json"))
+        assert len(files) == 4
+        years = set()
+        for path in files:
+            match = re.fullmatch(r"task_\d+_(\d{4})\.json", path.name)
+            assert match, f"{path.name}: рубрика истории без года"
+            years.add(match.group(1))
+        assert years == {"2025"}
+
+
         """K1 спорный (1 из 2): голоса 1, 2, 0 -> медиана 1. Итог K1=1 + K2=1."""
         from app.schemas import RubricCriterion, TaskRubric
 
@@ -548,6 +625,63 @@ class TestPipelineEGE:
         assert task24.needs_human_review is True
         assert "Нет ни ключа, ни рубрики" in task24.deduction_reason
         assert result.needs_human_review  # ручная проверка, а не выдуманные баллы
+
+    def test_history_year_without_rubric_file_flags_review(self, settings):
+        """D7b сквозной: у истории 2022 рубрик нет -> 0 баллов и needs_human_review.
+
+        До D7b на этот запрос молча уходила рубрика 2025: завышенный балл и
+        ``needs_human_review = False``. Теперь рубрики нет, задание падает в
+        ручную проверку с нулём (как при полном отсутствии рубрик у предмета).
+        """
+        from app.schemas import ExtractedSubmission, OCRSegment, SubmissionInput
+
+        extracted = ExtractedSubmission(
+            source_type="plain_text",
+            segments=[OCRSegment(task_number=19, text="ответ ученика")],
+        )
+
+        class FixedExtraction:
+            def extract(self, *, file_bytes, file_name):
+                return extracted
+
+        pipeline = self._pipeline(settings, FakeLLM([]))
+        pipeline.extraction = FixedExtraction()
+        payload = SubmissionInput(**ege_payload(), year_variant="2022")
+        result = pipeline.run(payload, b"x", "work.txt")
+
+        assert any("2022" in w and "рубрик" in w for w in result.warnings)
+        assert len(result.task_breakdown) == 1
+        task19 = result.task_breakdown[0]
+        assert task19.task_number == 19
+        assert task19.earned_points == 0
+        assert task19.status == "Not Submitted"
+        assert task19.needs_human_review is True
+        assert "Нет ни ключа, ни рубрики" in task19.deduction_reason
+        assert result.needs_human_review is True
+
+    def test_history_2025_rubrics_still_applied(self, settings):
+        """Обратная сторона D7b: за 2025 рубрики есть, отказа нет.
+
+        Ответов нет вообще, поэтому LLM не вызывается: проверяется именно то, что
+        рубрики года найдены и задания не ушли в «нет ни ключа, ни рубрики».
+        """
+        from app.schemas import ExtractedSubmission, SubmissionInput
+
+        extracted = ExtractedSubmission(source_type="plain_text", segments=[])
+
+        class FixedExtraction:
+            def extract(self, *, file_bytes, file_name):
+                return extracted
+
+        pipeline = self._pipeline(settings, FakeLLM([]))
+        pipeline.extraction = FixedExtraction()
+        payload = SubmissionInput(**ege_payload(), year_variant="2025")
+        result = pipeline.run(payload, b"x", "work.txt")
+
+        assert not any("не найдено" in w for w in result.warnings)
+        assert [b.task_number for b in result.task_breakdown] == [18, 19, 20, 21]
+        assert all("Нет ни ключа, ни рубрики" not in b.deduction_reason
+                   for b in result.task_breakdown)
 
     def test_rubric_and_key_tasks_combined(self, settings, tmp_path):
         from app.schemas import ExtractedSubmission, OCRSegment, SubmissionInput

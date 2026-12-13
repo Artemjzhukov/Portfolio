@@ -246,16 +246,20 @@ class AssessmentPipeline:
     ) -> list[TaskBreakdown]:
         rubrics = self.ege.load_rubrics(payload.subject_id, payload.year_variant)
         if not rubrics:
+            # D7b: рубрика другого года больше не подставляется, поэтому пустой
+            # результат означает именно «для этого года оценивать нечем».
             warnings.append(
-                f"Для предмета '{payload.subject_id}' не найдено ни одной рубрики в "
-                f"{self.ege.s.criteria_dir}/{payload.subject_id} — задания не оценивались."
+                f"Для предмета '{payload.subject_id}' не найдено ни одной рубрики года "
+                f"'{payload.year_variant}' в {self.ege.s.criteria_dir}/{payload.subject_id} — "
+                f"задания не оценивались. Сверьте год варианта."
             )
         else:
             years = {r.year_variant for r in rubrics.values()}
             if payload.year_variant not in years:
                 warnings.append(
-                    f"Рубрики года '{payload.year_variant}' не найдены — оценка по "
-                    f"имеющимся вариантам ({', '.join(sorted(years))}). Сверьте год варианта."
+                    f"Рубрики года '{payload.year_variant}' не найдены — задания оценены по "
+                    f"рубрикам без года (внутри файлов указан год: {', '.join(sorted(years))}). "
+                    f"Сверьте год варианта."
                 )
         if self.knowledge_base is not None:
             try:

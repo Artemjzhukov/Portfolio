@@ -95,11 +95,25 @@ class EGEEvaluator:
     # ------------------------------------------------------------------
 
     def load_rubrics(self, subject_id: str, year_variant: str | None = None) -> dict[int, TaskRubric]:
-        """Рубрики предмета с приоритетом года варианта.
+        """Рубрики предмета строго по запрошенному году варианта (D7b).
 
-        Файлы: task_{N}_{год}.json побеждает task_{N}.json; fallback без года —
-        с year_variant внутри файла. Несовпадение года внутри файла с именем
-        (когда год в имени есть) — громкая ошибка, а не тихая неверная оценка.
+        Правило выбора для задания N:
+
+        * ``task_{N}_{год}.json`` — запрошенный год есть, берём именно его;
+        * ``task_{N}.json`` — файл без года = «универсальная» рубрика, годится
+          под любой запрос (явный путь, а не подстановка);
+        * файла запрошенного года нет и файла без года нет — задания нет в
+          результате: оценка невозможна, вызывающий код обязан поднять
+          ``needs_human_review``. Рубрика другого года НЕ подставляется:
+          максимум и ступени между годами меняются (25: 6 баллов в 2024 против
+          4 в 2022), и подстановка давала тихо завышенный балл.
+
+        ``year_variant = None`` означает «год не запрошен»: тогда берётся файл
+        без года, а при его отсутствии — единственный имеющийся вариант (он
+        однозначен). Несколько вариантов без указания года — не угадываем.
+
+        Несовпадение года внутри файла с именем (когда год в имени есть) —
+        громкая ошибка, а не тихая неверная оценка.
         """
         rubric_dir = Path(self.s.criteria_dir) / subject_id
         if not rubric_dir.is_dir():
@@ -114,19 +128,37 @@ class EGEEvaluator:
             by_number.setdefault(number, {})[year or ""] = path
         rubrics: dict[int, TaskRubric] = {}
         for number, variants in by_number.items():
-            chosen: Path | None = None
-            if year_variant and year_variant in variants:
-                chosen = variants[year_variant]
+            chosen: Path | None
+            if year_variant:
+                chosen = variants.get(year_variant)
+                if chosen is None and "" in variants:
+                    chosen = variants[""]
+                    logger.info(
+                        "rubric %s task %d: рубрики года %s нет, взят файл без года %s",
+                        subject_id, number, year_variant, chosen.name,
+                    )
+                if chosen is None:
+                    logger.warning(
+                        "rubric %s task %d: рубрики года %s нет и файла без года нет — "
+                        "задание без рубрики, нужна ручная проверка",
+                        subject_id, number, year_variant,
+                    )
+                    continue
             elif "" in variants:
                 chosen = variants[""]
-            else:
-                # ближайший имеющийся год вместо запрошенного
-                fallback_year = sorted(variants)[0]
-                chosen = variants[fallback_year]
-                logger.warning(
-                    "rubric %s task %d: год %s не найден, взят %s (%s)",
-                    subject_id, number, year_variant, fallback_year, chosen.name,
+            elif len(variants) == 1:
+                chosen = next(iter(variants.values()))
+                logger.info(
+                    "rubric %s task %d: год не запрошен, взят единственный вариант %s",
+                    subject_id, number, chosen.name,
                 )
+            else:
+                logger.warning(
+                    "rubric %s task %d: год не запрошен, вариантов несколько (%s) — "
+                    "задание без рубрики, нужна ручная проверка",
+                    subject_id, number, ", ".join(sorted(variants)),
+                )
+                continue
             rubric = TaskRubric.model_validate_json(chosen.read_text(encoding="utf-8"))
             if rubric.subject_id != subject_id:
                 raise ValueError(
