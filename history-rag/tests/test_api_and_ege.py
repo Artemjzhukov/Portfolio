@@ -87,8 +87,10 @@ class TestOpenRouterConfig:
         """OpenRouter: ключ и модели те же, меняется только base_url."""
         from app.services.llm import OpenAIJSONClient
 
-        settings.openai_api_key = "sk-or-v1-test"
+        settings.openai_api_key = "openrouter-test-key"
         settings.llm_base_url = "https://openrouter.ai/api/v1"
+        settings.llm_model = ""
+        settings.llm_strict_json = True
         settings.openai_eval_model = "openai/gpt-4o"
         client = OpenAIJSONClient(settings)
         assert client._client.base_url.path.rstrip("/") == "/api/v1"
@@ -659,7 +661,7 @@ class TestPipelineEGE:
         assert "Нет ни ключа, ни рубрики" in task19.deduction_reason
         assert result.needs_human_review is True
 
-    def test_history_2025_rubrics_still_applied(self, settings):
+    def test_history_2025_rubrics_still_applied(self, settings, mock_rag_ready):
         """Обратная сторона D7b: за 2025 рубрики есть, отказа нет.
 
         Ответов нет вообще, поэтому LLM не вызывается: проверяется именно то, что

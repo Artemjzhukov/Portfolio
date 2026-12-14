@@ -24,9 +24,23 @@ class Settings(BaseSettings):
     # Любой OpenAI-совместимый провайдер (напр. OpenRouter) — через llm_base_url.
     llm_provider: Literal["openai", "ollama"] = "openai"
     openai_api_key: str = ""
+    deepseek_api_key: str = Field(
+        default="",
+        description="Ключ DeepSeek (DEEPSEEK_API_KEY), если оценка идёт через api.deepseek.com. "
+        "В файлы и логи не пишется.",
+    )
     llm_base_url: str = Field(
         default="",
         description="OpenAI-совместимый endpoint, напр. https://openrouter.ai/api/v1. Пусто = api.openai.com.",
+    )
+    llm_model: str = Field(
+        default="",
+        description="Явное имя модели оценки (LLM_MODEL), напр. deepseek-chat. "
+        "Пусто = openai_eval_model (openai) / ollama_model (ollama).",
+    )
+    llm_temperature: float = Field(
+        default=0.0,
+        description="Температура LLM-оценки. 0.0 — воспроизводимость вердиктов.",
     )
     llm_strict_json: bool = Field(
         default=True,
@@ -45,6 +59,56 @@ class Settings(BaseSettings):
     @property
     def ocr_is_vision_capable(self) -> bool:
         return self.llm_provider == "openai"
+
+    # --- Выбор активного провайдера, ключа и модели (для отчётов и live-прогона) ---
+
+    @property
+    def llm_endpoint(self) -> str:
+        """Фактический base_url: ollama → локальный сервер, иначе llm_base_url или api.openai.com."""
+        if self.llm_provider == "ollama":
+            return f"{self.ollama_base_url.rstrip('/')}/v1"
+        return self.llm_base_url.strip() or "https://api.openai.com/v1"
+
+    @property
+    def llm_provider_label(self) -> str:
+        """Имя провайдера для отчёта: deepseek / openrouter / openai / ollama / хост endpoint."""
+        if self.llm_provider == "ollama":
+            return "ollama"
+        endpoint = self.llm_endpoint.lower()
+        if "deepseek" in endpoint:
+            return "deepseek"
+        if "openrouter" in endpoint:
+            return "openrouter"
+        if "api.openai.com" in endpoint:
+            return "openai"
+        host = endpoint.split("://", 1)[-1].split("/", 1)[0]
+        return host or "openai-compatible"
+
+    @property
+    def llm_api_key(self) -> str:
+        """Ключ только для активного endpoint; чужой ключ не подставляется.
+
+        DeepSeek endpoint использует только ``DEEPSEEK_API_KEY``; остальные
+        OpenAI-совместимые endpoint (OpenAI, OpenRouter, кастомный) — только
+        ``OPENAI_API_KEY``. Для локального Ollama ключ не требуется и не
+        передаётся. Если своего ключа нет, возвращается пустая строка, и
+        ``live_blockers`` блокирует живой прогон. Ключ в отчёт и логи не
+        попадает.
+        """
+        if self.llm_provider == "ollama":
+            return ""
+        if "deepseek" in self.llm_endpoint.lower():
+            return self.deepseek_api_key.strip()
+        return self.openai_api_key.strip()
+
+    @property
+    def llm_model_name(self) -> str:
+        """Имя модели оценки: LLM_MODEL, иначе openai_eval_model / ollama_model."""
+        if self.llm_model.strip():
+            return self.llm_model.strip()
+        if self.llm_provider == "ollama":
+            return self.ollama_model
+        return self.openai_eval_model
 
     # --- Оценка ЕГЭ ---
     consistency_votes: int = 1             # >1: медиана из N голосов для спорных критериев

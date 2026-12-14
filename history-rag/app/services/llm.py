@@ -44,27 +44,26 @@ def _strip_json_fences(raw: str) -> str:
 
 
 class OpenAIJSONClient:
-    """OpenAI (или OpenAI-совместимый сервер, напр. Ollama) со строгим JSON-выходом.
+    """OpenAI (или OpenAI-совместимый сервер, напр. Ollama/OpenRouter/DeepSeek) со строгим JSON-выходом.
 
     - provider=openai: response_format = json_schema (strict) — схема навязывается API.
-    - provider=ollama: json_object режим + текст схемы в промпте + парсинг.
+    - strict выключен (LLM_STRICT_JSON=false, напр. DeepSeek): json_object + текст схемы
+      в промпте + парсинг.
+    - base_url: OLLAMA_BASE_URL (для provider=ollama) → LLM_BASE_URL → api.openai.com.
+    - api_key: settings.llm_api_key — свой ключ для endpoint (DeepSeek/OpenAI).
     """
 
     def __init__(self, settings: Settings, *, model: str | None = None) -> None:
         self.strict = settings.llm_provider == "openai" and settings.llm_strict_json
         if settings.llm_provider == "ollama":
             base_url = f"{settings.ollama_base_url.rstrip('/')}/v1"
-        elif settings.llm_base_url:
-            base_url = settings.llm_base_url  # напр. OpenRouter
+        elif settings.llm_base_url.strip():
+            base_url = settings.llm_base_url.strip()  # напр. OpenRouter / DeepSeek
         else:
             base_url = None  # api.openai.com
-        self._client = OpenAI(api_key=settings.openai_api_key or "not-set", base_url=base_url)
-        if model:
-            self.model = model
-        elif self.strict:
-            self.model = settings.openai_eval_model
-        else:
-            self.model = settings.ollama_model
+        self._client = OpenAI(api_key=settings.llm_api_key or "not-set", base_url=base_url)
+        self.model = model or settings.llm_model_name
+        self.temperature = settings.llm_temperature
 
     def chat(
         self,
@@ -73,9 +72,10 @@ class OpenAIJSONClient:
         user: Union[str, Sequence[dict]],
         schema: dict,
         schema_name: str,
-        temperature: float = 0.0,
+        temperature: float | None = None,
         max_retries: int = 2,
     ) -> dict:
+        effective_temperature = self.temperature if temperature is None else temperature
         if not self.strict:
             system = (
                 f"{system}\n\nВерни строго валидный JSON по схеме:\n"
@@ -97,7 +97,7 @@ class OpenAIJSONClient:
                 resp = self._client.chat.completions.create(
                     model=self.model,
                     messages=messages,
-                    temperature=temperature,
+                    temperature=effective_temperature,
                     response_format=response_format,
                 )
                 raw = resp.choices[0].message.content or ""

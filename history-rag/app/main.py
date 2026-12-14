@@ -51,7 +51,8 @@ app.mount("/media", StaticFiles(directory=str(_media_settings.media_dir)), name=
 @lru_cache
 def _build_pipeline() -> AssessmentPipeline:
     settings = get_settings()
-    llm = OpenAIJSONClient(settings, model=settings.openai_eval_model)
+    # Модель оценки: LLM_MODEL, иначе OPENAI_EVAL_MODEL (Settings.llm_model_name).
+    llm = OpenAIJSONClient(settings)
     retriever = TheoryRetriever(settings)
     return AssessmentPipeline(
         extraction=ExtractionService(llm=OpenAIJSONClient(settings, model=settings.openai_ocr_model), settings=settings),
