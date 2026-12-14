@@ -8,9 +8,18 @@ data/*
 !data/answer_keys/
 !data/materials/
 !data/kb/
+# локальные данные пользователей (например, сырые работы/выгрузки) не коммитим
+/data/private/
 .env
 .pytest_cache/
+# БД и рабочие файлы SQLite (работы учеников, результаты, аудит) не коммитим
+*.db
+*.sqlite*
+*.db-journal
 assessment_jobs.db
 /corpus_raw
+/corpus_clean_supported/
+/ssdemo/
+scripts/pilot_social_2024_report.md
 /reports/dumps/
 /reports/ingestion_rtf_pilot.md

@@ -45,7 +45,12 @@ Assessment Knowledge Base (далее KB) — это **второй вид зн�
 |---|---|---|
 | Скоринг 0/1/2/3 | рубрика задания, ступени, max_points | `data/criteria/{subject}/task_{N}_{год}.json`, `app/schemas.py` (`TaskRubric`, `RubricCriterion`, `DeductionStep`) |
 | Формат экзамена | типы заданий, структура КИМ по годам, изменения формата | `data/kb/{subject}_{task_types,exam_years,format_changes}.json`, `app/kb_schemas.py`, `app/services/knowledge_base.py` |
-| Контент предмета | исторические тексты, иллюстрации, теория | корпус `corpus_clean_supported` → Qdrant (RAG-рекомендации) |
+| Контент предмета | исторические тексты, иллюстрации, теория | корпус `corpus_clean_supported` → Qdrant, коллекция `history_docs` — только индекс материалов (RAG-рекомендации) |
+
+**Qdrant хранит только индекс учебных материалов** (чанки корпуса для RAG-
+рекомендаций и фактчека). Работы учеников, распознанные ответы и результаты
+оценки в Qdrant не пишутся: они хранятся в SQLite `assessment_jobs.db`
+(`JOBS_DB_PATH`; таблицы `jobs`, `results`, `dashboard_tokens`).
 
 **Решающая граница (важно):** корпус `corpus_clean_supported` содержит
 исторические тексты — это **контекст для рекомендаций и фактчека**, а НЕ
