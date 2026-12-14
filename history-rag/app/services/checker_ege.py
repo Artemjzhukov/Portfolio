@@ -14,6 +14,7 @@ from __future__ import annotations
 import logging
 import re
 import statistics
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from app.config import Settings
@@ -38,7 +39,10 @@ EVAL_SYSTEM_PROMPT = (
     "(quote_from_answer) и причину по-русски (deduction_reason_ru).\n"
     "3. Если не можешь процитировать место в ответе, где нарушен критерий, — НЕ СНИЖАЙ балл.\n"
     "4. Не выдумывай факты и не приписывай ученику ошибок, которых нет в его тексте. "
-    "При сомнении в факте — поставь earned_points по лучшей ступени и укажи сомнение в review_reasons_ru.\n"
+    "При сомнении в факте или оценке — поставь earned_points по лучшей ступени, "
+    "requires_human_review=true и укажи сомнение в review_reasons_ru. "
+    "Если уверенно применил правило/исключение и просто поясняешь, почему балл не снижен, — "
+    "requires_human_review=false и review_reasons_ru=[].\n"
     "5. Ответ верни строго в JSON по схеме."
 )
 
@@ -47,7 +51,10 @@ EVAL_SYSTEM_PROMPT = (
 EVALUATION_JSON_SCHEMA = {
     "type": "object",
     "additionalProperties": False,
-    "required": ["criteria_evaluations", "uncovered_answer_fragments", "review_reasons_ru"],
+    "required": [
+        "criteria_evaluations", "uncovered_answer_fragments",
+        "review_reasons_ru", "requires_human_review",
+    ],
     "properties": {
         "criteria_evaluations": {
             "type": "array",
@@ -70,13 +77,43 @@ EVALUATION_JSON_SCHEMA = {
             "items": {"type": "string"},
             "description": "Части ответа ученика, не покрытые ни одним критерием.",
         },
-        "review_reasons_ru": {"type": "array", "items": {"type": "string"}},
+        "review_reasons_ru": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Только содержательные причины сомнения/ручной проверки. "
+            "Не пояснения, почему балл не снижен.",
+        },
+        "requires_human_review": {
+            "type": "boolean",
+            "description": "true только если модель сама сомневается в оценке или просит "
+            "проверку преподавателя; false, если оценка уверенная (включая неприменённые снижения).",
+        },
     },
 }
 
 
 class RubricNotFound(LookupError):
     """Рубрика для предмета/задания отсутствует в data/criteria."""
+
+
+@dataclass
+class _EvaluationAttempt:
+    """Результат одного вызова LLM: критерии + сигналы модели для ревью."""
+
+    verdicts: list[CriterionEvaluation]
+    review_reasons: list[str] = field(default_factory=list)
+    uncovered_answer_fragments: list[str] = field(default_factory=list)
+    requires_human_review: bool = False
+
+
+def _clean_text_list(raw: object) -> list[str]:
+    if not isinstance(raw, list):
+        return []
+    cleaned: list[str] = []
+    for item in raw:
+        if isinstance(item, str) and item.strip():
+            cleaned.append(item.strip())
+    return cleaned
 
 
 class EGEEvaluator:
@@ -200,22 +237,27 @@ class EGEEvaluator:
 
     def evaluate_task(self, rubric: TaskRubric, student_answer: str) -> EGEEvaluation:
         if not student_answer.strip():
+            reason = "Ответ на задание отсутствует (пустой)."
             return EGEEvaluation(
                 task_number=rubric.task_number,
                 criteria_evaluations=[
                     CriterionEvaluation(
                         criterion_id=c.criterion_id, earned_points=0,
-                        deduction_reason_ru="Ответ на задание отсутствует (пустой).",
+                        deduction_reason_ru=reason,
                     )
                     for c in rubric.criteria
                 ],
+                needs_human_review=True,
+                review_reasons_ru=[reason],
             )
 
-        verdicts = self._evaluate_once(rubric, student_answer)
+        attempt = self._evaluate_once(rubric, student_answer)
+        verdicts = attempt.verdicts
         problems = self._collect_problems(rubric, verdicts)
 
         if problems:  # одна повторная попытка с явным перечнем проблем
-            verdicts = self._evaluate_once(rubric, student_answer, problems=problems)
+            attempt = self._evaluate_once(rubric, student_answer, problems=problems)
+            verdicts = attempt.verdicts
             problems = self._collect_problems(rubric, verdicts)
 
         # Полностью невалидный вердикт после исчерпания попыток — техническая
@@ -228,6 +270,9 @@ class EGEEvaluator:
             )
 
         review_reasons: list[str] = list(problems)
+        for reason in attempt.review_reasons:
+            if reason not in review_reasons:
+                review_reasons.append(reason)
 
         # Самосогласованность: спорные критерии (0 < earned < max) при votes > 1.
         if self.s.consistency_votes > 1:
@@ -268,13 +313,32 @@ class EGEEvaluator:
                     f"— требуется проверка преподавателя."
                 )
 
+        total_earned = sum(ce.earned_points for ce in verdicts)
+        if total_earned == 0:
+            zero_reason = (
+                "Непустой ответ получил 0 баллов по всем критериям — "
+                "требуется проверка преподавателя."
+            )
+            if zero_reason not in review_reasons:
+                review_reasons.append(zero_reason)
+            if attempt.uncovered_answer_fragments:
+                fragments = "; ".join(attempt.uncovered_answer_fragments)
+                review_reasons.append(
+                    "Модель обнаружила в ответе фрагменты, не покрытые критериями "
+                    f"(итог 0): {fragments}"
+                )
+
         if review_reasons:
+            # В лог не попадает текст ответа/фрагментов ученика — только количества.
             logger.warning(
-                "task=%s needs human review: %s", rubric.task_number, "; ".join(review_reasons)
+                "task=%s needs human review: reasons=%d, uncovered_fragments=%d",
+                rubric.task_number,
+                len(review_reasons),
+                len(attempt.uncovered_answer_fragments),
             )
         logger.info(
             "task=%s evaluated: earned=%d/%d",
-            rubric.task_number, sum(v.earned_points for v in verdicts), rubric.max_points,
+            rubric.task_number, total_earned, rubric.max_points,
         )
         return EGEEvaluation(
             task_number=rubric.task_number,
@@ -287,7 +351,7 @@ class EGEEvaluator:
 
     def _evaluate_once(
         self, rubric: TaskRubric, student_answer: str, *, problems: list[str] | None = None
-    ) -> list[CriterionEvaluation]:
+    ) -> _EvaluationAttempt:
         user_prompt = self._build_user_prompt(rubric, student_answer)
         if problems:
             user_prompt += "\n\nИСПРАВЬ ошибки предыдущей попытки:\n- " + "\n- ".join(problems)
@@ -309,7 +373,30 @@ class EGEEvaluator:
                 verdicts.append(ce)
             except (ValueError, KeyError):
                 continue
-        return verdicts
+        raw_review = data.get("requires_human_review")
+        if "requires_human_review" not in data:
+            logger.warning(
+                "task=%s: модель не вернула requires_human_review — "
+                "поле считается False, сигнал ручной проверки не получен",
+                rubric.task_number,
+            )
+        elif not isinstance(raw_review, bool):
+            logger.warning(
+                "task=%s: requires_human_review не булев (%s) — поле считается False",
+                rubric.task_number, type(raw_review).__name__,
+            )
+        requires_review = raw_review is True
+        review_reasons = _clean_text_list(data.get("review_reasons_ru")) if requires_review else []
+        if requires_review and not review_reasons:
+            review_reasons = [
+                "Модель сама отметила сомнение в оценке (requires_human_review=true)."
+            ]
+        return _EvaluationAttempt(
+            verdicts=verdicts,
+            review_reasons=review_reasons,
+            uncovered_answer_fragments=_clean_text_list(data.get("uncovered_answer_fragments")),
+            requires_human_review=requires_review,
+        )
 
     def _collect_problems(
         self, rubric: TaskRubric, verdicts: list[CriterionEvaluation]
@@ -328,7 +415,7 @@ class EGEEvaluator:
         if not borderline:
             return verdicts
         extra_votes = [
-            self._evaluate_once(rubric, student_answer)
+            self._evaluate_once(rubric, student_answer).verdicts
             for _ in range(self.s.consistency_votes - 1)
         ]
         reconciled: list[CriterionEvaluation] = []
