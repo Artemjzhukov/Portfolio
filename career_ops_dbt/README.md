@@ -101,9 +101,10 @@ across 233 companies, 36 evaluated vacancies, 36 status transitions:
 - **Boards:** greenhouse 124 postings / 94 companies, company career pages
   (`other`) 116 / 58, ashby 58 / 35, lever 37 / 20, workday 32 / 21, the rest
   long-tail vendors.
-- **Funnel:** 36 evaluated vacancies, 27 active days, 9 applications recorded;
-  current statuses distribute across applied (9), rejected (7), discarded (10),
-  interview (1).
+- **Funnel:** 27 active days, 381 postings accepted by the scanner, 36 evaluated,
+  17 applications submitted over the period (`fct_funnel_daily`,
+  `applications_submitted_cum`); current statuses: applied 9, rejected 7,
+  discarded 10, interview 1.
 - **Join coverage:** 18 of 36 tracker rows trace back to a scanned posting URL —
   the other half came from manual sourcing, which is why the join is a left join
   with an explicit flag rather than a silent assumption.
