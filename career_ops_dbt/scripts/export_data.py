@@ -15,9 +15,12 @@ Anonymisation (on by default)
 This repository is public, so the committed sample is anonymised:
 
   * company names and slugs become stable pseudonyms ("co_1a2b3c"),
-  * posting URLs keep their host (the ATS vendor — that is the analytic
-    dimension) but their path is replaced by the pseudonym plus a hash of the
-    original URL,
+  * posting URLs keep only the ATS vendor's domain (the analytic dimension),
+    never the employer that hosts it: a tenant subdomain such as
+    "mayflower.recruitee.com" or "acme.wd5.myworkdayjobs.com" collapses to a
+    vendor-level host, and a company's own careers domain (careers.acme.com)
+    becomes "careers.example". The path is replaced by the pseudonym plus a
+    hash of the original URL,
   * free-text notes are dropped entirely.
 
 The URL rewrite is deterministic, so a tracker row and its scan-history row
@@ -50,6 +53,58 @@ TRACKER_ROW_RE = re.compile(r"^\|\s*(\d+)\s*\|")
 
 def digest(value: str) -> str:
     return hashlib.md5(value.encode("utf-8")).hexdigest()
+
+
+# ATS vendor domains. The host is part of the anonymised URL only because
+# `extract_ats` reads the vendor off it, so the subdomain — which is the
+# employer on workday/recruitee/icims — is dropped on purpose.
+VENDOR_HOSTS: list[tuple[str, str]] = [
+    ("greenhouse.io", "boards.greenhouse.io"),
+    ("lever.co", "jobs.lever.co"),
+    ("ashbyhq.com", "jobs.ashbyhq.com"),
+    ("smartrecruiters.com", "jobs.smartrecruiters.com"),
+    ("myworkdayjobs.com", "myworkdayjobs.com"),
+    ("workdayjobs.com", "myworkdayjobs.com"),
+    ("recruitee.com", "recruitee.com"),
+    ("workable.com", "workable.com"),
+    ("bamboohr.com", "bamboohr.com"),
+    ("icims.com", "icims.com"),
+    ("solid.jobs", "solid.jobs"),
+]
+FALLBACK_HOST = "careers.example"
+
+
+def anonymised_host(host: str) -> str:
+    """Vendor-level host for an ATS URL, a neutral host for anything else."""
+    lowered = host.lower()
+    for suffix, vendor_host in VENDOR_HOSTS:
+        if lowered == suffix or lowered.endswith("." + suffix):
+            return vendor_host
+    return FALLBACK_HOST
+
+
+def self_check() -> None:
+    """The vendor mapping is the load-bearing part of the anonymiser.
+
+    A tenant subdomain carries the employer (usfoods.wd1.myworkdayjobs.com,
+    mayflower.recruitee.com), a career page carries it in the domain, and
+    `extract_ats` still needs the vendor readable off the host.
+    """
+    cases = {
+        "boards.greenhouse.io": "boards.greenhouse.io",
+        "job-boards.eu.greenhouse.io": "boards.greenhouse.io",
+        "jobs.lever.co": "jobs.lever.co",
+        "jobs.ashbyhq.com": "jobs.ashbyhq.com",
+        "usfoods.wd1.myworkdayjobs.com": "myworkdayjobs.com",
+        "mayflower.recruitee.com": "recruitee.com",
+        "careers-en-nortal.icims.com": "icims.com",
+        "careers.nebius.com": "careers.example",
+        "www.adzuna.it": "careers.example",
+    }
+    for host, expected in cases.items():
+        actual = anonymised_host(host)
+        assert actual == expected, f"{host}: expected {expected}, got {actual}"
+    print(f"self-check ok ({len(cases)} hosts)")
 
 
 def read_tsv(path: Path) -> list[dict[str, str]]:
@@ -114,7 +169,7 @@ def anonymize_scan_rows(rows: list[dict[str, str]]) -> tuple[list[dict[str, str]
         pseudonym = "co_" + digest(source_name)[:6]
         original_url = (row.get("url") or "").strip()
         url_to_pseudonym.setdefault(original_url, pseudonym)
-        host = urlparse(original_url).hostname or "unknown.invalid"
+        host = anonymised_host(urlparse(original_url).hostname or "")
         row = dict(row)
         row["company"] = pseudonym
         row["normalized_company"] = pseudonym
@@ -135,7 +190,7 @@ def anonymize_tracker_rows(
         row = dict(row)
         row["company"] = pseudonym
         if original_url:
-            host = urlparse(original_url).hostname or "unknown.invalid"
+            host = anonymised_host(urlparse(original_url).hostname or "")
             row["url"] = f"https://{host}/{pseudonym}/jobs/{digest(original_url)[:10]}"
         out.append(row)
     return out
@@ -162,14 +217,26 @@ def read_status_log(path: Path) -> list[dict[str, str]]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Export career-ops text files to TSV")
-    parser.add_argument("--source", required=True, help="career-ops data directory")
+    parser.add_argument("--source", help="career-ops data directory")
     parser.add_argument("--out", default="data", help="output directory for the TSVs")
     parser.add_argument(
         "--no-anonymize",
         action="store_true",
         help="export real company names and URLs (local use only, never commit)",
     )
+    parser.add_argument(
+        "--self-check",
+        action="store_true",
+        help="verify the host anonymiser and exit; needs no --source",
+    )
     args = parser.parse_args()
+
+    if args.self_check:
+        self_check()
+        return
+
+    if not args.source:
+        parser.error("--source is required unless --self-check is given")
 
     source = Path(args.source)
     out_dir = Path(args.out)

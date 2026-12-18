@@ -116,9 +116,16 @@ across 233 companies, 36 evaluated vacancies, 36 status transitions:
 The committed TSVs are produced by `scripts/export_data.py`, which:
 
 - replaces company names with stable pseudonyms (`co_1a2b3c`),
-- rewrites posting URLs to keep the host (the ATS vendor — an analytic
-  dimension) and replace the path with the pseudonym plus a URL hash,
+- rewrites posting URLs to keep only the ATS vendor's domain and replace the
+  path with the pseudonym plus a URL hash — a tenant subdomain that names the
+  employer (`usfoods.wd1.myworkdayjobs.com`, `mayflower.recruitee.com`)
+  collapses to the vendor host, and a company's own careers domain
+  (`careers.nebius.com`) becomes `careers.example`,
 - drops free-text notes entirely.
+
+The vendor is kept because it is an analytic dimension — `extract_ats` reads it
+off the host, and the ATS mix is one of the questions this project answers.
+`scripts/export_data.py --self-check` pins the host mapping.
 
 The rewrite is deterministic, so a tracker row and its scan-history row still
 hash to the same `job_url_hash` and the join still works. `--no-anonymize`

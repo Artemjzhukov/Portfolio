@@ -1,17 +1,17 @@
 url	first_seen	portal	title	company	status	location	fingerprint	posted_at	trust_score	trust_flags	normalized_company
-https://careers.hellofresh.com/co_f16b00/jobs/3fd03df169	2026-09-21	greenhouse-api	Associate Manager, Supply Chain Enablement	co_f16b00	added	Toronto, Ontario, Canada	ec4d2299187698a7	2026-09-18			co_f16b00
-https://careers.hellofresh.com/co_f16b00/jobs/2ff1b7912f	2026-09-21	greenhouse-api	Coordinateur Supply Chain - (H/F/N)	co_f16b00	added	Lisses, Essonne, France	003312a793aa3dcd	2026-09-21			co_f16b00
-https://careers.hellofresh.com/co_f16b00/jobs/eb8cb50f9c	2026-09-21	greenhouse-api	Manager, Product Insights	co_f16b00	added	Boulder, Colorado, United States; Chicago, Illinois, United States; New York, NY, United States	813346efcab35fc6	2026-09-21			co_f16b00
-https://apply.workable.com/co_91ddd3/jobs/5054a01a0f	2026-09-21	workable-api	Senior Open-Source Python Engineer, ML Developer Tools - EMEA Remote	co_91ddd3	added	France	36fcd184898dab49	2026-09-21			co_91ddd3
-https://apply.workable.com/co_91ddd3/jobs/4c1ef03d08	2026-09-21	workable-api	Senior Open-Source Python Engineer, ML Developer Tools - US Remote	co_91ddd3	added	United States	36fcd184898dab49	2026-09-21			co_91ddd3
-https://sumup.com/co_559128/jobs/bd4dcba63b	2026-09-21	greenhouse-api	Senior Product Data Analyst - Payments	co_559128	added	Sofia, Bulgaria	a02060c58de29433	2026-09-21			co_559128
-https://wayve.firststage.co/co_3eb267/jobs/7c9bdfd553	2026-09-21	greenhouse-api	Staff Machine Learning Software Engineer	co_3eb267	added	Sunnyvale	b5c64b6c1f61378b	2026-09-18			co_3eb267
+https://careers.example/co_f16b00/jobs/3fd03df169	2026-09-21	greenhouse-api	Associate Manager, Supply Chain Enablement	co_f16b00	added	Toronto, Ontario, Canada	ec4d2299187698a7	2026-09-18			co_f16b00
+https://careers.example/co_f16b00/jobs/2ff1b7912f	2026-09-21	greenhouse-api	Coordinateur Supply Chain - (H/F/N)	co_f16b00	added	Lisses, Essonne, France	003312a793aa3dcd	2026-09-21			co_f16b00
+https://careers.example/co_f16b00/jobs/eb8cb50f9c	2026-09-21	greenhouse-api	Manager, Product Insights	co_f16b00	added	Boulder, Colorado, United States; Chicago, Illinois, United States; New York, NY, United States	813346efcab35fc6	2026-09-21			co_f16b00
+https://workable.com/co_91ddd3/jobs/5054a01a0f	2026-09-21	workable-api	Senior Open-Source Python Engineer, ML Developer Tools - EMEA Remote	co_91ddd3	added	France	36fcd184898dab49	2026-09-21			co_91ddd3
+https://workable.com/co_91ddd3/jobs/4c1ef03d08	2026-09-21	workable-api	Senior Open-Source Python Engineer, ML Developer Tools - US Remote	co_91ddd3	added	United States	36fcd184898dab49	2026-09-21			co_91ddd3
+https://careers.example/co_559128/jobs/bd4dcba63b	2026-09-21	greenhouse-api	Senior Product Data Analyst - Payments	co_559128	added	Sofia, Bulgaria	a02060c58de29433	2026-09-21			co_559128
+https://careers.example/co_3eb267/jobs/7c9bdfd553	2026-09-21	greenhouse-api	Staff Machine Learning Software Engineer	co_3eb267	added	Sunnyvale	b5c64b6c1f61378b	2026-09-18			co_3eb267
 https://jobs.ashbyhq.com/co_d561c7/jobs/6156a0759b	2026-09-21	ashby-api	Lead Machine Learning Engineer	co_d561c7	added	UK - London	a83f94f8a9e40feb	2026-09-21			co_d561c7
 https://jobs.ashbyhq.com/co_d561c7/jobs/c7f1d2c2a3	2026-09-21	ashby-api	Principal Research Scientist - AI Safety	co_d561c7	added	UK - London	f03f02512ff68bf9	2026-09-21			co_d561c7
-https://careers-en-nortal.icims.com/co_b2f8da/jobs/c3e31f11ca	2026-09-21	icims-api	Senior Analytics Engineer	co_b2f8da	added						co_b2f8da
-https://careers-en-nortal.icims.com/co_b2f8da/jobs/1b69879435	2026-09-21	icims-api	AI Engineer	co_b2f8da	added						co_b2f8da
-https://careers-en-nortal.icims.com/co_b2f8da/jobs/27d95738d0	2026-09-21	icims-api	Business Analyst	co_b2f8da	added						co_b2f8da
-https://careers-en-nortal.icims.com/co_b2f8da/jobs/1e2de56152	2026-09-21	icims-api	Industry Principal - connected products, aftermarket & predictive services	co_b2f8da	added						co_b2f8da
+https://icims.com/co_b2f8da/jobs/c3e31f11ca	2026-09-21	icims-api	Senior Analytics Engineer	co_b2f8da	added						co_b2f8da
+https://icims.com/co_b2f8da/jobs/1b69879435	2026-09-21	icims-api	AI Engineer	co_b2f8da	added						co_b2f8da
+https://icims.com/co_b2f8da/jobs/27d95738d0	2026-09-21	icims-api	Business Analyst	co_b2f8da	added						co_b2f8da
+https://icims.com/co_b2f8da/jobs/1e2de56152	2026-09-21	icims-api	Industry Principal - connected products, aftermarket & predictive services	co_b2f8da	added						co_b2f8da
 https://jobs.lever.co/co_9aeab8/jobs/c347b1b345	2026-09-21	lever-api	Research Scientist - Personalization	co_9aeab8	added	New York, NY		2026-09-21			co_9aeab8
 https://jobs.lever.co/co_9aeab8/jobs/7ee93eae68	2026-09-21	lever-api	Senior Applied Research Scientist - Personalization	co_9aeab8	added	London; Stockholm		2026-09-21			co_9aeab8
 https://jobs.lever.co/co_8d3398/jobs/7d2cd8d87b	2026-09-21	lever-api	Finance Data Analyst	co_8d3398	added	Poland; Spain	8329d4d1aaa99677	2026-09-21			co_8d3398
@@ -35,46 +35,46 @@ https://solid.jobs/co_d07d4f/jobs/7e4a0fe490	2026-09-21	solidjobs-api	System Ana
 https://solid.jobs/co_aad3fc/jobs/631d2dd2ef	2026-09-21	solidjobs-api	Senior Business Analyst	co_aad3fc	added	Wrocław					co_aad3fc
 https://solid.jobs/co_d07d4f/jobs/bb9b00bf06	2026-09-21	solidjobs-api	Senior AI Engineer	co_d07d4f	added	Warszawa					co_d07d4f
 https://solid.jobs/co_cd6fbc/jobs/4607049448	2026-09-21	solidjobs-api	Senior Salesforce / CRM Analytics Specialist	co_cd6fbc	added	Warszawa					co_cd6fbc
-https://careers.allianz.com/co_66ace9/jobs/4d48a972a5	2026-09-21	phenom-api	​​Claims Performance and Insights Specialist​	co_66ace9	added	Sydney, New South Wales, Australia, 2000		2026-09-18			co_66ace9
-https://careers.allianz.com/co_66ace9/jobs/31276539dd	2026-09-21	phenom-api	Data & AI Engineer (m/f/d)	co_66ace9	added	Barcelona, Barcelona, Spain, 08005		2026-09-18			co_66ace9
-https://careers.allianz.com/co_66ace9/jobs/25df7aac22	2026-09-21	phenom-api	Financial Business Analyst (m/f/d)	co_66ace9	added	BARCELONA, Barcelona, Spain, 08005		2026-09-21			co_66ace9
-https://careers.allianz.com/co_66ace9/jobs/9ca5452a47	2026-09-21	phenom-api	Senior Business Analyst, Strategic Transformation	co_66ace9	added	London, United Kingdom, EC2N 3AR		2026-09-18			co_66ace9
-https://jobs.volkswagen-group.com/co_fdfe5f/jobs/857f0064f0	2026-09-21	successfactors-api	Principal Data Scientist	co_fdfe5f	added						co_fdfe5f
-https://jobs.volkswagen-group.com/co_fdfe5f/jobs/a94d345554	2026-09-21	successfactors-api	Senior Software Engineer for AI Machine Learning Group ConMod (f/m/d)	co_fdfe5f	added	Ingolstadt					co_fdfe5f
-https://jobs.volkswagen-group.com/co_fdfe5f/jobs/e46256194e	2026-09-21	successfactors-api	AI Engineer	co_fdfe5f	added	Valencia					co_fdfe5f
-https://jobs.volkswagen-group.com/co_fdfe5f/jobs/9982d2b7f6	2026-09-21	successfactors-api	ESP. FLUJO INTERNO MASTER DATA	co_fdfe5f	added						co_fdfe5f
-https://jobs.bmwgroup.com/co_71913f/jobs/a04ee87304	2026-09-21	successfactors-api	Estágio em Data Analytics (Saúde e Segurança Ocupacional)	co_71913f	added	Araquari, BRA,					co_71913f
-https://job-boards.greenhouse.io/co_732cf9/jobs/a17269e4c8	2026-09-22	greenhouse-full	Senior Data Scientist	co_732cf9	added	Atlanta, Georgia	00a6b801f8790509	2026-09-21			co_732cf9
-https://job-boards.greenhouse.io/co_871991/jobs/19896af999	2026-09-22	greenhouse-full	Senior, Machine Learning Engineer - Camera Model	co_871991	added	Remote - U.S	3c63d8ca947f4079	2026-09-21			co_871991
+https://careers.example/co_66ace9/jobs/4d48a972a5	2026-09-21	phenom-api	​​Claims Performance and Insights Specialist​	co_66ace9	added	Sydney, New South Wales, Australia, 2000		2026-09-18			co_66ace9
+https://careers.example/co_66ace9/jobs/31276539dd	2026-09-21	phenom-api	Data & AI Engineer (m/f/d)	co_66ace9	added	Barcelona, Barcelona, Spain, 08005		2026-09-18			co_66ace9
+https://careers.example/co_66ace9/jobs/25df7aac22	2026-09-21	phenom-api	Financial Business Analyst (m/f/d)	co_66ace9	added	BARCELONA, Barcelona, Spain, 08005		2026-09-21			co_66ace9
+https://careers.example/co_66ace9/jobs/9ca5452a47	2026-09-21	phenom-api	Senior Business Analyst, Strategic Transformation	co_66ace9	added	London, United Kingdom, EC2N 3AR		2026-09-18			co_66ace9
+https://careers.example/co_fdfe5f/jobs/857f0064f0	2026-09-21	successfactors-api	Principal Data Scientist	co_fdfe5f	added						co_fdfe5f
+https://careers.example/co_fdfe5f/jobs/a94d345554	2026-09-21	successfactors-api	Senior Software Engineer for AI Machine Learning Group ConMod (f/m/d)	co_fdfe5f	added	Ingolstadt					co_fdfe5f
+https://careers.example/co_fdfe5f/jobs/e46256194e	2026-09-21	successfactors-api	AI Engineer	co_fdfe5f	added	Valencia					co_fdfe5f
+https://careers.example/co_fdfe5f/jobs/9982d2b7f6	2026-09-21	successfactors-api	ESP. FLUJO INTERNO MASTER DATA	co_fdfe5f	added						co_fdfe5f
+https://careers.example/co_71913f/jobs/a04ee87304	2026-09-21	successfactors-api	Estágio em Data Analytics (Saúde e Segurança Ocupacional)	co_71913f	added	Araquari, BRA,					co_71913f
+https://boards.greenhouse.io/co_732cf9/jobs/a17269e4c8	2026-09-22	greenhouse-full	Senior Data Scientist	co_732cf9	added	Atlanta, Georgia	00a6b801f8790509	2026-09-21			co_732cf9
+https://boards.greenhouse.io/co_871991/jobs/19896af999	2026-09-22	greenhouse-full	Senior, Machine Learning Engineer - Camera Model	co_871991	added	Remote - U.S	3c63d8ca947f4079	2026-09-21			co_871991
 https://jobs.ashbyhq.com/co_9d63a0/jobs/21778bcf73	2026-09-22	ashby-full	Data Analytics Engineer	co_9d63a0	added	LATAM · Remote	a778b11b0dc5b0e5	2026-09-21			co_9d63a0
-https://job-boards.greenhouse.io/co_a90f55/jobs/e2f06cb230	2026-09-22	greenhouse-full	Healthcare Claims - Senior Data Analyst	co_a90f55	added	Remote US Based	1517e9382634024d	2026-09-21			co_a90f55
-https://job-boards.greenhouse.io/co_25ad46/jobs/64cea07f2a	2026-09-22	greenhouse-full	Educational Data Analyst	co_25ad46	added	Remote - US	9216dd36f06e916e	2026-09-21			co_25ad46
-https://job-boards.greenhouse.io/co_3043a7/jobs/a8682b447b	2026-09-22	greenhouse-full	Director, Analytics Systems	co_3043a7	added	Boston, MA / Remote	bd31bef67f73487f	2026-09-21			co_3043a7
+https://boards.greenhouse.io/co_a90f55/jobs/e2f06cb230	2026-09-22	greenhouse-full	Healthcare Claims - Senior Data Analyst	co_a90f55	added	Remote US Based	1517e9382634024d	2026-09-21			co_a90f55
+https://boards.greenhouse.io/co_25ad46/jobs/64cea07f2a	2026-09-22	greenhouse-full	Educational Data Analyst	co_25ad46	added	Remote - US	9216dd36f06e916e	2026-09-21			co_25ad46
+https://boards.greenhouse.io/co_3043a7/jobs/a8682b447b	2026-09-22	greenhouse-full	Director, Analytics Systems	co_3043a7	added	Boston, MA / Remote	bd31bef67f73487f	2026-09-21			co_3043a7
 https://jobs.ashbyhq.com/co_880e13/jobs/54defe03ab	2026-09-22	ashby-full	Director, Decision Science	co_880e13	added	US-REMOTE	fc65f4a16fe83f7f	2026-09-21			co_880e13
-https://www.newrocket.com/co_6b8495/jobs/34543838fd	2026-09-22	greenhouse-full	AI/ML Architect	co_6b8495	added	India - Remote	1fb28ee40448a2e0	2026-09-21			co_6b8495
-https://job-boards.greenhouse.io/co_1d0b9e/jobs/a79ec9567f	2026-09-22	greenhouse-full	Director, Supplemental & Group Analytics	co_1d0b9e	added	Springfield, IL, Remote	df5ac4c31a28f35c	2026-09-21			co_1d0b9e
-https://www.pinterestcareers.com/co_bb6ec8/jobs/e73819f7de	2026-09-22	greenhouse-full	Software Engineer II, Data Analytics & Engineering	co_bb6ec8	added	San Francisco, CA, US; Remote, US	2b5b530fac4e1c74	2026-09-19			co_bb6ec8
-https://www.fivetran.com/co_f5f9e6/jobs/cf5ea9e786	2026-09-22	greenhouse-full	Senior Analyst, GTM Analytics	co_f5f9e6	added	CRI - Remote	3fba8051828c4979	2026-09-18			co_f5f9e6
-https://job-boards.greenhouse.io/co_3d6a76/jobs/065c047345	2026-09-22	greenhouse-full	Senior Analytics Engineer - GTM	co_3d6a76	added	Mexico - Remote	c214496001eff8c5	2026-09-18			co_3d6a76
-https://www.fivetran.com/co_f5f9e6/jobs/42af60e537	2026-09-22	greenhouse-full	Analyst, GTM Analytics	co_f5f9e6	added	CRI - Remote	9eaa809708ecc072	2026-09-18			co_f5f9e6
-https://job-boards.greenhouse.io/co_e279b8/jobs/63bbbb3e4d	2026-09-22	greenhouse-full	Senior Analyst, Pricing and Business Analytics	co_e279b8	added	Remote · HQ	3b5727340a68e423	2026-09-18			co_e279b8
-https://www.niche.com/co_7c7c84/jobs/b41e9febe7	2026-09-22	greenhouse-full	Sr. Analytics Engineer (Brazil and Argentina Only)	co_7c7c84	added	Remote · Remote	35c9872e66573562	2026-09-18			co_7c7c84
+https://careers.example/co_6b8495/jobs/34543838fd	2026-09-22	greenhouse-full	AI/ML Architect	co_6b8495	added	India - Remote	1fb28ee40448a2e0	2026-09-21			co_6b8495
+https://boards.greenhouse.io/co_1d0b9e/jobs/a79ec9567f	2026-09-22	greenhouse-full	Director, Supplemental & Group Analytics	co_1d0b9e	added	Springfield, IL, Remote	df5ac4c31a28f35c	2026-09-21			co_1d0b9e
+https://careers.example/co_bb6ec8/jobs/e73819f7de	2026-09-22	greenhouse-full	Software Engineer II, Data Analytics & Engineering	co_bb6ec8	added	San Francisco, CA, US; Remote, US	2b5b530fac4e1c74	2026-09-19			co_bb6ec8
+https://careers.example/co_f5f9e6/jobs/cf5ea9e786	2026-09-22	greenhouse-full	Senior Analyst, GTM Analytics	co_f5f9e6	added	CRI - Remote	3fba8051828c4979	2026-09-18			co_f5f9e6
+https://boards.greenhouse.io/co_3d6a76/jobs/065c047345	2026-09-22	greenhouse-full	Senior Analytics Engineer - GTM	co_3d6a76	added	Mexico - Remote	c214496001eff8c5	2026-09-18			co_3d6a76
+https://careers.example/co_f5f9e6/jobs/42af60e537	2026-09-22	greenhouse-full	Analyst, GTM Analytics	co_f5f9e6	added	CRI - Remote	9eaa809708ecc072	2026-09-18			co_f5f9e6
+https://boards.greenhouse.io/co_e279b8/jobs/63bbbb3e4d	2026-09-22	greenhouse-full	Senior Analyst, Pricing and Business Analytics	co_e279b8	added	Remote · HQ	3b5727340a68e423	2026-09-18			co_e279b8
+https://careers.example/co_7c7c84/jobs/b41e9febe7	2026-09-22	greenhouse-full	Sr. Analytics Engineer (Brazil and Argentina Only)	co_7c7c84	added	Remote · Remote	35c9872e66573562	2026-09-18			co_7c7c84
 https://jobs.ashbyhq.com/co_c5c849/jobs/37a262f160	2026-09-22	ashby-full	Head of Economic Research & Data Insights	co_c5c849	added	NerdWallet US · Remote	cdcaeacd4588bb04	2026-09-18			co_c5c849
-https://job-boards.greenhouse.io/co_4130b0/jobs/733d010552	2026-09-22	greenhouse-full	Sr. Analyst, Health Plan Analytics	co_4130b0	added	Remote · Remote	517b2572b5aae924	2026-09-18			co_4130b0
-https://www.niche.com/co_7c7c84/jobs/ac296efaa2	2026-09-22	greenhouse-full	Analytics Engineer	co_7c7c84	added	Remote · Remote	34897d26e5c14aea	2026-09-18			co_7c7c84
+https://boards.greenhouse.io/co_4130b0/jobs/733d010552	2026-09-22	greenhouse-full	Sr. Analyst, Health Plan Analytics	co_4130b0	added	Remote · Remote	517b2572b5aae924	2026-09-18			co_4130b0
+https://careers.example/co_7c7c84/jobs/ac296efaa2	2026-09-22	greenhouse-full	Analytics Engineer	co_7c7c84	added	Remote · Remote	34897d26e5c14aea	2026-09-18			co_7c7c84
 https://jobs.ashbyhq.com/co_61eb6b/jobs/ce06fe7977	2026-09-22	ashby-full	Director of Data and Analytics	co_61eb6b	added	Remote	00a3027d2c20a325	2026-09-18			co_61eb6b
-https://job-boards.eu.greenhouse.io/co_a50695/jobs/e33879cd23	2026-09-22	greenhouse-full	Machine Learning Engineer (Computer Vision & VLM)	co_a50695	added	Remote · Remote	4c3fb76b41eae422	2026-09-18			co_a50695
-https://job-boards.greenhouse.io/co_2105d8/jobs/e4db897aeb	2026-09-22	greenhouse-full	Senior Data Engineer (AI/ML)	co_2105d8	added	India (Remote)	9d291aae4960bcaa	2026-09-18			co_2105d8
-https://job-boards.greenhouse.io/co_eea05b/jobs/957fcf5686	2026-09-22	greenhouse-full	Senior Data Scientist, Safety & Security	co_eea05b	added	Remote · No Office	0f97b61bcd80f819	2026-09-17			co_eea05b
-https://job-boards.greenhouse.io/co_13ca6c/jobs/ee591f6fa7	2026-09-22	greenhouse-full	Data Analyst, Stewardship	co_13ca6c	added	Chicago, Houston, Remote	960e55abdb61d813	2026-09-17			co_13ca6c
-https://job-boards.greenhouse.io/co_a7b305/jobs/54b309027a	2026-09-22	greenhouse-full	Sr Analytics Engineer	co_a7b305	added	Remote · Austin, TX · Remote	ee33c1a7f231ec90	2026-09-17			co_a7b305
-https://c3.ai/co_456247/jobs/439a831dd7	2026-09-22	greenhouse-full	Industry Solution Leader - Heavy Industrial (EAF / Mini-Mill Supply Chain and Asset Performance)	co_456247	added	Atlanta, Georgia, United States	b5ca3334826df483	2026-09-17			co_456247
-https://job-boards.greenhouse.io/co_c325ce/jobs/0fa40a4453	2026-09-22	greenhouse-full	Senior Analyst, Reporting & Analytics	co_c325ce	added	Remote · Remote	936e05641663dfb6	2026-09-17			co_c325ce
+https://boards.greenhouse.io/co_a50695/jobs/e33879cd23	2026-09-22	greenhouse-full	Machine Learning Engineer (Computer Vision & VLM)	co_a50695	added	Remote · Remote	4c3fb76b41eae422	2026-09-18			co_a50695
+https://boards.greenhouse.io/co_2105d8/jobs/e4db897aeb	2026-09-22	greenhouse-full	Senior Data Engineer (AI/ML)	co_2105d8	added	India (Remote)	9d291aae4960bcaa	2026-09-18			co_2105d8
+https://boards.greenhouse.io/co_eea05b/jobs/957fcf5686	2026-09-22	greenhouse-full	Senior Data Scientist, Safety & Security	co_eea05b	added	Remote · No Office	0f97b61bcd80f819	2026-09-17			co_eea05b
+https://boards.greenhouse.io/co_13ca6c/jobs/ee591f6fa7	2026-09-22	greenhouse-full	Data Analyst, Stewardship	co_13ca6c	added	Chicago, Houston, Remote	960e55abdb61d813	2026-09-17			co_13ca6c
+https://boards.greenhouse.io/co_a7b305/jobs/54b309027a	2026-09-22	greenhouse-full	Sr Analytics Engineer	co_a7b305	added	Remote · Austin, TX · Remote	ee33c1a7f231ec90	2026-09-17			co_a7b305
+https://careers.example/co_456247/jobs/439a831dd7	2026-09-22	greenhouse-full	Industry Solution Leader - Heavy Industrial (EAF / Mini-Mill Supply Chain and Asset Performance)	co_456247	added	Atlanta, Georgia, United States	b5ca3334826df483	2026-09-17			co_456247
+https://boards.greenhouse.io/co_c325ce/jobs/0fa40a4453	2026-09-22	greenhouse-full	Senior Analyst, Reporting & Analytics	co_c325ce	added	Remote · Remote	936e05641663dfb6	2026-09-17			co_c325ce
 https://jobs.ashbyhq.com/co_e37d70/jobs/11ca981ee2	2026-09-22	ashby-full	Senior AI Engineer, Location AI	co_e37d70	added	Mapbox Helsinki · Remote	0614f6fb4b9e4cd4	2026-09-17			co_e37d70
-https://www.vml.com/co_a5972a/jobs/db5fc7dbe9	2026-09-22	greenhouse-full	Associate Director, CRM Analytics	co_a5972a	added	Atlanta, Georgia, United States; Chicago, Illinois, United States; Dallas, Texas, United States; Kansas City, Missouri, United States; Los Angeles, California, United States; Minneapolis, Minnesota, United States; New York, New York, United States; Seattle, Washington, United States	13e4f9ec7aae6eae	2026-09-17			co_a5972a
+https://careers.example/co_a5972a/jobs/db5fc7dbe9	2026-09-22	greenhouse-full	Associate Director, CRM Analytics	co_a5972a	added	Atlanta, Georgia, United States; Chicago, Illinois, United States; Dallas, Texas, United States; Kansas City, Missouri, United States; Los Angeles, California, United States; Minneapolis, Minnesota, United States; New York, New York, United States; Seattle, Washington, United States	13e4f9ec7aae6eae	2026-09-17			co_a5972a
 https://jobs.ashbyhq.com/co_a13afc/jobs/3fd9326098	2026-09-22	ashby-full	Head of Data Science	co_a13afc	added	UK · Portugal · Ireland · Remote	dfa475ff4ee0e245	2026-09-17			co_a13afc
-https://job-boards.eu.greenhouse.io/co_31e3e7/jobs/4b4bcb041a	2026-09-22	greenhouse-full	Business Development Director – Supply Chain Center of Excellence (CoE)	co_31e3e7	added	Norway (remote)	bd10ffe6544a9464	2026-09-17			co_31e3e7
-https://job-boards.greenhouse.io/co_e85c5d/jobs/6be969e4e5	2026-09-22	greenhouse-full	HR Technology & Analytics Specialist (Contractor)	co_e85c5d	added	Remote Based - US	6d5a91952f6a7be3	2026-09-17			co_e85c5d
+https://boards.greenhouse.io/co_31e3e7/jobs/4b4bcb041a	2026-09-22	greenhouse-full	Business Development Director – Supply Chain Center of Excellence (CoE)	co_31e3e7	added	Norway (remote)	bd10ffe6544a9464	2026-09-17			co_31e3e7
+https://boards.greenhouse.io/co_e85c5d/jobs/6be969e4e5	2026-09-22	greenhouse-full	HR Technology & Analytics Specialist (Contractor)	co_e85c5d	added	Remote Based - US	6d5a91952f6a7be3	2026-09-17			co_e85c5d
 https://jobs.ashbyhq.com/co_261a49/jobs/2732bd87c7	2026-09-22	ashby-full	Senior Data Analyst (BigQuery): Health & Wellness (3-month project)	co_261a49	added	Panama · Remote	3204ce444135dd21	2026-09-17			co_261a49
 https://jobs.ashbyhq.com/co_261a49/jobs/c5d99753b2	2026-09-22	ashby-full	Senior Data Analyst (BigQuery): Health & Wellness (3-month project)	co_261a49	added	Bogota · Santo Domingo · Dominican Republic · Remote	3204ce444135dd21	2026-09-17			co_261a49
 https://jobs.ashbyhq.com/co_261a49/jobs/a01a9dadac	2026-09-22	ashby-full	Senior Data Analyst (BigQuery): Health & Wellness (3-month project)	co_261a49	added	Bogota · Remote	3204ce444135dd21	2026-09-17			co_261a49
@@ -84,13 +84,13 @@ https://jobs.ashbyhq.com/co_261a49/jobs/f2f7e82bdb	2026-09-22	ashby-full	Senior 
 https://jobs.ashbyhq.com/co_d99ce2/jobs/6556340878	2026-09-22	ashby-full	ML Engineer – Threat Detection Models	co_d99ce2	added	India · Remote	a18dd71ba033fcc7	2026-09-17			co_d99ce2
 https://jobs.ashbyhq.com/co_d99ce2/jobs/c284c83785	2026-09-22	ashby-full	AI Engineer – Agentic AI & Cloud Discovery	co_d99ce2	added	India · Remote	a5cfb63d2490d4fd	2026-09-17			co_d99ce2
 https://jobs.ashbyhq.com/co_978792/jobs/53e9d2e2d7	2026-09-22	ashby-full	Senior Analytics Engineer	co_978792	added	Remote - US	9ae1b52721c5cc62	2026-09-17			co_978792
-https://seranking.com/co_83755a/jobs/a7a096488d	2026-09-22	greenhouse-full	Lead Applied Scientist - AI Search & Brand Intelligence	co_83755a	added	Europe - Remote	49e751842bd2a115	2026-09-17			co_83755a
-https://www.enterprisedb.com/co_661f35/jobs/96531af2bb	2026-09-22	greenhouse-full	AI & Analytics Account Executive - Germany	co_661f35	added	EMEA	078dcb8509a6b8b8	2026-09-17			co_661f35
-https://www.enterprisedb.com/co_661f35/jobs/36833c025e	2026-09-22	greenhouse-full	AI & Analytics Account Executive - MEA	co_661f35	added	EMEA	078d4b9509a638b8	2026-09-17			co_661f35
-https://www.enterprisedb.com/co_661f35/jobs/68f567f0c7	2026-09-22	greenhouse-full	AI Analytics Account Executive - UK	co_661f35	added	EMEA	038d4b8489aeb8b8	2026-09-17			co_661f35
+https://careers.example/co_83755a/jobs/a7a096488d	2026-09-22	greenhouse-full	Lead Applied Scientist - AI Search & Brand Intelligence	co_83755a	added	Europe - Remote	49e751842bd2a115	2026-09-17			co_83755a
+https://careers.example/co_661f35/jobs/96531af2bb	2026-09-22	greenhouse-full	AI & Analytics Account Executive - Germany	co_661f35	added	EMEA	078dcb8509a6b8b8	2026-09-17			co_661f35
+https://careers.example/co_661f35/jobs/36833c025e	2026-09-22	greenhouse-full	AI & Analytics Account Executive - MEA	co_661f35	added	EMEA	078d4b9509a638b8	2026-09-17			co_661f35
+https://careers.example/co_661f35/jobs/68f567f0c7	2026-09-22	greenhouse-full	AI Analytics Account Executive - UK	co_661f35	added	EMEA	038d4b8489aeb8b8	2026-09-17			co_661f35
 https://jobs.ashbyhq.com/co_dd21c7/jobs/c8191fbee3	2026-09-22	ashby-full	Marketing & Data Analyst	co_dd21c7	added	Remote | Worldwide	2663a57e1af53cdf	2026-09-17			co_dd21c7
-https://job-boards.greenhouse.io/co_6b848f/jobs/92a9520b9d	2026-09-22	greenhouse-full	Business Analyst	co_6b848f	added	Remote/Hybrid if local to Maryland	e9be9d9c8eac9a68	2026-09-17			co_6b848f
-https://www.coinbase.com/co_b0b92c/jobs/5dcfafca61	2026-09-22	greenhouse-full	Senior Data Scientist, Product	co_b0b92c	added	Remote - UK	a016e6c70c1054ba	2026-09-16			co_b0b92c
+https://boards.greenhouse.io/co_6b848f/jobs/92a9520b9d	2026-09-22	greenhouse-full	Business Analyst	co_6b848f	added	Remote/Hybrid if local to Maryland	e9be9d9c8eac9a68	2026-09-17			co_6b848f
+https://careers.example/co_b0b92c/jobs/5dcfafca61	2026-09-22	greenhouse-full	Senior Data Scientist, Product	co_b0b92c	added	Remote - UK	a016e6c70c1054ba	2026-09-16			co_b0b92c
 https://jobs.lever.co/co_d3f49b/jobs/89b37c9c98	2026-09-22	lever-full	Senior Technical Account Manager - SIEM/Security Analytics (US Remote)	co_d3f49b	added	Seattle, WA	439967780ba3cd1a	2026-09-16			co_d3f49b
 https://jobs.lever.co/co_d3f49b/jobs/416007885a	2026-09-22	lever-full	Senior Technical Account Manager - SIEM/Security Analytics (US Remote)	co_d3f49b	added	Houston, Texas	03b967780fe3cd1a	2026-09-16			co_d3f49b
 https://jobs.lever.co/co_d3f49b/jobs/95c33b8c4f	2026-09-22	lever-full	Senior Technical Account Manager - SIEM/Security Analytics (US Remote)	co_d3f49b	added	Philadelphia, PA	439967780ba3cd1a	2026-09-16			co_d3f49b
@@ -107,276 +107,276 @@ https://jobs.lever.co/co_d3f49b/jobs/a8fd1f0634	2026-09-22	lever-full	Senior Tec
 https://jobs.lever.co/co_d3f49b/jobs/4b2072abc1	2026-09-22	lever-full	Senior Technical Account Manager - SIEM/Security Analytics (US Remote)	co_d3f49b	added	Denver, CO	439967780ba3cd1a	2026-09-16			co_d3f49b
 https://jobs.lever.co/co_d3f49b/jobs/c948dd7efa	2026-09-22	lever-full	Senior Technical Account Manager - SIEM/Security Analytics (US Remote)	co_d3f49b	added	San Diego, California	439967780ba3cd1a	2026-09-16			co_d3f49b
 https://jobs.ashbyhq.com/co_796ba6/jobs/937e740b6c	2026-09-22	ashby-full	Data and ML Infrastructure Engineer	co_796ba6	added	Remote	8e4e35dfecc2d496	2026-09-16			co_796ba6
-https://job-boards.greenhouse.io/co_4a8769/jobs/250e454246	2026-09-22	greenhouse-full	Dynamics 365 Finance & Supply Chain Management (F&SCM) Solution Architect	co_4a8769	added	Remote · Global Business Applications	da53bc6e9a61552e	2026-09-16			co_4a8769
+https://boards.greenhouse.io/co_4a8769/jobs/250e454246	2026-09-22	greenhouse-full	Dynamics 365 Finance & Supply Chain Management (F&SCM) Solution Architect	co_4a8769	added	Remote · Global Business Applications	da53bc6e9a61552e	2026-09-16			co_4a8769
 https://jobs.ashbyhq.com/co_796ba6/jobs/701e9bc84e	2026-09-22	ashby-full	Engineering Manager, Perception and Machine Learning	co_796ba6	added	Remote	986a8c4e7e715887	2026-09-16			co_796ba6
-https://job-boards.greenhouse.io/co_31bc22/jobs/a126d75871	2026-09-22	greenhouse-full	Senior Machine Learning Engineer, Static World	co_31bc22	added	Pittsburgh, PA or Remote	0967f8d659b1ee22	2026-09-16			co_31bc22
-https://abnormal.ai/co_2bce26/jobs/7c2cbbc3cb	2026-09-22	greenhouse-full	Machine Learning Engineer II - Behavioral Security Products	co_2bce26	added	Remote - UK	7f5a78651db5e4ad	2026-09-16			co_2bce26
+https://boards.greenhouse.io/co_31bc22/jobs/a126d75871	2026-09-22	greenhouse-full	Senior Machine Learning Engineer, Static World	co_31bc22	added	Pittsburgh, PA or Remote	0967f8d659b1ee22	2026-09-16			co_31bc22
+https://careers.example/co_2bce26/jobs/7c2cbbc3cb	2026-09-22	greenhouse-full	Machine Learning Engineer II - Behavioral Security Products	co_2bce26	added	Remote - UK	7f5a78651db5e4ad	2026-09-16			co_2bce26
 https://jobs.lever.co/co_838679/jobs/806152968d	2026-09-22	lever-full	Military Aircraft Data Analyst	co_838679	added	Remote	32460d539d205e42	2026-09-16			co_838679
-https://job-boards.greenhouse.io/co_6b848f/jobs/d88c49d102	2026-09-22	greenhouse-full	Data Analyst	co_6b848f	added	Remote/Hybrid if local to Maryland	3196299b9c9a023a	2026-09-16			co_6b848f
+https://boards.greenhouse.io/co_6b848f/jobs/d88c49d102	2026-09-22	greenhouse-full	Data Analyst	co_6b848f	added	Remote/Hybrid if local to Maryland	3196299b9c9a023a	2026-09-16			co_6b848f
 https://jobs.ashbyhq.com/co_c75913/jobs/be27f48001	2026-09-22	ashby-full	Data Scientist	co_c75913	added	Remote	974504d49fe1d617	2026-09-16			co_c75913
 https://jobs.ashbyhq.com/co_f18ad8/jobs/ea600df2a4	2026-09-22	ashby-full	Senior Applied AI Engineer, AI Platform	co_f18ad8	added	Portugal · Remote	acbd5862b22074b4	2026-09-16			co_f18ad8
-https://job-boards.greenhouse.io/co_1fcdd1/jobs/0cfb1f2375	2026-09-22	greenhouse-full	Product-Focused Data Scientist (LLM Products)	co_1fcdd1	added	Remote or NYC	ce7c10c5052c146c	2026-09-16			co_1fcdd1
+https://boards.greenhouse.io/co_1fcdd1/jobs/0cfb1f2375	2026-09-22	greenhouse-full	Product-Focused Data Scientist (LLM Products)	co_1fcdd1	added	Remote or NYC	ce7c10c5052c146c	2026-09-16			co_1fcdd1
 https://jobs.lever.co/co_5309a4/jobs/cae67aba73	2026-09-22	lever-full	Lead Analytics Engineer	co_5309a4	added	Remote	686391767fef6ab0	2026-09-15			co_5309a4
-https://job-boards.greenhouse.io/co_02641f/jobs/c6a077c5ff	2026-09-22	greenhouse-full	Machine Learning Engineer L2	co_02641f	added	Remote - US	1376a1c8525ac704	2026-09-15			co_02641f
-https://job-boards.greenhouse.io/co_6b848f/jobs/d4c30a52c6	2026-09-22	greenhouse-full	Data Analytics Lead (Public Health)	co_6b848f	added	Remote/Hybrid if local to Maryland	15d0ff3064fcbafa	2026-09-15			co_6b848f
+https://boards.greenhouse.io/co_02641f/jobs/c6a077c5ff	2026-09-22	greenhouse-full	Machine Learning Engineer L2	co_02641f	added	Remote - US	1376a1c8525ac704	2026-09-15			co_02641f
+https://boards.greenhouse.io/co_6b848f/jobs/d4c30a52c6	2026-09-22	greenhouse-full	Data Analytics Lead (Public Health)	co_6b848f	added	Remote/Hybrid if local to Maryland	15d0ff3064fcbafa	2026-09-15			co_6b848f
 https://jobs.lever.co/co_a2e523/jobs/e4d7a0ac10	2026-09-22	lever-full	Business Analyst, Appraisal Operations	co_a2e523	added	Remote - US	11e62504eea481f7	2026-09-15			co_a2e523
 https://jobs.ashbyhq.com/co_261a49/jobs/45840357dd	2026-09-22	ashby-full	Lead Full-Stack AI Engineer (Python/Typescript) - Advertising	co_261a49	added	Bogota · Remote	3305696ce1ad1e20	2026-09-15			co_261a49
 https://jobs.ashbyhq.com/co_261a49/jobs/9b8c3e5126	2026-09-22	ashby-full	Lead Full-Stack AI Engineer (Python/Typescript) - Advertising	co_261a49	added	Santo Domingo · Remote	3305696ce1ad1e20	2026-09-15			co_261a49
 https://jobs.ashbyhq.com/co_261a49/jobs/7ee4e926dc	2026-09-22	ashby-full	Lead Full-Stack AI Engineer (Python/Typescript) - Advertising	co_261a49	added	Mexico City · Remote	3305696ce1ad1e20	2026-09-15			co_261a49
 https://jobs.ashbyhq.com/co_261a49/jobs/83e11d5c31	2026-09-22	ashby-full	Lead Full-Stack AI Engineer (Python/Typescript) - Advertising	co_261a49	added	LatAm · Remote	3305696ce1ad1e20	2026-09-15			co_261a49
-https://job-boards.greenhouse.io/co_02641f/jobs/d0842dca3b	2026-09-22	greenhouse-full	Sr. Marketing Strategy and Analytics Manager	co_02641f	added	Remote - US	b1b514b96d4ac30d	2026-09-15			co_02641f
-https://job-boards.greenhouse.io/co_c8aa5c/jobs/c3f5322210	2026-09-22	greenhouse-full	Senior Business Analyst, Professional Services	co_c8aa5c	added	Remote - US	07c0a2556c698dad	2026-09-15			co_c8aa5c
+https://boards.greenhouse.io/co_02641f/jobs/d0842dca3b	2026-09-22	greenhouse-full	Sr. Marketing Strategy and Analytics Manager	co_02641f	added	Remote - US	b1b514b96d4ac30d	2026-09-15			co_02641f
+https://boards.greenhouse.io/co_c8aa5c/jobs/c3f5322210	2026-09-22	greenhouse-full	Senior Business Analyst, Professional Services	co_c8aa5c	added	Remote - US	07c0a2556c698dad	2026-09-15			co_c8aa5c
 https://jobs.ashbyhq.com/co_261a49/jobs/e973f75fd4	2026-09-22	ashby-full	Senior Analytics Engineer - Health Care	co_261a49	added	LatAm · Remote	2219e1eec5058b60	2026-09-15			co_261a49
-https://job-boards.greenhouse.io/co_afd67a/jobs/900280e0d5	2026-09-22	greenhouse-full	Insights Sector Lead, Emerging Verticals	co_afd67a	added	US Remote	b294ee8fa9e09520	2026-09-15			co_afd67a
-https://job-boards.greenhouse.io/co_077d54/jobs/d39dde5827	2026-09-22	greenhouse-full	Senior Data Analyst, Investor	co_077d54	added	US Remote	f6c241ada8e5879a	2026-09-15			co_077d54
+https://boards.greenhouse.io/co_afd67a/jobs/900280e0d5	2026-09-22	greenhouse-full	Insights Sector Lead, Emerging Verticals	co_afd67a	added	US Remote	b294ee8fa9e09520	2026-09-15			co_afd67a
+https://boards.greenhouse.io/co_077d54/jobs/d39dde5827	2026-09-22	greenhouse-full	Senior Data Analyst, Investor	co_077d54	added	US Remote	f6c241ada8e5879a	2026-09-15			co_077d54
 https://jobs.lever.co/co_85dfc5/jobs/e124ca7a6e	2026-09-22	lever-full	Python Solutions Architect (GenAI)	co_85dfc5	added	Serbia; Spain; Poland; Yerevan; Tbilisi		2026-09-15			co_85dfc5
 https://jobs.ashbyhq.com/co_68f135/jobs/15ec5dfd2d	2026-09-22	ashby-full	AI Engineer	co_68f135	added	Remote	c0c646cbc62dff28	2026-09-15			co_68f135
 https://jobs.ashbyhq.com/co_94606d/jobs/d04f9880ab	2026-09-22	ashby-full	Data Analyst	co_94606d	added	Remote · Chile · Costa Rica · Colombia · Argentina	92b743756cc1a786	2026-09-15			co_94606d
 https://boards.greenhouse.io/co_9f7df7/jobs/5624ccb302	2026-09-22	greenhouse-full	SecOps Data & Analytics Engineer - North Central region (Remote in the U.S.)	co_9f7df7	added	Remote · North Central	921028a46b24242b	2026-09-15			co_9f7df7
-https://job-boards.greenhouse.io/co_28e48a/jobs/5e32815d17	2026-09-22	greenhouse-full	Senior Data Analyst I, Medical Affairs	co_28e48a	added	Remote · Remote	78652e99f385ef58	2026-09-15			co_28e48a
+https://boards.greenhouse.io/co_28e48a/jobs/5e32815d17	2026-09-22	greenhouse-full	Senior Data Analyst I, Medical Affairs	co_28e48a	added	Remote · Remote	78652e99f385ef58	2026-09-15			co_28e48a
 https://jobs.lever.co/co_2c6c3f/jobs/81517cf8ff	2026-09-22	lever-full	Senior Data Scientist - Credit Risk Modeler - #4	co_2c6c3f	added	Remote	da0975e52b272e8c	2026-09-15			co_2c6c3f
 https://jobs.lever.co/co_2c6c3f/jobs/40902e71e0	2026-09-22	lever-full	Data Analytics Engineer - Feature Engineering - Databricks - #3	co_2c6c3f	added	Remote	69016fcdeb634eab	2026-09-15			co_2c6c3f
-https://job-boards.eu.greenhouse.io/co_a50695/jobs/b5463aa72b	2026-09-22	greenhouse-full	Geospatial Data Scientist	co_a50695	added	Remote · Remote	4e14a01d253a4244	2026-09-15			co_a50695
+https://boards.greenhouse.io/co_a50695/jobs/b5463aa72b	2026-09-22	greenhouse-full	Geospatial Data Scientist	co_a50695	added	Remote · Remote	4e14a01d253a4244	2026-09-15			co_a50695
 https://jobs.ashbyhq.com/co_a13afc/jobs/a9f7e03282	2026-09-22	ashby-full	Business Analyst	co_a13afc	added	UK · Portugal · Netherlands · Ireland · Remote	f59ca5f75b06666e	2026-09-15			co_a13afc
-https://job-boards.eu.greenhouse.io/co_00fce2/jobs/f0e817414a	2026-09-22	greenhouse-full	Analytics Manager	co_00fce2	added	Remote, Portugal	b30764554a07ad19	2026-09-15			co_00fce2
-https://www.newrocket.com/co_6b8495/jobs/b4397da8ff	2026-09-22	greenhouse-full	ServiceNow AI Engineer	co_6b8495	added	Remote · 1ININ	9e13e6a712e9c479	2026-09-15			co_6b8495
+https://boards.greenhouse.io/co_00fce2/jobs/f0e817414a	2026-09-22	greenhouse-full	Analytics Manager	co_00fce2	added	Remote, Portugal	b30764554a07ad19	2026-09-15			co_00fce2
+https://careers.example/co_6b8495/jobs/b4397da8ff	2026-09-22	greenhouse-full	ServiceNow AI Engineer	co_6b8495	added	Remote · 1ININ	9e13e6a712e9c479	2026-09-15			co_6b8495
 https://jobs.ashbyhq.com/co_6d4cfb/jobs/a80f76f6e1	2026-09-22	ashby-full	Supply Chain Manager - Infusion Clinics - Remote	co_6d4cfb	added	Remote	4cd49d73bc658326	2026-09-15			co_6d4cfb
-https://job-boards.greenhouse.io/co_205d98/jobs/8736ca0e74	2026-09-22	greenhouse-full	Demand Planner	co_205d98	added	Remote · No Office	98a0ecdfe90527dd	2026-09-15			co_205d98
-https://job-boards.greenhouse.io/co_077d54/jobs/7ec0219d89	2026-09-22	greenhouse-full	Senior Data Analyst, Data Feeds	co_077d54	added	US Remote	3bd6507689b70c20	2026-09-14			co_077d54
-https://jobs.bmwgroup.com/co_71913f/jobs/967177dd0f	2026-09-22	successfactors-api	Intern AI for CAD Data & Engineering Intelligence (f/m/x)	co_71913f	added			2026-09-17			co_71913f
-https://careers.nebius.com/co_fe1704/jobs/0ad0e01f39	2026-09-24	greenhouse-api	Senior Machine Learning Engineer, LLM Inference Optimization	co_fe1704	added	Remote - Europe	b144850b14ab7299	2026-09-24			co_fe1704
-https://usfoods.wd1.myworkdayjobs.com/co_27da98/jobs/0ddbb1dabb	2026-09-24	workday-full	Intern – Data Advisory Analyst (Hybrid: Onsite & Remote)	co_27da98	added	Rosemont IL		2026-09-24			co_27da98
-https://tinuiti.wd12.myworkdayjobs.com/co_6c113c/jobs/cbe3837c64	2026-09-24	workday-full	Director, Insights	co_6c113c	added	Remote -NY		2026-09-24			co_6c113c
-https://tinuiti.wd12.myworkdayjobs.com/co_6c113c/jobs/3c1e3f9d30	2026-09-24	workday-full	Insights Lead Analyst	co_6c113c	added	Remote -NY		2026-09-24			co_6c113c
-https://tinuiti.wd12.myworkdayjobs.com/co_6c113c/jobs/1940c90e29	2026-09-24	workday-full	Insights Lead Analyst	co_6c113c	added	Remote -NY		2026-09-24			co_6c113c
-https://signetjewelers.wd1.myworkdayjobs.com/co_a1ac3f/jobs/1458e8a3fb	2026-09-24	workday-full	Sr. Data Analyst, Finance (REMOTE)	co_a1ac3f	added	2 Locations		2026-09-24			co_a1ac3f
-https://relx.wd3.myworkdayjobs.com/co_28461f/jobs/1d3f8ad488	2026-09-24	workday-full	Fraud Data Analyst	co_28461f	added	2 Locations		2026-09-24			co_28461f
-https://homedepot.wd5.myworkdayjobs.com/co_0ea531/jobs/0c6f5cd39d	2026-09-24	workday-full	Project Manager, Supply Chain Tech Finance (REMOTE)	co_0ea531	added	GEORGIA - VIRTUAL - GA01		2026-09-24			co_0ea531
-https://globalhr.wd5.myworkdayjobs.com/co_477586/jobs/bf663fb2ae	2026-09-24	workday-full	Associate Director, Talent Partner (Supply Chain & Quality) (Remote)	co_477586	added	US-IA-REMOTE		2026-09-24			co_477586
-https://geaerospace.wd5.myworkdayjobs.com/co_c2165c/jobs/8193214643	2026-09-24	workday-full	Data Analyst- Insurance Claims	co_c2165c	added	3 Locations		2026-09-24			co_c2165c
-https://ferguson.wd1.myworkdayjobs.com/co_560330/jobs/7da248de79	2026-09-24	workday-full	Lead Product Owner - Data Analytics	co_560330	added	2 Locations		2026-09-24			co_560330
-https://deckers.wd5.myworkdayjobs.com/co_ff8a62/jobs/7d1bb2be89	2026-09-24	workday-full	Sr. Manager, AI Engineering	co_ff8a62	added	12 Locations		2026-09-24			co_ff8a62
-https://deckers.wd5.myworkdayjobs.com/co_ff8a62/jobs/27bd58c7d0	2026-09-24	workday-full	Sr. Manager, Analytics & BI Engineering	co_ff8a62	added	12 Locations		2026-09-24			co_ff8a62
-https://cni.wd503.myworkdayjobs.com/co_299c37/jobs/4bbaf39e76	2026-09-24	workday-full	Data Analyst Lead	co_299c37	added	Remote		2026-09-24			co_299c37
-https://job-boards.greenhouse.io/co_ca9a2f/jobs/f01a4329b4	2026-09-24	greenhouse-full	Lead Data Analyst, Marketing	co_ca9a2f	added	Asheville, NC (remote); Atlanta, GA (remote); Boynton Beach, FL (remote); Charleston, SC (remote); Charlotte, NC (remote); Delray Beach, FL (hybrid); Fort Lauderdale, FL (hybrid); Miami, FL (hybrid); Raleigh, NC (remote)	a5e43904e1fa8de4	2026-09-24			co_ca9a2f
-https://job-boards.greenhouse.io/co_ca9a2f/jobs/fcedeb3765	2026-09-24	greenhouse-full	Lead Data Analyst, Marketing	co_ca9a2f	added	Arlington, VA (remote); Baltimore, MD (remote); Buffalo, NY (remote); Jersey City, NJ (remote); Manchester, NH (remote); New York, NY (remote); Philadelphia, PA (remote); Stamford, CT (remote)	a5e43904e1fa8de4	2026-09-24			co_ca9a2f
-https://job-boards.greenhouse.io/co_ca9a2f/jobs/5c5ec2f945	2026-09-24	greenhouse-full	Lead Data Analyst, Marketing	co_ca9a2f	added	Austin, TX (remote); Dallas, TX (remote); Oklahoma City, OK (remote)	a5e43904e1fa8de4	2026-09-24			co_ca9a2f
-https://job-boards.greenhouse.io/co_ca9a2f/jobs/f3e13f8237	2026-09-24	greenhouse-full	Lead Data Analyst, Marketing	co_ca9a2f	added	Chicago, IL (remote); Columbus, OH (remote); Detroit, MI (remote); Kansas City, KS (remote); Madison, WI (remote); Saint Louis, MO (remote)	a5e43904e1fa8de4	2026-09-24			co_ca9a2f
-https://job-boards.greenhouse.io/co_ca9a2f/jobs/de04d9f382	2026-09-24	greenhouse-full	Lead Data Analyst, Marketing	co_ca9a2f	added	Denver, CO (remote); Las Vegas, NV (remote); Phoenix, AZ (remote); Salt Lake City, UT (remote); Tucson, AZ (remote)	a5e43904e1fa8de4	2026-09-24			co_ca9a2f
-https://job-boards.greenhouse.io/co_ca9a2f/jobs/10a938e250	2026-09-24	greenhouse-full	Lead Data Analyst, Marketing	co_ca9a2f	added	Los Angeles, CA (remote); Portland, OR (remote); San Diego, CA (remote); Seattle, WA (remote)	a5e43904e1fa8de4	2026-09-24			co_ca9a2f
-https://www.hubspot.com/co_5866f9/jobs/3e4708d7b7	2026-09-24	greenhouse-full	Lead Data Analyst	co_5866f9	added	Remote - Ireland	013a4695057403ff	2026-09-24			co_5866f9
-https://job-boards.greenhouse.io/co_205d98/jobs/466706ca2a	2026-09-24	greenhouse-full	Collaborative Planning, Forecasting, & Replenishment Analyst	co_205d98	added	Remote · No Office	b992eedb8d3d539b	2026-09-23			co_205d98
-https://job-boards.greenhouse.io/co_b06a47/jobs/513de46e40	2026-09-24	greenhouse-full	Software Engineer, Machine Learning	co_b06a47	added	Remote · No Office	5153f3cf60755caf	2026-09-23			co_b06a47
-https://job-boards.greenhouse.io/co_e0a91e/jobs/4948442b4b	2026-09-24	greenhouse-full	Senior Analytics Engineer, Financial Systems Engineering	co_e0a91e	added	Remote · No Office	2ed8280d221f2f44	2026-09-23			co_e0a91e
-https://job-boards.greenhouse.io/co_15f33d/jobs/5b431804ea	2026-09-24	greenhouse-full	Associate Director, Clinical Supply Chain	co_15f33d	added	US- Remote	70ad85c523330b14	2026-09-23			co_15f33d
-https://tsys.wd1.myworkdayjobs.com/co_981059/jobs/9c24b660ca	2026-09-24	workday-full	Director, Voice of Customer (VoC), Customer Insights & Analytics	co_981059	added	18 Locations		2026-09-23			co_981059
-https://tarkett.wd3.myworkdayjobs.com/co_7c8897/jobs/b6e47fa595	2026-09-24	workday-full	Supply Chain Manager	co_7c8897	added	Dalton, Georgia, United States		2026-09-23			co_7c8897
-https://syneoshealth.wd12.myworkdayjobs.com/co_b3c00f/jobs/f22fbdd12a	2026-09-24	workday-full	Pr Statistical Programmer	co_b3c00f	added	IND-Remote		2026-09-23			co_b3c00f
-https://syneoshealth.wd12.myworkdayjobs.com/co_b3c00f/jobs/d88cb6e52b	2026-09-24	workday-full	Sr Statistical Programmer	co_b3c00f	added	IND-Remote		2026-09-23			co_b3c00f
-https://parexel.wd1.myworkdayjobs.com/co_63b361/jobs/b9b69db41b	2026-09-24	workday-full	Statistical Programmer II (FSP) - based in Poland, Romania, Hungary, Serbia	co_63b361	added	4 Locations		2026-09-23			co_63b361
-https://memorialhermann.wd5.myworkdayjobs.com/co_73dc2c/jobs/fa81732305	2026-09-24	workday-full	Sr. Workforce Analytics Analyst (Remote)	co_73dc2c	added	Home Office - TX		2026-09-23			co_73dc2c
-https://homedepot.wd5.myworkdayjobs.com/co_0ea531/jobs/405bec24e5	2026-09-24	workday-full	Manager - People Analytics	co_0ea531	added	GEORGIA - VIRTUAL - GA01		2026-09-23			co_0ea531
-https://globalhr.wd5.myworkdayjobs.com/co_477586/jobs/0cab393ff2	2026-09-24	workday-full	Senior Manager, Solutions Architect - Data, Analytics & AI/ML Platforms (Remote)	co_477586	added	US-CT-REMOTE		2026-09-23			co_477586
-https://globalhr.wd5.myworkdayjobs.com/co_477586/jobs/65ce398235	2026-09-24	workday-full	Full Stack AI/ML Developer - Digital Products (Remote)	co_477586	added	US-CT-REMOTE		2026-09-23			co_477586
-https://globalhr.wd5.myworkdayjobs.com/co_477586/jobs/1095cff805	2026-09-24	workday-full	Senior Data Scientist - Factory Intelligence	co_477586	added	US-AZ-REMOTE		2026-09-23			co_477586
-https://cni.wd503.myworkdayjobs.com/co_299c37/jobs/b64f1ac10a	2026-09-24	workday-full	Data Analyst I	co_299c37	added	Remote		2026-09-23			co_299c37
-https://ascensushr.wd1.myworkdayjobs.com/co_0b4dfa/jobs/3e0f5619af	2026-09-24	workday-full	Business Analyst, Government Savings - Product Management	co_0b4dfa	added	Remote, Massachusetts		2026-09-23			co_0b4dfa
-https://aah.wd5.myworkdayjobs.com/co_ead0de/jobs/86fb2e841d	2026-09-24	workday-full	IT Advanced Analytics Developer	co_ead0de	added	Remote		2026-09-23			co_ead0de
-https://aah.wd5.myworkdayjobs.com/co_ead0de/jobs/285fa9a11f	2026-09-24	workday-full	IT Advanced Analytics Developer Associate	co_ead0de	added	Remote		2026-09-23			co_ead0de
-https://aah.wd5.myworkdayjobs.com/co_ead0de/jobs/7f69fe2216	2026-09-24	workday-full	IT Business Analyst – Apptio TBM	co_ead0de	added	Remote		2026-09-23			co_ead0de
-https://www.adzuna.it/co_7aecd9/jobs/84e565edf2	2026-09-26	adzuna-api	Data Analyst (Remote)	co_7aecd9	added	Torino, Provincia di Torino					co_7aecd9
-https://www.adzuna.it/co_c02bc6/jobs/9773e248c0	2026-09-26	adzuna-api	Data Scientist (Remote)	co_c02bc6	added	Italia					co_c02bc6
-https://mayflower.recruitee.com/co_99b109/jobs/801f3908bd	2026-09-28	recruitee-api	Payments Data Analyst	co_99b109	added	Remote job	00db56e3b5b43836				co_99b109
-https://career.avito.com/co_a9bd6c/jobs/4f6d4ec010	2026-09-28	telegram-channel-api	Middle / Senior Data Scientist (команда LLM Core)	co_a9bd6c	added		bbd619dfe1684670	2026-09-28			co_a9bd6c
-https://www.adzuna.it/co_7aecd9/jobs/8f63eff274	2026-09-28	adzuna-api	Data Scientist - AI/ML (Remote)	co_7aecd9	added	Torino, Provincia di Torino					co_7aecd9
-https://www.adzuna.it/co_c02bc6/jobs/cf3046a40e	2026-09-28	adzuna-api	Data Scientist - Python (Remote)	co_c02bc6	added	Torino, Provincia di Torino					co_c02bc6
-https://hr.novakidschool.com/co_4ff6c0/jobs/348ba72ba6	2026-09-30	recruitee-api	Head of Data and Analytics (Remote)	co_4ff6c0	added	Remote job	2f0152b6e7cb4148				co_4ff6c0
-https://hr.novakidschool.com/co_4ff6c0/jobs/fff9e9e148	2026-09-30	recruitee-api	Senior Consumer & Marketing Insights Manager (Remote)	co_4ff6c0	added	Remote job	2336e024f904abf4				co_4ff6c0
-https://legalshieldcorp.wd1.myworkdayjobs.com/co_f90674/jobs/78b030a311	2026-10-05	workday-full	Marketing Data Analytics Manager	co_f90674	added	Remote Job Posting		2026-10-05			co_f90674
-https://globalcareers-ventrahealth.icims.com/co_4f7006/jobs/a5075ce307	2026-10-05	icims-full	Business Analyst Experienced	co_4f7006	added			2026-10-05			co_4f7006
-https://job-boards.greenhouse.io/co_22e59c/jobs/162eaf1b73	2026-10-05	greenhouse-full	(765) Data Analyst (Healthcare Fraud)	co_22e59c	added	Remote · Remote with On-Site Requirements	c377baf97e64637c	2026-10-05			co_22e59c
-https://futuresforall.bamboohr.com/co_d281fd/jobs/ac76fbf526	2026-10-05	bamboohr-full	Impact and Insight Officer	co_d281fd	added			2026-10-05			co_d281fd
-https://cambiumlearning.wd1.myworkdayjobs.com/co_eeb75a/jobs/f74432b2d6	2026-10-05	workday-full	Data Analyst I	co_eeb75a	added	Remote		2026-10-04			co_eeb75a
-https://job-boards.greenhouse.io/co_762f85/jobs/47039102a2	2026-10-05	greenhouse-full	Associate Director, Commercial Analytics	co_762f85	added	Remote · Remote	62886d8bfb2121fe	2026-10-04			co_762f85
-https://mayflower.recruitee.com/co_99b109/jobs/73b143b8b3	2026-10-05	recruitee-api	Lead ML Engineer	co_99b109	added	Cyprus, Limassol · Temporary Remote (future relocation to Limassol), Cyprus	b82f6a72248bf3ac				co_99b109
-https://mayflower.recruitee.com/co_99b109/jobs/7ce730ad93	2026-10-05	recruitee-api	Business Analyst (Growth)	co_99b109	added	Temporary Remote (future relocation to Limassol), Cyprus · Cyprus, Limassol	d937c0cddb8130ad				co_99b109
-https://mayflower.recruitee.com/co_99b109/jobs/82b85e4ee3	2026-10-05	recruitee-api	Business Analyst (Streaming)	co_99b109	added	Cyprus, Limassol · Temporary Remote (future relocation to Limassol), Cyprus	0d8ec09104cc93b3				co_99b109
+https://boards.greenhouse.io/co_205d98/jobs/8736ca0e74	2026-09-22	greenhouse-full	Demand Planner	co_205d98	added	Remote · No Office	98a0ecdfe90527dd	2026-09-15			co_205d98
+https://boards.greenhouse.io/co_077d54/jobs/7ec0219d89	2026-09-22	greenhouse-full	Senior Data Analyst, Data Feeds	co_077d54	added	US Remote	3bd6507689b70c20	2026-09-14			co_077d54
+https://careers.example/co_71913f/jobs/967177dd0f	2026-09-22	successfactors-api	Intern AI for CAD Data & Engineering Intelligence (f/m/x)	co_71913f	added			2026-09-17			co_71913f
+https://careers.example/co_fe1704/jobs/0ad0e01f39	2026-09-24	greenhouse-api	Senior Machine Learning Engineer, LLM Inference Optimization	co_fe1704	added	Remote - Europe	b144850b14ab7299	2026-09-24			co_fe1704
+https://myworkdayjobs.com/co_27da98/jobs/0ddbb1dabb	2026-09-24	workday-full	Intern – Data Advisory Analyst (Hybrid: Onsite & Remote)	co_27da98	added	Rosemont IL		2026-09-24			co_27da98
+https://myworkdayjobs.com/co_6c113c/jobs/cbe3837c64	2026-09-24	workday-full	Director, Insights	co_6c113c	added	Remote -NY		2026-09-24			co_6c113c
+https://myworkdayjobs.com/co_6c113c/jobs/3c1e3f9d30	2026-09-24	workday-full	Insights Lead Analyst	co_6c113c	added	Remote -NY		2026-09-24			co_6c113c
+https://myworkdayjobs.com/co_6c113c/jobs/1940c90e29	2026-09-24	workday-full	Insights Lead Analyst	co_6c113c	added	Remote -NY		2026-09-24			co_6c113c
+https://myworkdayjobs.com/co_a1ac3f/jobs/1458e8a3fb	2026-09-24	workday-full	Sr. Data Analyst, Finance (REMOTE)	co_a1ac3f	added	2 Locations		2026-09-24			co_a1ac3f
+https://myworkdayjobs.com/co_28461f/jobs/1d3f8ad488	2026-09-24	workday-full	Fraud Data Analyst	co_28461f	added	2 Locations		2026-09-24			co_28461f
+https://myworkdayjobs.com/co_0ea531/jobs/0c6f5cd39d	2026-09-24	workday-full	Project Manager, Supply Chain Tech Finance (REMOTE)	co_0ea531	added	GEORGIA - VIRTUAL - GA01		2026-09-24			co_0ea531
+https://myworkdayjobs.com/co_477586/jobs/bf663fb2ae	2026-09-24	workday-full	Associate Director, Talent Partner (Supply Chain & Quality) (Remote)	co_477586	added	US-IA-REMOTE		2026-09-24			co_477586
+https://myworkdayjobs.com/co_c2165c/jobs/8193214643	2026-09-24	workday-full	Data Analyst- Insurance Claims	co_c2165c	added	3 Locations		2026-09-24			co_c2165c
+https://myworkdayjobs.com/co_560330/jobs/7da248de79	2026-09-24	workday-full	Lead Product Owner - Data Analytics	co_560330	added	2 Locations		2026-09-24			co_560330
+https://myworkdayjobs.com/co_ff8a62/jobs/7d1bb2be89	2026-09-24	workday-full	Sr. Manager, AI Engineering	co_ff8a62	added	12 Locations		2026-09-24			co_ff8a62
+https://myworkdayjobs.com/co_ff8a62/jobs/27bd58c7d0	2026-09-24	workday-full	Sr. Manager, Analytics & BI Engineering	co_ff8a62	added	12 Locations		2026-09-24			co_ff8a62
+https://myworkdayjobs.com/co_299c37/jobs/4bbaf39e76	2026-09-24	workday-full	Data Analyst Lead	co_299c37	added	Remote		2026-09-24			co_299c37
+https://boards.greenhouse.io/co_ca9a2f/jobs/f01a4329b4	2026-09-24	greenhouse-full	Lead Data Analyst, Marketing	co_ca9a2f	added	Asheville, NC (remote); Atlanta, GA (remote); Boynton Beach, FL (remote); Charleston, SC (remote); Charlotte, NC (remote); Delray Beach, FL (hybrid); Fort Lauderdale, FL (hybrid); Miami, FL (hybrid); Raleigh, NC (remote)	a5e43904e1fa8de4	2026-09-24			co_ca9a2f
+https://boards.greenhouse.io/co_ca9a2f/jobs/fcedeb3765	2026-09-24	greenhouse-full	Lead Data Analyst, Marketing	co_ca9a2f	added	Arlington, VA (remote); Baltimore, MD (remote); Buffalo, NY (remote); Jersey City, NJ (remote); Manchester, NH (remote); New York, NY (remote); Philadelphia, PA (remote); Stamford, CT (remote)	a5e43904e1fa8de4	2026-09-24			co_ca9a2f
+https://boards.greenhouse.io/co_ca9a2f/jobs/5c5ec2f945	2026-09-24	greenhouse-full	Lead Data Analyst, Marketing	co_ca9a2f	added	Austin, TX (remote); Dallas, TX (remote); Oklahoma City, OK (remote)	a5e43904e1fa8de4	2026-09-24			co_ca9a2f
+https://boards.greenhouse.io/co_ca9a2f/jobs/f3e13f8237	2026-09-24	greenhouse-full	Lead Data Analyst, Marketing	co_ca9a2f	added	Chicago, IL (remote); Columbus, OH (remote); Detroit, MI (remote); Kansas City, KS (remote); Madison, WI (remote); Saint Louis, MO (remote)	a5e43904e1fa8de4	2026-09-24			co_ca9a2f
+https://boards.greenhouse.io/co_ca9a2f/jobs/de04d9f382	2026-09-24	greenhouse-full	Lead Data Analyst, Marketing	co_ca9a2f	added	Denver, CO (remote); Las Vegas, NV (remote); Phoenix, AZ (remote); Salt Lake City, UT (remote); Tucson, AZ (remote)	a5e43904e1fa8de4	2026-09-24			co_ca9a2f
+https://boards.greenhouse.io/co_ca9a2f/jobs/10a938e250	2026-09-24	greenhouse-full	Lead Data Analyst, Marketing	co_ca9a2f	added	Los Angeles, CA (remote); Portland, OR (remote); San Diego, CA (remote); Seattle, WA (remote)	a5e43904e1fa8de4	2026-09-24			co_ca9a2f
+https://careers.example/co_5866f9/jobs/3e4708d7b7	2026-09-24	greenhouse-full	Lead Data Analyst	co_5866f9	added	Remote - Ireland	013a4695057403ff	2026-09-24			co_5866f9
+https://boards.greenhouse.io/co_205d98/jobs/466706ca2a	2026-09-24	greenhouse-full	Collaborative Planning, Forecasting, & Replenishment Analyst	co_205d98	added	Remote · No Office	b992eedb8d3d539b	2026-09-23			co_205d98
+https://boards.greenhouse.io/co_b06a47/jobs/513de46e40	2026-09-24	greenhouse-full	Software Engineer, Machine Learning	co_b06a47	added	Remote · No Office	5153f3cf60755caf	2026-09-23			co_b06a47
+https://boards.greenhouse.io/co_e0a91e/jobs/4948442b4b	2026-09-24	greenhouse-full	Senior Analytics Engineer, Financial Systems Engineering	co_e0a91e	added	Remote · No Office	2ed8280d221f2f44	2026-09-23			co_e0a91e
+https://boards.greenhouse.io/co_15f33d/jobs/5b431804ea	2026-09-24	greenhouse-full	Associate Director, Clinical Supply Chain	co_15f33d	added	US- Remote	70ad85c523330b14	2026-09-23			co_15f33d
+https://myworkdayjobs.com/co_981059/jobs/9c24b660ca	2026-09-24	workday-full	Director, Voice of Customer (VoC), Customer Insights & Analytics	co_981059	added	18 Locations		2026-09-23			co_981059
+https://myworkdayjobs.com/co_7c8897/jobs/b6e47fa595	2026-09-24	workday-full	Supply Chain Manager	co_7c8897	added	Dalton, Georgia, United States		2026-09-23			co_7c8897
+https://myworkdayjobs.com/co_b3c00f/jobs/f22fbdd12a	2026-09-24	workday-full	Pr Statistical Programmer	co_b3c00f	added	IND-Remote		2026-09-23			co_b3c00f
+https://myworkdayjobs.com/co_b3c00f/jobs/d88cb6e52b	2026-09-24	workday-full	Sr Statistical Programmer	co_b3c00f	added	IND-Remote		2026-09-23			co_b3c00f
+https://myworkdayjobs.com/co_63b361/jobs/b9b69db41b	2026-09-24	workday-full	Statistical Programmer II (FSP) - based in Poland, Romania, Hungary, Serbia	co_63b361	added	4 Locations		2026-09-23			co_63b361
+https://myworkdayjobs.com/co_73dc2c/jobs/fa81732305	2026-09-24	workday-full	Sr. Workforce Analytics Analyst (Remote)	co_73dc2c	added	Home Office - TX		2026-09-23			co_73dc2c
+https://myworkdayjobs.com/co_0ea531/jobs/405bec24e5	2026-09-24	workday-full	Manager - People Analytics	co_0ea531	added	GEORGIA - VIRTUAL - GA01		2026-09-23			co_0ea531
+https://myworkdayjobs.com/co_477586/jobs/0cab393ff2	2026-09-24	workday-full	Senior Manager, Solutions Architect - Data, Analytics & AI/ML Platforms (Remote)	co_477586	added	US-CT-REMOTE		2026-09-23			co_477586
+https://myworkdayjobs.com/co_477586/jobs/65ce398235	2026-09-24	workday-full	Full Stack AI/ML Developer - Digital Products (Remote)	co_477586	added	US-CT-REMOTE		2026-09-23			co_477586
+https://myworkdayjobs.com/co_477586/jobs/1095cff805	2026-09-24	workday-full	Senior Data Scientist - Factory Intelligence	co_477586	added	US-AZ-REMOTE		2026-09-23			co_477586
+https://myworkdayjobs.com/co_299c37/jobs/b64f1ac10a	2026-09-24	workday-full	Data Analyst I	co_299c37	added	Remote		2026-09-23			co_299c37
+https://myworkdayjobs.com/co_0b4dfa/jobs/3e0f5619af	2026-09-24	workday-full	Business Analyst, Government Savings - Product Management	co_0b4dfa	added	Remote, Massachusetts		2026-09-23			co_0b4dfa
+https://myworkdayjobs.com/co_ead0de/jobs/86fb2e841d	2026-09-24	workday-full	IT Advanced Analytics Developer	co_ead0de	added	Remote		2026-09-23			co_ead0de
+https://myworkdayjobs.com/co_ead0de/jobs/285fa9a11f	2026-09-24	workday-full	IT Advanced Analytics Developer Associate	co_ead0de	added	Remote		2026-09-23			co_ead0de
+https://myworkdayjobs.com/co_ead0de/jobs/7f69fe2216	2026-09-24	workday-full	IT Business Analyst – Apptio TBM	co_ead0de	added	Remote		2026-09-23			co_ead0de
+https://careers.example/co_7aecd9/jobs/84e565edf2	2026-09-26	adzuna-api	Data Analyst (Remote)	co_7aecd9	added	Torino, Provincia di Torino					co_7aecd9
+https://careers.example/co_c02bc6/jobs/9773e248c0	2026-09-26	adzuna-api	Data Scientist (Remote)	co_c02bc6	added	Italia					co_c02bc6
+https://recruitee.com/co_99b109/jobs/801f3908bd	2026-09-28	recruitee-api	Payments Data Analyst	co_99b109	added	Remote job	00db56e3b5b43836				co_99b109
+https://careers.example/co_a9bd6c/jobs/4f6d4ec010	2026-09-28	telegram-channel-api	Middle / Senior Data Scientist (команда LLM Core)	co_a9bd6c	added		bbd619dfe1684670	2026-09-28			co_a9bd6c
+https://careers.example/co_7aecd9/jobs/8f63eff274	2026-09-28	adzuna-api	Data Scientist - AI/ML (Remote)	co_7aecd9	added	Torino, Provincia di Torino					co_7aecd9
+https://careers.example/co_c02bc6/jobs/cf3046a40e	2026-09-28	adzuna-api	Data Scientist - Python (Remote)	co_c02bc6	added	Torino, Provincia di Torino					co_c02bc6
+https://careers.example/co_4ff6c0/jobs/348ba72ba6	2026-09-30	recruitee-api	Head of Data and Analytics (Remote)	co_4ff6c0	added	Remote job	2f0152b6e7cb4148				co_4ff6c0
+https://careers.example/co_4ff6c0/jobs/fff9e9e148	2026-09-30	recruitee-api	Senior Consumer & Marketing Insights Manager (Remote)	co_4ff6c0	added	Remote job	2336e024f904abf4				co_4ff6c0
+https://myworkdayjobs.com/co_f90674/jobs/78b030a311	2026-10-05	workday-full	Marketing Data Analytics Manager	co_f90674	added	Remote Job Posting		2026-10-05			co_f90674
+https://icims.com/co_4f7006/jobs/a5075ce307	2026-10-05	icims-full	Business Analyst Experienced	co_4f7006	added			2026-10-05			co_4f7006
+https://boards.greenhouse.io/co_22e59c/jobs/162eaf1b73	2026-10-05	greenhouse-full	(765) Data Analyst (Healthcare Fraud)	co_22e59c	added	Remote · Remote with On-Site Requirements	c377baf97e64637c	2026-10-05			co_22e59c
+https://bamboohr.com/co_d281fd/jobs/ac76fbf526	2026-10-05	bamboohr-full	Impact and Insight Officer	co_d281fd	added			2026-10-05			co_d281fd
+https://myworkdayjobs.com/co_eeb75a/jobs/f74432b2d6	2026-10-05	workday-full	Data Analyst I	co_eeb75a	added	Remote		2026-10-04			co_eeb75a
+https://boards.greenhouse.io/co_762f85/jobs/47039102a2	2026-10-05	greenhouse-full	Associate Director, Commercial Analytics	co_762f85	added	Remote · Remote	62886d8bfb2121fe	2026-10-04			co_762f85
+https://recruitee.com/co_99b109/jobs/73b143b8b3	2026-10-05	recruitee-api	Lead ML Engineer	co_99b109	added	Cyprus, Limassol · Temporary Remote (future relocation to Limassol), Cyprus	b82f6a72248bf3ac				co_99b109
+https://recruitee.com/co_99b109/jobs/7ce730ad93	2026-10-05	recruitee-api	Business Analyst (Growth)	co_99b109	added	Temporary Remote (future relocation to Limassol), Cyprus · Cyprus, Limassol	d937c0cddb8130ad				co_99b109
+https://recruitee.com/co_99b109/jobs/82b85e4ee3	2026-10-05	recruitee-api	Business Analyst (Streaming)	co_99b109	added	Cyprus, Limassol · Temporary Remote (future relocation to Limassol), Cyprus	0d8ec09104cc93b3				co_99b109
 https://jobs.ashbyhq.com/co_566490/jobs/fecc9c126a	2026-10-05	ashby-api	Data Scientist - Product Analytics	co_566490	added	Remote	720a1cf644351321	2026-10-05			co_566490
-https://jobs.volkswagen-group.com/co_fdfe5f/jobs/b1eccf7382	2026-10-05	successfactors-api	Customer & Marketing Data Analyst	co_fdfe5f	added						co_fdfe5f
-https://careers.allianz.com/co_66ace9/jobs/d85c305fcf	2026-10-05	phenom-api	Data Analyst	co_66ace9	added			2026-10-05			co_66ace9
-https://www.adzuna.pl/co_637103/jobs/f4b65b2b9d	2026-10-05	adzuna-api	[Remote] Senior Data Scientist @ DS STREAM	co_637103	added	Polska					co_637103
+https://careers.example/co_fdfe5f/jobs/b1eccf7382	2026-10-05	successfactors-api	Customer & Marketing Data Analyst	co_fdfe5f	added						co_fdfe5f
+https://careers.example/co_66ace9/jobs/d85c305fcf	2026-10-05	phenom-api	Data Analyst	co_66ace9	added			2026-10-05			co_66ace9
+https://careers.example/co_637103/jobs/f4b65b2b9d	2026-10-05	adzuna-api	[Remote] Senior Data Scientist @ DS STREAM	co_637103	added	Polska					co_637103
 https://jobs.ashbyhq.com/co_566490/jobs/249ecbe2c2	2026-10-06	ashby-api	Marketing Data Scientist	co_566490	added	Remote	770b107dc0145567	2026-10-05			co_566490
 https://jobs.ashbyhq.com/co_566490/jobs/9f183341b2	2026-10-07	ashby-api	Applied AI Engineer	co_566490	added	Remote	710e347ff49c1320	2026-10-07			co_566490
-https://careers-en-nortal.icims.com/co_b2f8da/jobs/2df887ebd9	2026-10-07	icims-api	Senior Security Engineer – AI/ML & R&D	co_b2f8da	added						co_b2f8da
-https://careers-en-nortal.icims.com/co_b2f8da/jobs/eaba3b79d7	2026-10-08	icims-api	Data & AI Engineer	co_b2f8da	added						co_b2f8da
-https://careers.nebius.com/co_fe1704/jobs/4ac74f90e9	2026-10-10	greenhouse-api	Senior Customer AI Engineer - Token Factory	co_fe1704	added	Remote - Europe	5183d3a997c73872	2026-10-09			co_fe1704
-https://careers-en-nortal.icims.com/co_b2f8da/jobs/a57c1a0928	2026-10-17	icims-api	Senior Python/AI Engineer	co_b2f8da	added						co_b2f8da
-https://jobs.bmwgroup.com/co_71913f/jobs/e6925362ab	2026-10-17	successfactors-api	Intern Generative AI for Vehicle Design (f/m/x)	co_71913f	added			2026-10-14			co_71913f
+https://icims.com/co_b2f8da/jobs/2df887ebd9	2026-10-07	icims-api	Senior Security Engineer – AI/ML & R&D	co_b2f8da	added						co_b2f8da
+https://icims.com/co_b2f8da/jobs/eaba3b79d7	2026-10-08	icims-api	Data & AI Engineer	co_b2f8da	added						co_b2f8da
+https://careers.example/co_fe1704/jobs/4ac74f90e9	2026-10-10	greenhouse-api	Senior Customer AI Engineer - Token Factory	co_fe1704	added	Remote - Europe	5183d3a997c73872	2026-10-09			co_fe1704
+https://icims.com/co_b2f8da/jobs/a57c1a0928	2026-10-17	icims-api	Senior Python/AI Engineer	co_b2f8da	added						co_b2f8da
+https://careers.example/co_71913f/jobs/e6925362ab	2026-10-17	successfactors-api	Intern Generative AI for Vehicle Design (f/m/x)	co_71913f	added			2026-10-14			co_71913f
 https://jobs.smartrecruiters.com/co_eefee7/jobs/7e25a1b2e8	2026-10-17	smartrecruiters-api	Business Analyst	co_eefee7	added	Tbilisi, Tbilisi, Georgia					co_eefee7
-https://job-boards.greenhouse.io/co_02641f/jobs/f3c276a0db	2026-10-18	greenhouse-api	Billing Operations Analyst 1	co_02641f	added	Remote - Mexico	113e25cdf19beb07	2026-10-07			co_02641f
+https://boards.greenhouse.io/co_02641f/jobs/f3c276a0db	2026-10-18	greenhouse-api	Billing Operations Analyst 1	co_02641f	added	Remote - Mexico	113e25cdf19beb07	2026-10-07			co_02641f
 https://jobs.smartrecruiters.com/co_d2c093/jobs/3a76847ff6	2026-10-18	smartrecruiters-api	Senior Operations Analyst	co_d2c093	added	Tbilisi, , Georgia					co_d2c093
-https://job-boards.greenhouse.io/co_86f6e2/jobs/361a05283c	2026-10-18	greenhouse-api	Data Analyst II	co_86f6e2	added	Hybrid - Lahore; Pakistan - Karachi; Remote - Islamabad	0a2aa068b1e46ad8	2026-10-06			co_86f6e2
-https://www.samsara.com/co_26cc11/jobs/c032b52e8d	2026-10-18	greenhouse-api	Senior AI Data & Analytics Engineer II	co_26cc11	added	Remote - MA	0e947dee5cfc862c	2026-10-14			co_26cc11
-https://indrive.pinpointhq.com/co_27783c/jobs/e22192191e	2026-10-27	pinpoint-api	Senior Data Scientist (Geo Search)	co_27783c	added	Georgia					co_27783c
-https://indrive.pinpointhq.com/co_27783c/jobs/d60fe23bba	2026-10-27	pinpoint-api	Product Analyst	co_27783c	added	Georgia					co_27783c
-https://mayflower.recruitee.com/co_99b109/jobs/d65af7e40b	2026-10-29	recruitee-api	Product Analyst (Activation)	co_99b109	added	Cyprus, Limassol · Temporary Remote (future relocation to Limassol), Cyprus	52be077634cf52ff				co_99b109
-https://hr.novakidschool.com/co_4ff6c0/jobs/80c490fccd	2026-10-29	recruitee-api	Product Analyst (Remote)	co_4ff6c0	added	Remote job, Georgia	6a8a8b26009f72cd				co_4ff6c0
-https://ats.rippling.com/co_b40b05/jobs/2d1a405197	2026-10-29	rippling-api	Product Analyst	co_b40b05	added	Remote (Outside the US)					co_b40b05
+https://boards.greenhouse.io/co_86f6e2/jobs/361a05283c	2026-10-18	greenhouse-api	Data Analyst II	co_86f6e2	added	Hybrid - Lahore; Pakistan - Karachi; Remote - Islamabad	0a2aa068b1e46ad8	2026-10-06			co_86f6e2
+https://careers.example/co_26cc11/jobs/c032b52e8d	2026-10-18	greenhouse-api	Senior AI Data & Analytics Engineer II	co_26cc11	added	Remote - MA	0e947dee5cfc862c	2026-10-14			co_26cc11
+https://careers.example/co_27783c/jobs/e22192191e	2026-10-27	pinpoint-api	Senior Data Scientist (Geo Search)	co_27783c	added	Georgia					co_27783c
+https://careers.example/co_27783c/jobs/d60fe23bba	2026-10-27	pinpoint-api	Product Analyst	co_27783c	added	Georgia					co_27783c
+https://recruitee.com/co_99b109/jobs/d65af7e40b	2026-10-29	recruitee-api	Product Analyst (Activation)	co_99b109	added	Cyprus, Limassol · Temporary Remote (future relocation to Limassol), Cyprus	52be077634cf52ff				co_99b109
+https://careers.example/co_4ff6c0/jobs/80c490fccd	2026-10-29	recruitee-api	Product Analyst (Remote)	co_4ff6c0	added	Remote job, Georgia	6a8a8b26009f72cd				co_4ff6c0
+https://careers.example/co_b40b05/jobs/2d1a405197	2026-10-29	rippling-api	Product Analyst	co_b40b05	added	Remote (Outside the US)					co_b40b05
 https://jobs.smartrecruiters.com/co_65e956/jobs/1960fd908e	2026-10-29	smartrecruiters-api	Senior Marketing Data Analyst	co_65e956	added	Lisbon, , Portugal, Remote					co_65e956
 https://jobs.smartrecruiters.com/co_c68b0a/jobs/9f0227e93d	2026-10-29	smartrecruiters-api	AI Solution Expert (Agentic AI & Business Process Automation)	co_c68b0a	added	Beograd, , Serbia					co_c68b0a
 https://jobs.smartrecruiters.com/co_c68b0a/jobs/591c78a0b4	2026-10-29	smartrecruiters-api	AI & Data Quality Improvement Internship	co_c68b0a	added	Beograd, , Serbia					co_c68b0a
-https://careers.traceair.net/co_80a211/jobs/25fc8a5a40	2026-10-29	recruitee-api	GIS Assistant	co_80a211	added	Remote job, Kazakhstan	fa9853499520511c				co_80a211
-https://tabby.pinpointhq.com/co_f196ea/jobs/b6df54b0c8	2026-10-29	pinpoint-api	Risk Analyst	co_f196ea	added	Remote					co_f196ea
-https://www.cian.ru/co_929669/jobs/b1e2bcb0ce	2026-10-29	telegram-channel-api	Руководитель ML/AI-платформы	co_929669	added		58a225c4b3bbc6a3	2026-10-27			co_929669
+https://careers.example/co_80a211/jobs/25fc8a5a40	2026-10-29	recruitee-api	GIS Assistant	co_80a211	added	Remote job, Kazakhstan	fa9853499520511c				co_80a211
+https://careers.example/co_f196ea/jobs/b6df54b0c8	2026-10-29	pinpoint-api	Risk Analyst	co_f196ea	added	Remote					co_f196ea
+https://careers.example/co_929669/jobs/b1e2bcb0ce	2026-10-29	telegram-channel-api	Руководитель ML/AI-платформы	co_929669	added		58a225c4b3bbc6a3	2026-10-27			co_929669
 https://jobs.ashbyhq.com/co_e65ab9/jobs/0126554fe2	2026-11-03	ashby-api	Senior / Lead Research Scientist, Models - Serbia	co_e65ab9	added	Serbia · Remote	a5ab4d3a0b5c428c	2026-03-18			co_e65ab9
 https://jobs.ashbyhq.com/co_e65ab9/jobs/ea1eb5534f	2026-11-03	ashby-api	Senior / Lead Machine Learning Engineer, Inference - Serbia	co_e65ab9	added	Serbia · Remote	adee453e0f5ac200	2026-04-07			co_e65ab9
 https://jobs.ashbyhq.com/co_e37d70/jobs/5dc08a4875	2026-11-03	ashby-api	Machine Learning Engineer III, Routing Cost	co_e37d70	added	Finland · Mapbox Helsinki · Helsinki · Remote	ab45c63f6a04c2f6	2026-10-13			co_e37d70
-https://job-boards.greenhouse.io/co_669150/jobs/81ed6fcbc6	2026-11-03	greenhouse-api	Analytics Engineer (Mobile BI and New Games)	co_669150	added	Belgrade	f2128f6556e4a0f5	2026-09-24			co_669150
-https://job-boards.greenhouse.io/co_4f5234/jobs/95386cc44d	2026-11-03	greenhouse-api	Senior Data Scientist	co_4f5234	added	Czech Republic - Remote	b6ba3b854ed5231f	2026-07-10			co_4f5234
+https://boards.greenhouse.io/co_669150/jobs/81ed6fcbc6	2026-11-03	greenhouse-api	Analytics Engineer (Mobile BI and New Games)	co_669150	added	Belgrade	f2128f6556e4a0f5	2026-09-24			co_669150
+https://boards.greenhouse.io/co_4f5234/jobs/95386cc44d	2026-11-03	greenhouse-api	Senior Data Scientist	co_4f5234	added	Czech Republic - Remote	b6ba3b854ed5231f	2026-07-10			co_4f5234
 https://jobs.lever.co/co_2b4a90/jobs/6e4008d53f	2026-11-03	lever-api	Senior Product Analyst - Xsolla Ads & Rewards	co_2b4a90	added	Remote	063e28540382a9f8	2026-03-04			co_2b4a90
 https://jobs.ashbyhq.com/co_9acd0a/jobs/6d67759ad2	2026-11-03	ashby-api	Internship - Search Machine Learning Engineer	co_9acd0a	added	Belgrade · Serbia	4d070cd63efcf09a	2026-01-13			co_9acd0a
 https://jobs.lever.co/co_30e943/jobs/f3de3cc6d8	2026-11-03	lever-api	Analytics Engineer (remote from GMT-7 to GMT+4 timezones)	co_30e943	added	Belgrade	04c76c6200d745a8	2026-08-25			co_30e943
-https://careers.nebius.com/co_fe1704/jobs/ec67ecb161	2026-11-03	greenhouse-api	Data Center - Supply Chain Manager (EMEA)	co_fe1704	added	Remote - Europe	fba1310c05e7a252	2026-08-18			co_fe1704
-https://careers.nebius.com/co_fe1704/jobs/70ddf9c091	2026-11-03	greenhouse-api	Manager, ML Solutions Architecture - Token Factory	co_fe1704	added	Remote - Europe	d9916d1b3be1b6da	2026-08-19			co_fe1704
-https://careers.nebius.com/co_fe1704/jobs/f0e435d428	2026-11-03	greenhouse-api	Supply Chain Manager	co_fe1704	added	Remote - APAC; Singapore	fba1210c056f8253	2026-08-04			co_fe1704
-https://job-boards.greenhouse.io/co_77c33b/jobs/47e1cdde5d	2026-11-03	greenhouse-api	Applied AI Engineer	co_77c33b	added	Remote (San Francisco)	dda7ed8c2d2fcdb8	2026-08-27			co_77c33b
-https://job-boards.greenhouse.io/co_77c33b/jobs/c7108a0a21	2026-11-03	greenhouse-api	Forward Deployed AI Engineer, West	co_77c33b	added	Remote (San Francisco)	e89e33450842c90a	2026-06-15			co_77c33b
-https://job-boards.greenhouse.io/co_c18788/jobs/45e76bb5ab	2026-11-03	greenhouse-api	VP, Revenue Operations	co_c18788	added	Remote · Remote	d7f9666494e47123	2026-05-04			co_c18788
+https://careers.example/co_fe1704/jobs/ec67ecb161	2026-11-03	greenhouse-api	Data Center - Supply Chain Manager (EMEA)	co_fe1704	added	Remote - Europe	fba1310c05e7a252	2026-08-18			co_fe1704
+https://careers.example/co_fe1704/jobs/70ddf9c091	2026-11-03	greenhouse-api	Manager, ML Solutions Architecture - Token Factory	co_fe1704	added	Remote - Europe	d9916d1b3be1b6da	2026-08-19			co_fe1704
+https://careers.example/co_fe1704/jobs/f0e435d428	2026-11-03	greenhouse-api	Supply Chain Manager	co_fe1704	added	Remote - APAC; Singapore	fba1210c056f8253	2026-08-04			co_fe1704
+https://boards.greenhouse.io/co_77c33b/jobs/47e1cdde5d	2026-11-03	greenhouse-api	Applied AI Engineer	co_77c33b	added	Remote (San Francisco)	dda7ed8c2d2fcdb8	2026-08-27			co_77c33b
+https://boards.greenhouse.io/co_77c33b/jobs/c7108a0a21	2026-11-03	greenhouse-api	Forward Deployed AI Engineer, West	co_77c33b	added	Remote (San Francisco)	e89e33450842c90a	2026-06-15			co_77c33b
+https://boards.greenhouse.io/co_c18788/jobs/45e76bb5ab	2026-11-03	greenhouse-api	VP, Revenue Operations	co_c18788	added	Remote · Remote	d7f9666494e47123	2026-05-04			co_c18788
 https://jobs.ashbyhq.com/co_304244/jobs/5e1cf13b44	2026-11-03	ashby-api	Senior Data Analyst - Marketing	co_304244	added	Remote, Global	86a0350d8c4a4ca3	2026-08-04			co_304244
-https://job-boards.greenhouse.io/co_e8183e/jobs/92509ea530	2026-11-03	greenhouse-api	Analyst, Transportation & Supply Chain Strategy	co_e8183e	added	Atlanta, Georgia, United States; Bellevue, Washington, United States; Chicago, Illinois, United States; Dallas, Texas, United States; Los Angeles, California, United States; New York City, New York, United States	aa3e4d673101c28a	2026-06-16			co_e8183e
-https://job-boards.greenhouse.io/co_1fa600/jobs/305c2c2ad6	2026-11-03	greenhouse-api	Data Scientist	co_1fa600	added	Ljubljana, Slovenia	a8d0f7f905f9cd4b	2026-09-15			co_1fa600
-https://www.samsara.com/co_26cc11/jobs/1e79df7eb7	2026-11-03	greenhouse-api	People Analytics AI Engineer	co_26cc11	added	Remote - Seattle	8ed451f3f47b06f5	2026-06-05			co_26cc11
+https://boards.greenhouse.io/co_e8183e/jobs/92509ea530	2026-11-03	greenhouse-api	Analyst, Transportation & Supply Chain Strategy	co_e8183e	added	Atlanta, Georgia, United States; Bellevue, Washington, United States; Chicago, Illinois, United States; Dallas, Texas, United States; Los Angeles, California, United States; New York City, New York, United States	aa3e4d673101c28a	2026-06-16			co_e8183e
+https://boards.greenhouse.io/co_1fa600/jobs/305c2c2ad6	2026-11-03	greenhouse-api	Data Scientist	co_1fa600	added	Ljubljana, Slovenia	a8d0f7f905f9cd4b	2026-09-15			co_1fa600
+https://careers.example/co_26cc11/jobs/1e79df7eb7	2026-11-03	greenhouse-api	People Analytics AI Engineer	co_26cc11	added	Remote - Seattle	8ed451f3f47b06f5	2026-06-05			co_26cc11
 https://jobs.lever.co/co_06f73d/jobs/ae35f8b046	2026-11-03	lever-api	AI / Machine Learning Researcher	co_06f73d	added	Tbilisi; Belgrade; Budapest; Madrid; Riga; Tallinn; Valencia; Vilnius; Yerevan	5041016c2f006202	2026-03-16			co_06f73d
-https://job-boards.eu.greenhouse.io/co_3b3f51/jobs/db21fa983f	2026-11-03	greenhouse-api	Data Analytics & Programs Intern - Summer 2027	co_3b3f51	added	Remote, Georgia, USA	e0f5efd7abe66ce5	2026-09-11			co_3b3f51
-https://jobs.bmwgroup.com/co_71913f/jobs/ab958c2a9f	2026-11-03	successfactors-api	Thesis Causal ML for Prescriptive Decision Support in Automotive Goodwill (f/m/x)	co_71913f	added			2026-09-16			co_71913f
-https://crowdstrike.wd5.myworkdayjobs.com/co_7d0371/jobs/7c8c9c9c15	2026-11-03	workday-api	Sr. Data Scientist (Remote, ROU)	co_7d0371	skipped_expired	Romania - Remote		2026-10-16			co_7d0371
-https://www.eqvilent.com/co_2d464b/jobs/e0591875ba	2026-11-03	greenhouse-api	ML Engineer	co_2d464b	skipped_no_apply_control	Remote · Remote	2ac88f7eaca4ab1e	2023-04-23			co_2d464b
+https://boards.greenhouse.io/co_3b3f51/jobs/db21fa983f	2026-11-03	greenhouse-api	Data Analytics & Programs Intern - Summer 2027	co_3b3f51	added	Remote, Georgia, USA	e0f5efd7abe66ce5	2026-09-11			co_3b3f51
+https://careers.example/co_71913f/jobs/ab958c2a9f	2026-11-03	successfactors-api	Thesis Causal ML for Prescriptive Decision Support in Automotive Goodwill (f/m/x)	co_71913f	added			2026-09-16			co_71913f
+https://myworkdayjobs.com/co_7d0371/jobs/7c8c9c9c15	2026-11-03	workday-api	Sr. Data Scientist (Remote, ROU)	co_7d0371	skipped_expired	Romania - Remote		2026-10-16			co_7d0371
+https://careers.example/co_2d464b/jobs/e0591875ba	2026-11-03	greenhouse-api	ML Engineer	co_2d464b	skipped_no_apply_control	Remote · Remote	2ac88f7eaca4ab1e	2023-04-23			co_2d464b
 https://jobs.smartrecruiters.com/co_297920/jobs/92c71b9a8f	2026-11-03	smartrecruiters-api	Risk Analysts Team Lead	co_297920	skipped_no_apply_control	Tbilisi, Tbilisi, Georgia					co_297920
-https://salesforce.wd12.myworkdayjobs.com/co_c25033/jobs/82ba44324d	2026-11-05	workday-api	Senior Product Data Analyst	co_c25033	skipped_expired	California - San Francisco · Illinois - Chicago · New York - New York · Colorado - Denver · Georgia - Atlanta · Washington - Seattle		2026-11-03			co_c25033
-https://job-boards.greenhouse.io/co_669150/jobs/8e02ecfe7b	2026-11-10	greenhouse-api	Product Analyst (World of Tanks, PC)	co_669150	added	Belgrade	63aeb7f0dd3c5299	2026-11-10			co_669150
-https://careers.nebius.com/co_fe1704/jobs/2412df38b3	2026-11-10	greenhouse-api	Senior Product Analyst / Data Scientist	co_fe1704	added	Amsterdam, Netherlands; Remote - Europe	a9e7176ee4c71252	2026-11-06			co_fe1704
+https://myworkdayjobs.com/co_c25033/jobs/82ba44324d	2026-11-05	workday-api	Senior Product Data Analyst	co_c25033	skipped_expired	California - San Francisco · Illinois - Chicago · New York - New York · Colorado - Denver · Georgia - Atlanta · Washington - Seattle		2026-11-03			co_c25033
+https://boards.greenhouse.io/co_669150/jobs/8e02ecfe7b	2026-11-10	greenhouse-api	Product Analyst (World of Tanks, PC)	co_669150	added	Belgrade	63aeb7f0dd3c5299	2026-11-10			co_669150
+https://careers.example/co_fe1704/jobs/2412df38b3	2026-11-10	greenhouse-api	Senior Product Analyst / Data Scientist	co_fe1704	added	Amsterdam, Netherlands; Remote - Europe	a9e7176ee4c71252	2026-11-06			co_fe1704
 https://jobs.ashbyhq.com/co_ac8cf4/jobs/6f9aea3ebd	2026-11-16	ashby-api	Agentic AI Engineer	co_ac8cf4	added	Remote	dd734e0ff2a708a8	2026-10-05			co_ac8cf4
-https://careers-en-nortal.icims.com/co_b2f8da/jobs/35067344f5	2026-11-16	icims-api	Adobe Analytics	co_b2f8da	added						co_b2f8da
+https://icims.com/co_b2f8da/jobs/35067344f5	2026-11-16	icims-api	Adobe Analytics	co_b2f8da	added						co_b2f8da
 https://jobs.ashbyhq.com/co_095117/jobs/325c3a0fd6	2026-11-16	ashby-api	Fraud Operations Analyst	co_095117	added	Portugal · Remote	af1b89830deee276	2026-11-10			co_095117
-https://job-boards.greenhouse.io/co_669150/jobs/8d75dc99b9	2026-12-02	greenhouse-api	Data Analyst	co_669150	added	Belgrade	b64f5f77d2360e00	2026-11-25			co_669150
-https://job-boards.greenhouse.io/co_1fa600/jobs/ea9e01ace7	2026-12-02	greenhouse-api	Data Scientist, Product	co_1fa600	added	Ljubljana, Slovenia	acf2a4f915fac843	2026-12-01			co_1fa600
-https://www.samsara.com/co_26cc11/jobs/1b9ff49f5c	2026-12-02	greenhouse-api	Sr. Sales Operations Analyst	co_26cc11	added	Remote - Mexico	6ab1e76db17df60e	2026-12-01			co_26cc11
+https://boards.greenhouse.io/co_669150/jobs/8d75dc99b9	2026-12-02	greenhouse-api	Data Analyst	co_669150	added	Belgrade	b64f5f77d2360e00	2026-11-25			co_669150
+https://boards.greenhouse.io/co_1fa600/jobs/ea9e01ace7	2026-12-02	greenhouse-api	Data Scientist, Product	co_1fa600	added	Ljubljana, Slovenia	acf2a4f915fac843	2026-12-01			co_1fa600
+https://careers.example/co_26cc11/jobs/1b9ff49f5c	2026-12-02	greenhouse-api	Sr. Sales Operations Analyst	co_26cc11	added	Remote - Mexico	6ab1e76db17df60e	2026-12-01			co_26cc11
 https://jobs.ashbyhq.com/co_40fa86/jobs/6fc7d73b46	2026-12-02	ashby-api	Security Operations Analyst	co_40fa86	added	Honduras · Remote	a31fbe8d81191409	2026-11-20			co_40fa86
-https://jobs.volkswagen-group.com/co_fdfe5f/jobs/28c338a028	2026-12-02	successfactors-api	Contract - Business Operations Analyst	co_fdfe5f	added						co_fdfe5f
+https://careers.example/co_fdfe5f/jobs/28c338a028	2026-12-02	successfactors-api	Contract - Business Operations Analyst	co_fdfe5f	added						co_fdfe5f
 https://jobs.smartrecruiters.com/co_c68b0a/jobs/313dd92dc1	2026-12-02	smartrecruiters-api	Data Engineer Intern	co_c68b0a	added	Šimanovci, Vojvodina, Serbia					co_c68b0a
 https://jobs.smartrecruiters.com/co_c68b0a/jobs/8514f9fe38	2026-12-02	smartrecruiters-api	Data Administration Internship	co_c68b0a	added	Beograd, , Serbia					co_c68b0a
-https://prequel.global.huntflow.io/co_4450a1/jobs/51f6870591	2026-12-02	telegram-channel-api	Senior Product Analyst	co_4450a1	added		27d0bcede2aa8271	2026-11-20			co_4450a1
-https://promopoisk.com/co_decf7c/jobs/537054ca48	2026-12-02	telegram-channel-api	Аналитик данных | Data scientist в JDE	co_decf7c	added		2418e06dca7dcb4b	2026-11-19			co_decf7c
-https://jobs.bmwgroup.com/co_71913f/jobs/dd77ca6716	2026-12-02	successfactors-api	Intern Data Science & Data Analytics Financial Services (f/m/x)	co_71913f	added			2026-11-18			co_71913f
-https://jobs.bmwgroup.com/co_71913f/jobs/398c4b72d4	2026-12-02	successfactors-api	Intern AI and Machine Learning at Rolls-Royce Motor Cars (f/m/x)	co_71913f	added			2026-11-20			co_71913f
-https://mayflower.recruitee.com/co_99b109/jobs/a617c121e1	2026-12-18	recruitee-api	Product Analyst	co_99b109	added	Cyprus, Limassol · Temporary Remote (future relocation to Limassol), Cyprus	52be077634cf52ff				co_99b109
-https://careers.nebius.com/co_fe1704/jobs/831a4f9546	2026-12-18	greenhouse-api	Process Automation Specialist	co_fe1704	added	Amsterdam, Netherlands; Remote - Europe	8de4493705afbba6	2026-12-18			co_fe1704
+https://careers.example/co_4450a1/jobs/51f6870591	2026-12-02	telegram-channel-api	Senior Product Analyst	co_4450a1	added		27d0bcede2aa8271	2026-11-20			co_4450a1
+https://careers.example/co_decf7c/jobs/537054ca48	2026-12-02	telegram-channel-api	Аналитик данных | Data scientist в JDE	co_decf7c	added		2418e06dca7dcb4b	2026-11-19			co_decf7c
+https://careers.example/co_71913f/jobs/dd77ca6716	2026-12-02	successfactors-api	Intern Data Science & Data Analytics Financial Services (f/m/x)	co_71913f	added			2026-11-18			co_71913f
+https://careers.example/co_71913f/jobs/398c4b72d4	2026-12-02	successfactors-api	Intern AI and Machine Learning at Rolls-Royce Motor Cars (f/m/x)	co_71913f	added			2026-11-20			co_71913f
+https://recruitee.com/co_99b109/jobs/a617c121e1	2026-12-18	recruitee-api	Product Analyst	co_99b109	added	Cyprus, Limassol · Temporary Remote (future relocation to Limassol), Cyprus	52be077634cf52ff				co_99b109
+https://careers.example/co_fe1704/jobs/831a4f9546	2026-12-18	greenhouse-api	Process Automation Specialist	co_fe1704	added	Amsterdam, Netherlands; Remote - Europe	8de4493705afbba6	2026-12-18			co_fe1704
 https://jobs.ashbyhq.com/co_304244/jobs/e27024e904	2026-12-18	ashby-api	Product Lead - Analytics & OLAP	co_304244	added	Remote, Global	8aa3aa0e207a84a4	2026-12-15			co_304244
-https://www.samsara.com/co_26cc11/jobs/9b047655b9	2026-12-18	greenhouse-api	Head of Machine Learning - Perception and Detections	co_26cc11	added	Remote - SF Bay Area	31f095a395ba5090	2026-12-17			co_26cc11
-https://www.samsara.com/co_26cc11/jobs/746dc5ac40	2026-12-18	greenhouse-api	Senior Applied Scientist	co_26cc11	added	Remote - DC; Remote - NYC; Remote - SF Bay Area	eb5bfb6db572a631	2026-12-17			co_26cc11
+https://careers.example/co_26cc11/jobs/9b047655b9	2026-12-18	greenhouse-api	Head of Machine Learning - Perception and Detections	co_26cc11	added	Remote - SF Bay Area	31f095a395ba5090	2026-12-17			co_26cc11
+https://careers.example/co_26cc11/jobs/746dc5ac40	2026-12-18	greenhouse-api	Senior Applied Scientist	co_26cc11	added	Remote - DC; Remote - NYC; Remote - SF Bay Area	eb5bfb6db572a631	2026-12-17			co_26cc11
 https://jobs.ashbyhq.com/co_67c8a2/jobs/8f4c4eb4cd	2026-12-18	ashby-api	Applied AI Engineer - AI Finance Agent	co_67c8a2	added	China · Beijing · Remote	e2b3af8fc33828df	2026-12-15			co_67c8a2
 https://jobs.ashbyhq.com/co_67c8a2/jobs/00ee05379a	2026-12-18	ashby-api	Applied AI Engineer	co_67c8a2	added	Austria · Remote	a3878903631a2199	2026-12-15			co_67c8a2
 https://jobs.smartrecruiters.com/co_c68b0a/jobs/bb54024735	2026-12-18	smartrecruiters-api	AI Engineer	co_c68b0a	added	Šimanovci, Vojvodina, Serbia					co_c68b0a
-https://job-boards.greenhouse.io/co_6edce8/jobs/725618aee7	2026-12-18	greenhouse-api	Data Analyst	co_6edce8	added	Remote- US	57071efeaad785d6	2026-12-17			co_6edce8
-https://job-boards.greenhouse.io/co_6edce8/jobs/f403058f41	2026-12-18	greenhouse-api	Data Analyst, People Analytics	co_6edce8	added	Remote- US	6e8277f4b1c3537b	2026-11-18			co_6edce8
-https://job-boards.greenhouse.io/co_6edce8/jobs/c76294c055	2026-12-18	greenhouse-api	Senior AI Engineer	co_6edce8	added	Remote- US	6f8a517d27e55b1a	2026-11-25			co_6edce8
-https://job-boards.greenhouse.io/co_6edce8/jobs/7becdc37e3	2026-12-18	greenhouse-api	Senior Data Scientist, Recommendations & AI Engineering	co_6edce8	added	Remote- US	5aae52ae69875b1a	2026-11-25			co_6edce8
+https://boards.greenhouse.io/co_6edce8/jobs/725618aee7	2026-12-18	greenhouse-api	Data Analyst	co_6edce8	added	Remote- US	57071efeaad785d6	2026-12-17			co_6edce8
+https://boards.greenhouse.io/co_6edce8/jobs/f403058f41	2026-12-18	greenhouse-api	Data Analyst, People Analytics	co_6edce8	added	Remote- US	6e8277f4b1c3537b	2026-11-18			co_6edce8
+https://boards.greenhouse.io/co_6edce8/jobs/c76294c055	2026-12-18	greenhouse-api	Senior AI Engineer	co_6edce8	added	Remote- US	6f8a517d27e55b1a	2026-11-25			co_6edce8
+https://boards.greenhouse.io/co_6edce8/jobs/7becdc37e3	2026-12-18	greenhouse-api	Senior Data Scientist, Recommendations & AI Engineering	co_6edce8	added	Remote- US	5aae52ae69875b1a	2026-11-25			co_6edce8
 https://jobs.ashbyhq.com/co_261a49/jobs/015d1d03d1	2026-12-18	ashby-api	Sr. Data Scientist - Marketing Experimentation	co_261a49	added	Panama · Remote	a285671543a14c23	2026-11-30			co_261a49
-https://www.mks2.com/co_6d9384/jobs/51cd2e926c	2026-12-18	greenhouse-api	AI/ML Data Scientist (Remote)	co_6d9384	added	Remote · REMOTE	f9e0eacb697cb08b	2026-12-17			co_6d9384
-https://www.mks2.com/co_6d9384/jobs/c7de4d4b80	2026-12-18	greenhouse-api	Business Analyst/Scrum Master	co_6d9384	added	Remote · REMOTE	6a87f2dbd1669b0e	2026-12-17			co_6d9384
-https://www.mks2.com/co_6d9384/jobs/b797e7794b	2026-12-18	greenhouse-api	Data Analyst (Remote)	co_6d9384	added	Remote · REMOTE	3562d37b2127bb8a	2026-12-17			co_6d9384
-https://www.mks2.com/co_6d9384/jobs/6120131ee2	2026-12-18	greenhouse-api	Data Analyst/ Scrum Master (Remote)	co_6d9384	added	Remote · REMOTE	4e16eb1b2176b90e	2026-12-17			co_6d9384
-https://careers.gofasti.com/co_fd5eac/jobs/7ef6de249f	2026-12-18	greenhouse-api	1206 - Mid AI Engineer	co_fd5eac	added	Remote · CLAR	bd5787e964778a39	2026-11-24			co_fd5eac
-https://careers.gofasti.com/co_fd5eac/jobs/b7429500b8	2026-12-18	greenhouse-api	1209 - Technical Business Analyst	co_fd5eac	added	Remote · SUN	72278ac0620080d9	2026-11-25			co_fd5eac
-https://careers.gofasti.com/co_fd5eac/jobs/07c2feb76c	2026-12-18	greenhouse-api	1216 - Marketing Data & Digital Insights Specialist	co_fd5eac	added	Remote · CLAR	7502fb15ac0638dd	2026-12-10			co_fd5eac
-https://careers.gofasti.com/co_fd5eac/jobs/9270f2e6a0	2026-12-18	greenhouse-api	1218 - Data Analyst	co_fd5eac	added	Remote · EIG	6047eeb32224341b	2026-12-15			co_fd5eac
+https://careers.example/co_6d9384/jobs/51cd2e926c	2026-12-18	greenhouse-api	AI/ML Data Scientist (Remote)	co_6d9384	added	Remote · REMOTE	f9e0eacb697cb08b	2026-12-17			co_6d9384
+https://careers.example/co_6d9384/jobs/c7de4d4b80	2026-12-18	greenhouse-api	Business Analyst/Scrum Master	co_6d9384	added	Remote · REMOTE	6a87f2dbd1669b0e	2026-12-17			co_6d9384
+https://careers.example/co_6d9384/jobs/b797e7794b	2026-12-18	greenhouse-api	Data Analyst (Remote)	co_6d9384	added	Remote · REMOTE	3562d37b2127bb8a	2026-12-17			co_6d9384
+https://careers.example/co_6d9384/jobs/6120131ee2	2026-12-18	greenhouse-api	Data Analyst/ Scrum Master (Remote)	co_6d9384	added	Remote · REMOTE	4e16eb1b2176b90e	2026-12-17			co_6d9384
+https://careers.example/co_fd5eac/jobs/7ef6de249f	2026-12-18	greenhouse-api	1206 - Mid AI Engineer	co_fd5eac	added	Remote · CLAR	bd5787e964778a39	2026-11-24			co_fd5eac
+https://careers.example/co_fd5eac/jobs/b7429500b8	2026-12-18	greenhouse-api	1209 - Technical Business Analyst	co_fd5eac	added	Remote · SUN	72278ac0620080d9	2026-11-25			co_fd5eac
+https://careers.example/co_fd5eac/jobs/07c2feb76c	2026-12-18	greenhouse-api	1216 - Marketing Data & Digital Insights Specialist	co_fd5eac	added	Remote · CLAR	7502fb15ac0638dd	2026-12-10			co_fd5eac
+https://careers.example/co_fd5eac/jobs/9270f2e6a0	2026-12-18	greenhouse-api	1218 - Data Analyst	co_fd5eac	added	Remote · EIG	6047eeb32224341b	2026-12-15			co_fd5eac
 https://jobs.ashbyhq.com/co_5667c1/jobs/49909e6a54	2026-12-18	ashby-api	LLM Engineer — Post-Training (Remote - Italy)	co_5667c1	added	Italy · Portugal · Remote	d0000853e0d6238e	2026-11-20			co_5667c1
-https://job-boards.greenhouse.io/co_854531/jobs/56ac88ea44	2026-12-18	greenhouse-api	Operations Analyst	co_854531	added	Remote: Somalia	f85764329f3a3233	2026-12-10			co_854531
+https://boards.greenhouse.io/co_854531/jobs/56ac88ea44	2026-12-18	greenhouse-api	Operations Analyst	co_854531	added	Remote: Somalia	f85764329f3a3233	2026-12-10			co_854531
 https://boards.greenhouse.io/co_4b88aa/jobs/5633b191ff	2026-12-18	greenhouse-api	Director of Revenue Operations	co_4b88aa	added	Remote · Path Robotics	8067674410367f82	2026-12-02			co_4b88aa
 https://boards.greenhouse.io/co_4b88aa/jobs/44c2efc188	2026-12-18	greenhouse-api	Machine Learning Engineer, Robotics	co_4b88aa	added	Columbus, Ohio or Remote	d8c59164054655c4	2026-11-18			co_4b88aa
 https://jobs.ashbyhq.com/co_86630e/jobs/d7c76fdf7d	2026-12-18	ashby-api	Senior AI Engineer	co_86630e	added	Italy - Remote · Italy	762491c268844c33	2026-12-18			co_86630e
-https://job-boards.greenhouse.io/co_5d8012/jobs/44398d1444	2026-12-18	greenhouse-api	Quantitative Analyst II/Sr	co_5d8012	added	Remote · Remote	82b9ab33a19718fa	2026-12-03			co_5d8012
-https://www.fanduel.careers/co_b5a8a3/jobs/bd66ce7df6	2026-12-18	greenhouse-api	Senior Machine Learning Engineer	co_b5a8a3	added	Atlanta, Georgia, United States	631551072173a43c	2026-12-17			co_b5a8a3
-https://job-boards.greenhouse.io/co_d13adc/jobs/26d734e363	2026-12-18	greenhouse-api	Retirement Plan Administrator, (RPA)	co_d13adc	added	Remote · Retirement Planners & Administrators, (RPA)	028d6f54231b1414	2026-11-19			co_d13adc
-https://job-boards.greenhouse.io/co_d13adc/jobs/ccda0c5af8	2026-12-18	greenhouse-api	Senior Retirement Plan Administrator, (RPA)	co_d13adc	added	Remote · Retirement Planners & Administrators, (RPA)	06587f622b1a1fde	2026-12-15			co_d13adc
-https://job-boards.greenhouse.io/co_d13adc/jobs/3df612f8d2	2026-12-18	greenhouse-api	Team Lead, Retirement Plan Administration, (RPA)	co_d13adc	added	Remote · Retirement Planners & Administrators, (RPA)	b5d83b5623ea5dd8	2026-12-07			co_d13adc
+https://boards.greenhouse.io/co_5d8012/jobs/44398d1444	2026-12-18	greenhouse-api	Quantitative Analyst II/Sr	co_5d8012	added	Remote · Remote	82b9ab33a19718fa	2026-12-03			co_5d8012
+https://careers.example/co_b5a8a3/jobs/bd66ce7df6	2026-12-18	greenhouse-api	Senior Machine Learning Engineer	co_b5a8a3	added	Atlanta, Georgia, United States	631551072173a43c	2026-12-17			co_b5a8a3
+https://boards.greenhouse.io/co_d13adc/jobs/26d734e363	2026-12-18	greenhouse-api	Retirement Plan Administrator, (RPA)	co_d13adc	added	Remote · Retirement Planners & Administrators, (RPA)	028d6f54231b1414	2026-11-19			co_d13adc
+https://boards.greenhouse.io/co_d13adc/jobs/ccda0c5af8	2026-12-18	greenhouse-api	Senior Retirement Plan Administrator, (RPA)	co_d13adc	added	Remote · Retirement Planners & Administrators, (RPA)	06587f622b1a1fde	2026-12-15			co_d13adc
+https://boards.greenhouse.io/co_d13adc/jobs/3df612f8d2	2026-12-18	greenhouse-api	Team Lead, Retirement Plan Administration, (RPA)	co_d13adc	added	Remote · Retirement Planners & Administrators, (RPA)	b5d83b5623ea5dd8	2026-12-07			co_d13adc
 https://jobs.ashbyhq.com/co_c23c44/jobs/dac4392b7e	2026-12-18	ashby-api	AI Engineer (Remote - Contractor)	co_c23c44	added	Romania · Bucharest · Remote	bd46ad7b2319231c	2026-11-26			co_c23c44
 https://jobs.ashbyhq.com/co_c23c44/jobs/e0f24362bf	2026-12-18	ashby-api	Data Engineer, AI & Analytics (Remote - Contractor)	co_c23c44	added	Romania · Bucharest · Remote	9d56a57d0d937096	2026-11-26			co_c23c44
-https://job-boards.eu.greenhouse.io/co_2c6cbf/jobs/b0f7b80d5c	2026-12-18	greenhouse-api	Lead Experience Analytics & Optimisation Consultant	co_2c6cbf	added	Portugal - Remote	7ef7bef087941864	2026-12-10			co_2c6cbf
-https://job-boards.eu.greenhouse.io/co_2c6cbf/jobs/f235125b97	2026-12-18	greenhouse-api	Senior Business Analyst	co_2c6cbf	added	North Macedonia - Remote	70c7987086f6338d	2026-12-11			co_2c6cbf
-https://job-boards.greenhouse.io/co_21e81f/jobs/f8066c0bf4	2026-12-18	greenhouse-api	Manager, Financial Planning & Analysis (FP&A), Managed & Digital Services	co_21e81f	added	Remote · North America	53d65a9ea31251ea	2026-12-17			co_21e81f
-https://job-boards.greenhouse.io/co_21e81f/jobs/255670b166	2026-12-18	greenhouse-api	Senior Data Science & AI Lead	co_21e81f	added	Remote · North America	757f903d82b5d99f	2026-12-15			co_21e81f
-https://job-boards.greenhouse.io/co_beb454/jobs/e76d7c2588	2026-12-18	greenhouse-api	Senior Insights Analyst, Content (NPR Music)	co_beb454	added	Remote · Remote · Washington, DC - HQ	9ee624b997d7b608	2026-11-28			co_beb454
-https://job-boards.greenhouse.io/co_beb454/jobs/2baa694d2f	2026-12-18	greenhouse-api	Temporary Senior Insights Analyst, Collaborative Journalism	co_beb454	added	Remote · Remote · Washington, DC - HQ	ffeea1f4f16e321c	2026-11-28			co_beb454
-https://senecaholdings.com/co_bc76d2/jobs/1995970139	2026-12-18	greenhouse-api	Journeyman Data and Insights Analyst - Data Services Catalog	co_bc76d2	added	Remote · Remote	738a64276fd3fe12	2026-11-23			co_bc76d2
+https://boards.greenhouse.io/co_2c6cbf/jobs/b0f7b80d5c	2026-12-18	greenhouse-api	Lead Experience Analytics & Optimisation Consultant	co_2c6cbf	added	Portugal - Remote	7ef7bef087941864	2026-12-10			co_2c6cbf
+https://boards.greenhouse.io/co_2c6cbf/jobs/f235125b97	2026-12-18	greenhouse-api	Senior Business Analyst	co_2c6cbf	added	North Macedonia - Remote	70c7987086f6338d	2026-12-11			co_2c6cbf
+https://boards.greenhouse.io/co_21e81f/jobs/f8066c0bf4	2026-12-18	greenhouse-api	Manager, Financial Planning & Analysis (FP&A), Managed & Digital Services	co_21e81f	added	Remote · North America	53d65a9ea31251ea	2026-12-17			co_21e81f
+https://boards.greenhouse.io/co_21e81f/jobs/255670b166	2026-12-18	greenhouse-api	Senior Data Science & AI Lead	co_21e81f	added	Remote · North America	757f903d82b5d99f	2026-12-15			co_21e81f
+https://boards.greenhouse.io/co_beb454/jobs/e76d7c2588	2026-12-18	greenhouse-api	Senior Insights Analyst, Content (NPR Music)	co_beb454	added	Remote · Remote · Washington, DC - HQ	9ee624b997d7b608	2026-11-28			co_beb454
+https://boards.greenhouse.io/co_beb454/jobs/2baa694d2f	2026-12-18	greenhouse-api	Temporary Senior Insights Analyst, Collaborative Journalism	co_beb454	added	Remote · Remote · Washington, DC - HQ	ffeea1f4f16e321c	2026-11-28			co_beb454
+https://careers.example/co_bc76d2/jobs/1995970139	2026-12-18	greenhouse-api	Journeyman Data and Insights Analyst - Data Services Catalog	co_bc76d2	added	Remote · Remote	738a64276fd3fe12	2026-11-23			co_bc76d2
 https://jobs.lever.co/co_838679/jobs/99ca8ae1f6	2026-12-18	lever-api	Data Scientist	co_838679	added	Remote	3444898dd0a47e9f	2026-12-01			co_838679
 https://jobs.ashbyhq.com/co_4c4e53/jobs/60f35763ac	2026-12-18	ashby-api	Technical Reviewer (AI/ML & Cybersecurity) – Website Localization | Multiple Languages	co_4c4e53	added	Remote	b11bfd6c64e3a8e5	2026-12-01			co_4c4e53
 https://jobs.ashbyhq.com/co_4c4e53/jobs/72b82a4688	2026-12-18	ashby-api	Technical Localization Tester (AI/ML & Cybersecurity) – Website UAT	co_4c4e53	added	Remote	a10ae02c44e3a2e4	2026-12-03			co_4c4e53
-https://job-boards.greenhouse.io/co_fc9d29/jobs/5f922f494e	2026-12-18	greenhouse-api	Senior Data Scientist, Research	co_fc9d29	added	Remote - Americas	c59eb89183407341	2026-11-19			co_fc9d29
-https://job-boards.greenhouse.io/co_a22157/jobs/6f2d3f1c04	2026-12-18	greenhouse-api	Payer Analytics Consultant	co_a22157	added	Mariposa County, California; Merced County, California; Monterey County, California; San Benito County, California; Santa Cruz County, California; Remote, California	c9e9fff1491597a0	2026-12-11			co_a22157
-https://job-boards.greenhouse.io/co_a22157/jobs/25e082bcbd	2026-12-18	greenhouse-api	Senior Payer Analytics Consultant	co_a22157	added	Mariposa County, California; Merced County, California; Monterey County, California; San Benito County, California; Santa Cruz County, California; Remote, California	e9a9ffb1095d87b0	2026-12-11			co_a22157
-https://fingerprint.com/co_52609e/jobs/dfd10bca91	2026-12-18	greenhouse-api	Data Analyst, Identification Accuracy	co_52609e	added	Remote · Remote	5f64baae9543b36c	2026-11-20			co_52609e
-https://job-boards.greenhouse.io/co_205d98/jobs/0903ff3866	2026-12-18	greenhouse-api	Sr. Manager, Customer Service Supply Chain	co_205d98	added	Remote · No Office	9893e65e090d25f3	2026-12-11			co_205d98
-https://job-boards.greenhouse.io/co_205d98/jobs/2e89525c02	2026-12-18	greenhouse-api	Sr. Manager, FP&A	co_205d98	added	Remote · No Office	9912fedb6d1d5199	2026-12-16			co_205d98
-https://job-boards.greenhouse.io/co_56199e/jobs/818b07e130	2026-12-18	greenhouse-api	Data Scientist	co_56199e	added	Remote/Hybrid if local to Maryland	43c64ab84cea223b	2026-11-20			co_56199e
-https://job-boards.greenhouse.io/co_56199e/jobs/77cec460ac	2026-12-18	greenhouse-api	Machine Learning (ML) Engineer	co_56199e	added	Remote/Hybrid if local to Maryland	191089d50c8e3230	2026-12-16			co_56199e
-https://job-boards.greenhouse.io/co_034c0e/jobs/45a2a2f864	2026-12-18	greenhouse-api	Forecasting & Trend Analytics Director	co_034c0e	added	Remote · Remote	286401817ea9d06c	2026-12-01			co_034c0e
-https://c3.ai/co_dfbd65/jobs/3bfee45ed0	2026-12-18	greenhouse-api	Industry Solution Leader, AI Deployments (Supply Chain)	co_dfbd65	added	Atlanta, Georgia, United States	75a6bd7793d2c64f	2026-11-19			co_dfbd65
-https://www.orioninc.com/co_25bb4e/jobs/106cfeed84	2026-12-18	greenhouse-api	Senior AI/ML Engineer	co_25bb4e	added	Serbia	70e80b0ce11266fb	2026-12-07			co_25bb4e
-https://job-boards.greenhouse.io/co_e5fc27/jobs/70c984daa7	2026-12-18	greenhouse-api	Sales Operations Analyst	co_e5fc27	added	Atlanta, Georgia	f3020033256cfd46	2026-12-17			co_e5fc27
-https://www.fivetran.com/co_f5f9e6/jobs/f133943b2b	2026-12-18	greenhouse-api	Sr. Analytics Engineer - R&D	co_f5f9e6	added	PHL - Remote	1822b0c9c8cdc06a	2026-12-11			co_f5f9e6
+https://boards.greenhouse.io/co_fc9d29/jobs/5f922f494e	2026-12-18	greenhouse-api	Senior Data Scientist, Research	co_fc9d29	added	Remote - Americas	c59eb89183407341	2026-11-19			co_fc9d29
+https://boards.greenhouse.io/co_a22157/jobs/6f2d3f1c04	2026-12-18	greenhouse-api	Payer Analytics Consultant	co_a22157	added	Mariposa County, California; Merced County, California; Monterey County, California; San Benito County, California; Santa Cruz County, California; Remote, California	c9e9fff1491597a0	2026-12-11			co_a22157
+https://boards.greenhouse.io/co_a22157/jobs/25e082bcbd	2026-12-18	greenhouse-api	Senior Payer Analytics Consultant	co_a22157	added	Mariposa County, California; Merced County, California; Monterey County, California; San Benito County, California; Santa Cruz County, California; Remote, California	e9a9ffb1095d87b0	2026-12-11			co_a22157
+https://careers.example/co_52609e/jobs/dfd10bca91	2026-12-18	greenhouse-api	Data Analyst, Identification Accuracy	co_52609e	added	Remote · Remote	5f64baae9543b36c	2026-11-20			co_52609e
+https://boards.greenhouse.io/co_205d98/jobs/0903ff3866	2026-12-18	greenhouse-api	Sr. Manager, Customer Service Supply Chain	co_205d98	added	Remote · No Office	9893e65e090d25f3	2026-12-11			co_205d98
+https://boards.greenhouse.io/co_205d98/jobs/2e89525c02	2026-12-18	greenhouse-api	Sr. Manager, FP&A	co_205d98	added	Remote · No Office	9912fedb6d1d5199	2026-12-16			co_205d98
+https://boards.greenhouse.io/co_56199e/jobs/818b07e130	2026-12-18	greenhouse-api	Data Scientist	co_56199e	added	Remote/Hybrid if local to Maryland	43c64ab84cea223b	2026-11-20			co_56199e
+https://boards.greenhouse.io/co_56199e/jobs/77cec460ac	2026-12-18	greenhouse-api	Machine Learning (ML) Engineer	co_56199e	added	Remote/Hybrid if local to Maryland	191089d50c8e3230	2026-12-16			co_56199e
+https://boards.greenhouse.io/co_034c0e/jobs/45a2a2f864	2026-12-18	greenhouse-api	Forecasting & Trend Analytics Director	co_034c0e	added	Remote · Remote	286401817ea9d06c	2026-12-01			co_034c0e
+https://careers.example/co_dfbd65/jobs/3bfee45ed0	2026-12-18	greenhouse-api	Industry Solution Leader, AI Deployments (Supply Chain)	co_dfbd65	added	Atlanta, Georgia, United States	75a6bd7793d2c64f	2026-11-19			co_dfbd65
+https://careers.example/co_25bb4e/jobs/106cfeed84	2026-12-18	greenhouse-api	Senior AI/ML Engineer	co_25bb4e	added	Serbia	70e80b0ce11266fb	2026-12-07			co_25bb4e
+https://boards.greenhouse.io/co_e5fc27/jobs/70c984daa7	2026-12-18	greenhouse-api	Sales Operations Analyst	co_e5fc27	added	Atlanta, Georgia	f3020033256cfd46	2026-12-17			co_e5fc27
+https://careers.example/co_f5f9e6/jobs/f133943b2b	2026-12-18	greenhouse-api	Sr. Analytics Engineer - R&D	co_f5f9e6	added	PHL - Remote	1822b0c9c8cdc06a	2026-12-11			co_f5f9e6
 https://jobs.ashbyhq.com/co_36b362/jobs/4564979dc7	2026-12-18	ashby-api	Full Stack AI Engineer	co_36b362	added	Remote - Poland · Remote - Romania · Romania · Remote - Estonia · Estonia · Remote - Georgia · Georgia · Remote - Ukraine · Ukraine · Remote - Czech Republic · Czech Republic · Remote - Hungary · Hungary · Remote - Spain · Spain · Remote - Latvia · Latvia · Remote - Portugal · Portugal · Remote - Lithuania · Lithuania	9194e57b66627a55	2026-11-25			co_36b362
-https://job-boards.greenhouse.io/co_403800/jobs/62b0eeb94c	2026-12-18	greenhouse-api	Senior Business Analytics Manager - Compliance	co_403800	added	EMEA; Sliema, Malta	b60c0bde5e365603	2026-12-08			co_403800
+https://boards.greenhouse.io/co_403800/jobs/62b0eeb94c	2026-12-18	greenhouse-api	Senior Business Analytics Manager - Compliance	co_403800	added	EMEA; Sliema, Malta	b60c0bde5e365603	2026-12-08			co_403800
 https://jobs.ashbyhq.com/co_96916d/jobs/4a3a5ff9f7	2026-12-18	ashby-api	Functional Consultant / Business Analyst (Odoo & AI)	co_96916d	added	Netherlands · Remote	05952b3314fd5a57	2026-12-09			co_96916d
-https://job-boards.greenhouse.io/co_e3b5b4/jobs/7761d5b4cd	2026-12-18	greenhouse-api	Revenue Operations Analytics Manager	co_e3b5b4	added	U.S. (Remote)	a167e96111c49c69	2026-11-20			co_e3b5b4
-https://job-boards.eu.greenhouse.io/co_229052/jobs/48662bac9f	2026-12-18	greenhouse-api	Join our Machine Learning Talent Network	co_229052	added	Ljubljana	026552ce0322e8dc	2026-12-10			co_229052
-https://job-boards.greenhouse.io/co_04b7df/jobs/c4cc881e91	2026-12-18	greenhouse-api	Senior Operations Manager, Analytics & Workforce Planning	co_04b7df	added	Remote · Remote	5a7f39197d4937f4	2026-11-21			co_04b7df
+https://boards.greenhouse.io/co_e3b5b4/jobs/7761d5b4cd	2026-12-18	greenhouse-api	Revenue Operations Analytics Manager	co_e3b5b4	added	U.S. (Remote)	a167e96111c49c69	2026-11-20			co_e3b5b4
+https://boards.greenhouse.io/co_229052/jobs/48662bac9f	2026-12-18	greenhouse-api	Join our Machine Learning Talent Network	co_229052	added	Ljubljana	026552ce0322e8dc	2026-12-10			co_229052
+https://boards.greenhouse.io/co_04b7df/jobs/c4cc881e91	2026-12-18	greenhouse-api	Senior Operations Manager, Analytics & Workforce Planning	co_04b7df	added	Remote · Remote	5a7f39197d4937f4	2026-11-21			co_04b7df
 https://jobs.ashbyhq.com/co_c084ea/jobs/61c9fd1de9	2026-12-18	ashby-api	Research Scientist	co_c084ea	added	Remote	5bbb4a646075e2ac	2026-12-15			co_c084ea
 https://boards.greenhouse.io/co_629d02/jobs/e782d310b5	2026-12-18	greenhouse-api	Business Analyst	co_629d02	added	Remote, US	4750b9e24e3f2647	2026-12-10			co_629d02
-https://job-boards.greenhouse.io/co_fed6c0/jobs/66908892ff	2026-12-18	greenhouse-api	Senior Data Analyst	co_fed6c0	added	Remote- UK	cd57707f2e68022c	2026-12-07			co_fed6c0
-https://job-boards.greenhouse.io/co_417ed9/jobs/d872b3c04d	2026-12-18	greenhouse-api	Product Analyst, Digital Health	co_417ed9	added	Remote · Denver (Remote)	1dcb39a2e2a3ad50	2026-12-01			co_417ed9
+https://boards.greenhouse.io/co_fed6c0/jobs/66908892ff	2026-12-18	greenhouse-api	Senior Data Analyst	co_fed6c0	added	Remote- UK	cd57707f2e68022c	2026-12-07			co_fed6c0
+https://boards.greenhouse.io/co_417ed9/jobs/d872b3c04d	2026-12-18	greenhouse-api	Product Analyst, Digital Health	co_417ed9	added	Remote · Denver (Remote)	1dcb39a2e2a3ad50	2026-12-01			co_417ed9
 https://jobs.lever.co/co_085fe5/jobs/63e008d841	2026-12-18	lever-api	Supply Chain Risk Assessment Analyst - Senior (R-00281)	co_085fe5	added	100% Remote; Washington DC	3b3753b579ee52f7	2026-12-06			co_085fe5
-https://job-boards.greenhouse.io/co_1dd300/jobs/6b4899779f	2026-12-18	greenhouse-api	Sr Manager, FP&A, Game Development & Publishing	co_1dd300	added	San Jose, California or Remote	83157d8caf2388e6	2026-11-24			co_1dd300
-https://job-boards.eu.greenhouse.io/co_7b781d/jobs/d60e455502	2026-12-18	greenhouse-api	Publishing Operations Analyst	co_7b781d	added	UK-Remote	b12bbec667b2b31a	2026-12-09			co_7b781d
-https://job-boards.eu.greenhouse.io/co_20deac/jobs/da2f925e10	2026-12-18	greenhouse-api	Senior Data Analyst	co_20deac	added	Europe (remote)	11a730dae3c4b564	2026-12-07			co_20deac
-https://job-boards.greenhouse.io/co_6f701b/jobs/a3974c5136	2026-12-18	greenhouse-api	Senior Machine Learning Engineer – Verve for Advertisers (VFA)	co_6f701b	added	Worldwide - remote	ce123149ae5b10fe	2026-11-25			co_6f701b
+https://boards.greenhouse.io/co_1dd300/jobs/6b4899779f	2026-12-18	greenhouse-api	Sr Manager, FP&A, Game Development & Publishing	co_1dd300	added	San Jose, California or Remote	83157d8caf2388e6	2026-11-24			co_1dd300
+https://boards.greenhouse.io/co_7b781d/jobs/d60e455502	2026-12-18	greenhouse-api	Publishing Operations Analyst	co_7b781d	added	UK-Remote	b12bbec667b2b31a	2026-12-09			co_7b781d
+https://boards.greenhouse.io/co_20deac/jobs/da2f925e10	2026-12-18	greenhouse-api	Senior Data Analyst	co_20deac	added	Europe (remote)	11a730dae3c4b564	2026-12-07			co_20deac
+https://boards.greenhouse.io/co_6f701b/jobs/a3974c5136	2026-12-18	greenhouse-api	Senior Machine Learning Engineer – Verve for Advertisers (VFA)	co_6f701b	added	Worldwide - remote	ce123149ae5b10fe	2026-11-25			co_6f701b
 https://jobs.ashbyhq.com/co_2b5654/jobs/60c7f80f69	2026-12-18	ashby-api	Applied AI Engineer	co_2b5654	added	Portugal · Lisbon · Albania · Georgia · Greece · Bulgaria · Kosovo · Bosnia and Herzegovina · Bosnia & Herzegovina · Armenia · Italy · Spain · Malaga · Malta · Romania · Ireland · Croatia · Serbia · Montenegro · Remote	b9021b5231511197	2026-12-14			co_2b5654
 https://jobs.ashbyhq.com/co_2d7beb/jobs/32d96a717d	2026-12-18	ashby-api	AI Engineer (Technical Product Owner)	co_2d7beb	added	Lithuania · Vilnius · Bosnia & Herzogovina · Sarajevo · Bosnia & Herzegovina · Estonia · Tallinn · North Macedonia · Skopije · Belgium · Brussels · Andorra · Slovenia · Ljubljana · Malta · Valetta · Italy · Rome · Montenegro · Podgorica · France · Paris · Milan · City of Tallinn · Latvia · Riga · Albania · Tirana · Skopje · Czech Republic · Prague · Czechia · Greece · Athens · Slovakia · Bratislava · Kosovo · Pristina · Yerevan · Armenia · Bulgaria · Sofia · Moldova · Chișinău · Georgia · Tbilisi · Bosnia and Herzegovina · Poland · Warsaw · Croatia · Zagreb · Remote	cd624e34c049fddf	2026-12-16			co_2d7beb
 https://jobs.lever.co/co_e0de64/jobs/5da0a98838	2026-12-18	lever-api	Market Insights Manager (CA)	co_e0de64	added	Remote or Mississauga	62d1a39e69ee9121	2026-11-30			co_e0de64
 https://jobs.ashbyhq.com/co_8b18dd/jobs/7f9699dcee	2026-12-18	ashby-api	Senior AI Engineer	co_8b18dd	added	Remote - Global	18f179a42fbe1333	2026-12-16			co_8b18dd
-https://job-boards.greenhouse.io/co_a9cdf4/jobs/080aba2363	2026-12-18	greenhouse-api	Senior Data and Analytics Manager	co_a9cdf4	added	Boston or Remote	e71cc79f9024af76	2026-12-02			co_a9cdf4
-https://www.adaptivebiotech.com/co_21f1bb/jobs/a6b2f3eb47	2026-12-18	greenhouse-api	Revenue Operations Specialist	co_21f1bb	added	Remote (WFH)	e94fe06283c63597	2026-11-19			co_21f1bb
-https://job-boards.greenhouse.io/co_a86b25/jobs/f03baed3bd	2026-12-18	greenhouse-api	Data Scientist	co_a86b25	added	Remote · Louisville HQ	e2c85d957dfcf4fc	2026-11-19			co_a86b25
-https://job-boards.greenhouse.io/co_9bf1bb/jobs/77f2bb9ca7	2026-12-18	greenhouse-api	Senior Data Analyst, International	co_9bf1bb	added	Remote - Ireland	a967de2da8ff448f	2026-12-10			co_9bf1bb
-https://job-boards.greenhouse.io/co_258b1e/jobs/1e8204cb97	2026-12-18	greenhouse-api	Insights Research Fellow	co_258b1e	added	Remote · Remote	9f6ff1908e9fd77e	2026-11-20			co_258b1e
-https://job-boards.greenhouse.io/co_5eb7ad/jobs/eab753484e	2026-12-18	greenhouse-api	FP&A Analyst	co_5eb7ad	added	Remote- US	d481b4f415b074ae	2026-12-09			co_5eb7ad
-https://job-boards.greenhouse.io/co_9cd594/jobs/f432dfb0b7	2026-12-18	greenhouse-api	Senior Business Process & Documentation Specialist	co_9cd594	added	Remote · Bellevue	359a41130b04f275	2026-12-15			co_9cd594
-https://job-boards.eu.greenhouse.io/co_bc34cc/jobs/5b44927cef	2026-12-18	greenhouse-api	Sales Business Analyst	co_bc34cc	added	Remote - Bulgaria; Remote - Hungary	b8f1cb97d356304e	2026-12-18			co_bc34cc
-https://job-boards.eu.greenhouse.io/co_542d67/jobs/5a9b4c826c	2026-12-18	greenhouse-api	Sales Business Analyst	co_542d67	added	Remote - Bulgaria; Remote - Hungary	b8f1cb97d356304e	2026-12-18			co_542d67
-https://job-boards.greenhouse.io/co_7dc514/jobs/9651d0e1d0	2026-12-18	greenhouse-api	Lead, Applied Data Scientist	co_7dc514	added	Remote · Remote	21263a7503383f96	2026-11-23			co_7dc514
-https://job-boards.greenhouse.io/co_ebb746/jobs/ef4b32c209	2026-12-18	greenhouse-api	Associate Director, Clinical Supply Chain	co_ebb746	added	Remote · Remote	4da4143269a10beb	2026-12-11			co_ebb746
-https://job-boards.greenhouse.io/co_9158c7/jobs/4c73044425	2026-12-18	greenhouse-api	Junior Data Analyst – Latin America	co_9158c7	added	Global - Remote Work	18efc4c41084c6a8	2026-12-04			co_9158c7
-https://job-boards.greenhouse.io/co_133982/jobs/eccabb945a	2026-12-18	greenhouse-api	Senior Business Analyst & Growth Strategy Partner	co_133982	added	Remote, US	45fe7a8b00659e56	2026-11-20			co_133982
-https://job-boards.greenhouse.io/co_11a62f/jobs/9f6fd32d66	2026-12-18	greenhouse-api	Senior Data Analyst	co_11a62f	added	Remote · Remote	f17081f01a200a33	2026-12-02			co_11a62f
-https://www.fglife.com/co_ad2781/jobs/b68ae1c6cd	2026-12-18	greenhouse-api	Senior In Force Operations Analyst	co_ad2781	added	Remote · Remote	2b850ff3178e914e	2026-12-14			co_ad2781
-https://job-boards.greenhouse.io/co_331500/jobs/014e2393ec	2026-12-18	greenhouse-api	Senior Advisor, Health Analytics	co_331500	added	Remote · Remote	9168511583d146b2	2026-12-04			co_331500
-https://jobs.bmwgroup.com/co_71913f/jobs/b43004fd9a	2026-12-18	successfactors-api	Masterand Entwicklung Fahrerlebnis und Machine Learning (w/m/x)	co_71913f	added			2026-12-04			co_71913f
-https://job-boards.greenhouse.io/co_0e3f08/jobs/bda6488b53	2026-12-18	greenhouse-api	Machine Learning Engineer - Health AI	co_0e3f08	added	Remote · NYC	445401ea16100800	2026-11-30			co_0e3f08
-https://job-boards.greenhouse.io/co_1c857a/jobs/4af2dcab13	2026-12-18	greenhouse-api	Senior Manager, Revenue Operations Systems	co_1c857a	added	Remote, Philippines	5af71465ee46b53f	2026-11-20			co_1c857a
-https://job-boards.greenhouse.io/co_e279b8/jobs/d4509842aa	2026-12-18	greenhouse-api	Senior Analyst, Business Analytics	co_e279b8	added	Remote · HQ	3b532234c86ce423	2026-12-16			co_e279b8
-https://job-boards.greenhouse.io/co_4933fe/jobs/086cf07cf0	2026-12-18	greenhouse-api	IT Business Analyst	co_4933fe	added	Remote · Remote	8c18fb61b733b180	2026-12-10			co_4933fe
-https://job-boards.greenhouse.io/co_5b41d6/jobs/c8e4c76c04	2026-12-18	greenhouse-api	Executive Director, Supply Chain	co_5b41d6	added	Remote · Remote	a6398129e72921a2	2026-11-23			co_5b41d6
+https://boards.greenhouse.io/co_a9cdf4/jobs/080aba2363	2026-12-18	greenhouse-api	Senior Data and Analytics Manager	co_a9cdf4	added	Boston or Remote	e71cc79f9024af76	2026-12-02			co_a9cdf4
+https://careers.example/co_21f1bb/jobs/a6b2f3eb47	2026-12-18	greenhouse-api	Revenue Operations Specialist	co_21f1bb	added	Remote (WFH)	e94fe06283c63597	2026-11-19			co_21f1bb
+https://boards.greenhouse.io/co_a86b25/jobs/f03baed3bd	2026-12-18	greenhouse-api	Data Scientist	co_a86b25	added	Remote · Louisville HQ	e2c85d957dfcf4fc	2026-11-19			co_a86b25
+https://boards.greenhouse.io/co_9bf1bb/jobs/77f2bb9ca7	2026-12-18	greenhouse-api	Senior Data Analyst, International	co_9bf1bb	added	Remote - Ireland	a967de2da8ff448f	2026-12-10			co_9bf1bb
+https://boards.greenhouse.io/co_258b1e/jobs/1e8204cb97	2026-12-18	greenhouse-api	Insights Research Fellow	co_258b1e	added	Remote · Remote	9f6ff1908e9fd77e	2026-11-20			co_258b1e
+https://boards.greenhouse.io/co_5eb7ad/jobs/eab753484e	2026-12-18	greenhouse-api	FP&A Analyst	co_5eb7ad	added	Remote- US	d481b4f415b074ae	2026-12-09			co_5eb7ad
+https://boards.greenhouse.io/co_9cd594/jobs/f432dfb0b7	2026-12-18	greenhouse-api	Senior Business Process & Documentation Specialist	co_9cd594	added	Remote · Bellevue	359a41130b04f275	2026-12-15			co_9cd594
+https://boards.greenhouse.io/co_bc34cc/jobs/5b44927cef	2026-12-18	greenhouse-api	Sales Business Analyst	co_bc34cc	added	Remote - Bulgaria; Remote - Hungary	b8f1cb97d356304e	2026-12-18			co_bc34cc
+https://boards.greenhouse.io/co_542d67/jobs/5a9b4c826c	2026-12-18	greenhouse-api	Sales Business Analyst	co_542d67	added	Remote - Bulgaria; Remote - Hungary	b8f1cb97d356304e	2026-12-18			co_542d67
+https://boards.greenhouse.io/co_7dc514/jobs/9651d0e1d0	2026-12-18	greenhouse-api	Lead, Applied Data Scientist	co_7dc514	added	Remote · Remote	21263a7503383f96	2026-11-23			co_7dc514
+https://boards.greenhouse.io/co_ebb746/jobs/ef4b32c209	2026-12-18	greenhouse-api	Associate Director, Clinical Supply Chain	co_ebb746	added	Remote · Remote	4da4143269a10beb	2026-12-11			co_ebb746
+https://boards.greenhouse.io/co_9158c7/jobs/4c73044425	2026-12-18	greenhouse-api	Junior Data Analyst – Latin America	co_9158c7	added	Global - Remote Work	18efc4c41084c6a8	2026-12-04			co_9158c7
+https://boards.greenhouse.io/co_133982/jobs/eccabb945a	2026-12-18	greenhouse-api	Senior Business Analyst & Growth Strategy Partner	co_133982	added	Remote, US	45fe7a8b00659e56	2026-11-20			co_133982
+https://boards.greenhouse.io/co_11a62f/jobs/9f6fd32d66	2026-12-18	greenhouse-api	Senior Data Analyst	co_11a62f	added	Remote · Remote	f17081f01a200a33	2026-12-02			co_11a62f
+https://careers.example/co_ad2781/jobs/b68ae1c6cd	2026-12-18	greenhouse-api	Senior In Force Operations Analyst	co_ad2781	added	Remote · Remote	2b850ff3178e914e	2026-12-14			co_ad2781
+https://boards.greenhouse.io/co_331500/jobs/014e2393ec	2026-12-18	greenhouse-api	Senior Advisor, Health Analytics	co_331500	added	Remote · Remote	9168511583d146b2	2026-12-04			co_331500
+https://careers.example/co_71913f/jobs/b43004fd9a	2026-12-18	successfactors-api	Masterand Entwicklung Fahrerlebnis und Machine Learning (w/m/x)	co_71913f	added			2026-12-04			co_71913f
+https://boards.greenhouse.io/co_0e3f08/jobs/bda6488b53	2026-12-18	greenhouse-api	Machine Learning Engineer - Health AI	co_0e3f08	added	Remote · NYC	445401ea16100800	2026-11-30			co_0e3f08
+https://boards.greenhouse.io/co_1c857a/jobs/4af2dcab13	2026-12-18	greenhouse-api	Senior Manager, Revenue Operations Systems	co_1c857a	added	Remote, Philippines	5af71465ee46b53f	2026-11-20			co_1c857a
+https://boards.greenhouse.io/co_e279b8/jobs/d4509842aa	2026-12-18	greenhouse-api	Senior Analyst, Business Analytics	co_e279b8	added	Remote · HQ	3b532234c86ce423	2026-12-16			co_e279b8
+https://boards.greenhouse.io/co_4933fe/jobs/086cf07cf0	2026-12-18	greenhouse-api	IT Business Analyst	co_4933fe	added	Remote · Remote	8c18fb61b733b180	2026-12-10			co_4933fe
+https://boards.greenhouse.io/co_5b41d6/jobs/c8e4c76c04	2026-12-18	greenhouse-api	Executive Director, Supply Chain	co_5b41d6	added	Remote · Remote	a6398129e72921a2	2026-11-23			co_5b41d6
 https://boards.greenhouse.io/co_e6078b/jobs/bcdd0305b2	2026-12-18	greenhouse-api	Applied AI Engineer, Internal Automation	co_e6078b	added	Remote · No Office	efa775e58fc351ee	2026-12-02			co_e6078b
-https://job-boards.greenhouse.io/co_e77b57/jobs/7960f9cc7e	2026-12-18	greenhouse-api	Revenue Operations Analyst	co_e77b57	added	Philippines Remote	b430e9ad8f691004	2026-11-23			co_e77b57
-https://job-boards.greenhouse.io/co_1ce9b4/jobs/5c6a610941	2026-12-18	greenhouse-api	Sr. Director, Insights and Measurement Strategy, Programmatic	co_1ce9b4	added	Remote, US	344ba73e3015a8d2	2026-12-10			co_1ce9b4
-https://www.gladly.ai/co_20fa71/jobs/d4fe386283	2026-12-18	greenhouse-api	Director FP&A	co_20fa71	added	Remote, US	594cfc70b7b49fbd	2026-12-08			co_20fa71
-https://job-boards.greenhouse.io/co_4ba05f/jobs/919140d55a	2026-12-18	greenhouse-api	Director, Revenue Operations	co_4ba05f	added	Atlanta, Georgia, United States; Charlotte, North Carolina, United States; Dallas, Texas, United States; Houston, Texas, United States; Las Vegas, Nevada, United States; Oakland, California, United States; Phoenix, Arizona, United States; Tampa, Florida, United States	e60532d8b668b0e3	2026-12-02			co_4ba05f
-https://job-boards.greenhouse.io/co_409e9f/jobs/79aaf04160	2026-12-18	greenhouse-api	Revenue Operations Analyst	co_409e9f	added	Remote · Austin Office · Remote	eb013b48109c7764	2026-12-02			co_409e9f
-https://job-boards.greenhouse.io/co_bf4236/jobs/37f59dc6e7	2026-12-18	greenhouse-api	Director, SEO & Behavioral Analytics	co_bf4236	added	Remote · Remote	ce57c721bde2193f	2026-12-09			co_bf4236
-https://job-boards.greenhouse.io/co_2966a9/jobs/71c80139e3	2026-12-18	greenhouse-api	Director, Commercial Analytics	co_2966a9	added	Remote · Remote	52886c8bfb2121fa	2026-11-19			co_2966a9
-https://job-boards.greenhouse.io/co_45cd4d/jobs/d2243615eb	2026-12-18	greenhouse-api	Senior Product Manager - Wearable Health Insights	co_45cd4d	added	Remote · Remote · Seattle	d492b783862c30c7	2026-11-20			co_45cd4d
-https://job-boards.greenhouse.io/co_01ac0a/jobs/d74af602d3	2026-12-18	greenhouse-api	Sr. Analyst, Customer Supply Chain Solutions	co_01ac0a	added	Remote · Remote	4e1e34d6189481b2	2026-12-17			co_01ac0a
-https://vitalfarms.com/co_ed4222/jobs/692bf0f02c	2026-12-18	greenhouse-api	Sr. Analyst, Customer Supply Chain Solutions	co_ed4222	added	Remote · Remote	7c6a1456509cd390	2026-12-17			co_ed4222
+https://boards.greenhouse.io/co_e77b57/jobs/7960f9cc7e	2026-12-18	greenhouse-api	Revenue Operations Analyst	co_e77b57	added	Philippines Remote	b430e9ad8f691004	2026-11-23			co_e77b57
+https://boards.greenhouse.io/co_1ce9b4/jobs/5c6a610941	2026-12-18	greenhouse-api	Sr. Director, Insights and Measurement Strategy, Programmatic	co_1ce9b4	added	Remote, US	344ba73e3015a8d2	2026-12-10			co_1ce9b4
+https://careers.example/co_20fa71/jobs/d4fe386283	2026-12-18	greenhouse-api	Director FP&A	co_20fa71	added	Remote, US	594cfc70b7b49fbd	2026-12-08			co_20fa71
+https://boards.greenhouse.io/co_4ba05f/jobs/919140d55a	2026-12-18	greenhouse-api	Director, Revenue Operations	co_4ba05f	added	Atlanta, Georgia, United States; Charlotte, North Carolina, United States; Dallas, Texas, United States; Houston, Texas, United States; Las Vegas, Nevada, United States; Oakland, California, United States; Phoenix, Arizona, United States; Tampa, Florida, United States	e60532d8b668b0e3	2026-12-02			co_4ba05f
+https://boards.greenhouse.io/co_409e9f/jobs/79aaf04160	2026-12-18	greenhouse-api	Revenue Operations Analyst	co_409e9f	added	Remote · Austin Office · Remote	eb013b48109c7764	2026-12-02			co_409e9f
+https://boards.greenhouse.io/co_bf4236/jobs/37f59dc6e7	2026-12-18	greenhouse-api	Director, SEO & Behavioral Analytics	co_bf4236	added	Remote · Remote	ce57c721bde2193f	2026-12-09			co_bf4236
+https://boards.greenhouse.io/co_2966a9/jobs/71c80139e3	2026-12-18	greenhouse-api	Director, Commercial Analytics	co_2966a9	added	Remote · Remote	52886c8bfb2121fa	2026-11-19			co_2966a9
+https://boards.greenhouse.io/co_45cd4d/jobs/d2243615eb	2026-12-18	greenhouse-api	Senior Product Manager - Wearable Health Insights	co_45cd4d	added	Remote · Remote · Seattle	d492b783862c30c7	2026-11-20			co_45cd4d
+https://boards.greenhouse.io/co_01ac0a/jobs/d74af602d3	2026-12-18	greenhouse-api	Sr. Analyst, Customer Supply Chain Solutions	co_01ac0a	added	Remote · Remote	4e1e34d6189481b2	2026-12-17			co_01ac0a
+https://careers.example/co_ed4222/jobs/692bf0f02c	2026-12-18	greenhouse-api	Sr. Analyst, Customer Supply Chain Solutions	co_ed4222	added	Remote · Remote	7c6a1456509cd390	2026-12-17			co_ed4222
 https://jobs.lever.co/co_e6ecef/jobs/42357e8d7a	2026-12-18	lever-api	Senior Quantitative Analyst	co_e6ecef	added	Remote	16a955f11899dbe1	2026-11-20			co_e6ecef
 https://jobs.lever.co/co_2f95bb/jobs/6dd15720da	2026-12-18	lever-api	Senior Data Scientist	co_2f95bb	added	US, Remote	10e4f7c7836a0138	2026-11-30			co_2f95bb
 https://jobs.lever.co/co_51943e/jobs/6f1010e705	2026-12-18	lever-api	FP&A Automation Analyst (Remote - Brazil)	co_51943e	added	São Paulo / Remote	2a39a1244b14ea86	2026-12-02			co_51943e
