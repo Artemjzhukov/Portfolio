@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: career_ops
+    description: >
+      Text files exported from the career-ops job-search pipeline by
+      scripts/export_data.py. Nothing here is loaded into a warehouse: DuckDB
+      reads the TSV files directly, so the dbt lineage graph starts at a text
+      file that a human can open.
+    meta:
+      external_location: "read_csv_auto('data/{name}.tsv', delim='\t', header=true, all_varchar=true)"
+    tables:
+      - name: scan_history
+        description: >
+          One row per job URL the scanner has ever seen (386 rows in the local
+          dataset). `status` records what the scan did with it: added to the
+          pipeline, or skipped (expired / no apply control). `portal` names the
+          scanner provider that found it (greenhouse-api, ashby-full, …).
+      - name: tracker
+        description: >
+          One row per evaluated vacancy: company, role, match score, current
+          status. Exported from the markdown tracker table, notes removed.
+      - name: status_log
+        description: >
+          Append-only ledger of status transitions for a tracker row
+          (tracker_id, changed_date, from_status, to_status, source). This is
+          the only place the *history* of an application exists — the tracker
+          itself only holds the current state.

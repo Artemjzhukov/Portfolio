@@ -1,0 +1,5 @@
+target/
+dbt_packages/
+# snapshots wrap their query in a {% snapshot %} block that the dbt templater
+# renders differently from a plain model, so the layout rules read it wrong
+snapshots/

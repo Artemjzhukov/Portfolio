@@ -1,0 +1,39 @@
+name: career-ops-dbt CI
+
+on:
+  push:
+    paths:
+      - 'career_ops_dbt/**'
+      - '.github/workflows/career-ops-dbt-ci.yml'
+  pull_request:
+    paths:
+      - 'career_ops_dbt/**'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: career_ops_dbt
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Install dbt packages
+        run: uv run dbt deps --profiles-dir .
+
+      - name: dbt build (models, snapshots, data tests, unit tests)
+        run: uv run dbt build --profiles-dir . --target ci
+
+      - name: SQL lint
+        run: |
+          uv run dbt compile --profiles-dir . --target ci
+          uv run sqlfluff lint models macros

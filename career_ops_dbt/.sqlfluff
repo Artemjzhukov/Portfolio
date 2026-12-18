@@ -1,0 +1,22 @@
+[sqlfluff]
+dialect = duckdb
+templater = dbt
+max_line_length = 120
+# RF04 is off on purpose: `day` and `location` are the dataset's own column
+# names and `day` is the idiomatic grain column in a daily-metrics model.
+# ST06 is off because staging selects are entirely expressions, so "wildcards,
+# then simple targets, then calculations" has nothing to order.
+exclude_rules = RF04,ST06
+
+[sqlfluff:templater:dbt]
+project_dir = .
+profiles_dir = .
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.functions]
+extended_capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.identifiers]
+extended_capitalisation_policy = lower

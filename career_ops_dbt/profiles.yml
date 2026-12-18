@@ -1,0 +1,13 @@
+career_ops_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: 'career_ops.duckdb'
+      schema: main
+      threads: 4
+    ci:
+      type: duckdb
+      path: ':memory:'
+      schema: main
+      threads: 2

@@ -1,0 +1,12 @@
+# dbt build output
+target/
+dbt_packages/
+logs/
+.user.yml
+career_ops.duckdb
+career_ops.duckdb.wal
+
+# python
+.venv/
+__pycache__/
+*.pyc

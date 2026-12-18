@@ -1,0 +1,69 @@
+version: 2
+
+# dbt unit tests (dbt >= 1.8): no warehouse, no seed data — the macro is
+# exercised inside `dbt build` on two rows that a lazy normaliser would merge
+# into one.
+
+unit_tests:
+  - name: test_normalize_title_keeps_specialty
+    description: >
+      "Senior Data Engineer, Payments" and "Jr. Data Engineer, Fraud" must
+      normalise to two DIFFERENT titles. A normaliser that truncates after the
+      comma — the tempting one-liner — silently merges two roles into one, and
+      every "distinct titles" number downstream inherits the lie.
+    model: int_jobs_deduped
+    given:
+      - input: ref('stg_scan_history')
+        rows:
+          - job_url_hash: '2aff207b718e46dc73ffa6792ec1967e'
+            job_url: 'https://job-boards.greenhouse.io/acme/jobs/1'
+            company_slug: 'acme'
+            company_name: 'Acme'
+            ats_platform: 'greenhouse'
+            portal: 'greenhouse-api'
+            job_title_raw: 'Senior Data Engineer, Payments'
+            scan_status: 'added'
+            location: 'Remote'
+            first_seen_date: '2026-12-01'
+            posted_at_date: '2026-11-28'
+            job_fingerprint: 'fp1'
+          - job_url_hash: '31e4e73d0e0d4a3637a74c564aea4821'
+            job_url: 'https://jobs.lever.co/acme/2'
+            company_slug: 'acme'
+            company_name: 'Acme'
+            ats_platform: 'lever'
+            portal: 'lever-api'
+            job_title_raw: 'Jr. Data Engineer, Fraud'
+            scan_status: 'added'
+            location: 'Remote'
+            first_seen_date: '2026-12-01'
+            posted_at_date: '2026-11-28'
+            job_fingerprint: 'fp2'
+    expect:
+      rows:
+        - job_url_hash: '2aff207b718e46dc73ffa6792ec1967e'
+          job_url: 'https://job-boards.greenhouse.io/acme/jobs/1'
+          company_slug: 'acme'
+          company_name: 'Acme'
+          ats_platform: 'greenhouse'
+          portal: 'greenhouse-api'
+          job_title_raw: 'Senior Data Engineer, Payments'
+          title_normalized: 'data engineer, payments'
+          scan_status: 'added'
+          location: 'Remote'
+          first_seen_date: '2026-12-01'
+          posted_at_date: '2026-11-28'
+          job_fingerprint: 'fp1'
+        - job_url_hash: '31e4e73d0e0d4a3637a74c564aea4821'
+          job_url: 'https://jobs.lever.co/acme/2'
+          company_slug: 'acme'
+          company_name: 'Acme'
+          ats_platform: 'lever'
+          portal: 'lever-api'
+          job_title_raw: 'Jr. Data Engineer, Fraud'
+          title_normalized: 'data engineer, fraud'
+          scan_status: 'added'
+          location: 'Remote'
+          first_seen_date: '2026-12-01'
+          posted_at_date: '2026-11-28'
+          job_fingerprint: 'fp2'

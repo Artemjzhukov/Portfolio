@@ -1,0 +1,25 @@
+version: 2
+
+# Guards the trap the repo's own tooling hit: one req opened per city is a URL
+# per city, so counting URLs alone flags every multi-city opening as a repost.
+# Two URLs on the SAME scan date are two cities; two URLs on two different
+# dates are a repost. The model must tell them apart without being told.
+
+unit_tests:
+  - name: test_repost_needs_two_urls_and_two_dates
+    model: fct_job_reposts
+    given:
+      - input: ref('int_jobs_deduped')
+        rows:
+          - {company_slug: 'acme', title_normalized: 'data analyst', job_url: 'https://a/1', first_seen_date: '2026-11-01'}
+          - {company_slug: 'acme', title_normalized: 'data analyst', job_url: 'https://a/2', first_seen_date: '2026-11-20'}
+          - {company_slug: 'acme', title_normalized: 'analytics engineer', job_url: 'https://a/3', first_seen_date: '2026-11-05'}
+          - {company_slug: 'acme', title_normalized: 'analytics engineer', job_url: 'https://a/4', first_seen_date: '2026-11-05'}
+    expect:
+      rows:
+        - {company_slug: 'acme', title_normalized: 'data analyst', distinct_urls: 2,
+           distinct_scan_dates: 2, first_seen_date: '2026-11-01',
+           last_seen_date: '2026-11-20', is_reposted: true}
+        - {company_slug: 'acme', title_normalized: 'analytics engineer', distinct_urls: 2,
+           distinct_scan_dates: 1, first_seen_date: '2026-11-05',
+           last_seen_date: '2026-11-05', is_reposted: false}
