@@ -1,7 +1,0 @@
-/pass
-.env
-__pycache__/
-/datebase
-/examples
-/logs
-/outputs

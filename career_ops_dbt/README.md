@@ -9,6 +9,12 @@ table, both of which I can open in an editor. dbt reads them directly through
 `sources` with `external_location`, so the lineage graph starts at a file that a
 human can diff.
 
+The pipeline that produces those files — the zero-token ATS scanner, the board
+audit, the tracker setter — is in
+[agentic-analytics-pipeline](https://github.com/Artemjzhukov/agentic-analytics-pipeline):
+Node.js orchestration over the same text layer, this project is the SQL modelling
+layer on top of it.
+
 ```
 data/scan_history.tsv ─┐
 data/tracker.tsv ──────┼─▶ staging (stg_*) ─▶ intermediate (int_*) ─▶ marts ─┐
