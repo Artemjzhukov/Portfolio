@@ -1,13 +1,13 @@
-# Local Knowledge Assistant (RAG) — Design Notes
+# Local Knowledge Assistant (RAG) - Design Notes
 
 ## Оценка ЕГЭ: Assessment Knowledge Base
-Скоринг работ (0/1/2/3) — в `TaskRubric` (`data/criteria/{subject}/task_{N}_{год}.json`,
+Скоринг работ (0/1/2/3) - в `TaskRubric` (`data/criteria/{subject}/task_{N}_{год}.json`,
 дискретные ступени `deduction_ladder`). Знание о формате экзамена по годам
-(типы заданий, структура КИМ, изменения формата) — отдельные реестры
-`data/kb/{subject}_{task_types,exam_years,format_changes}.json`, код —
+(типы заданий, структура КИМ, изменения формата) - отдельные реестры
+`data/kb/{subject}_{task_types,exam_years,format_changes}.json`, код -
 `app/kb_schemas.py` + `app/services/knowledge_base.py`. Полный дизайн:
 [`docs/assessment_knowledge_base.md`](docs/assessment_knowledge_base.md),
-решение — [`docs/adr/0001-assessment-kb.md`](docs/adr/0001-assessment-kb.md).
+решение - [`docs/adr/0001-assessment-kb.md`](docs/adr/0001-assessment-kb.md).
 Неверифицированные записи (`status=unverified`) в выдачу не попадают.
 
 ## Status
@@ -16,8 +16,8 @@ In progress. Current corpus: 5000 documents, 15000 pages, Russian.
 ## Architecture Decisions
 - **Chunking**:D ocuments are currently added to the vector store without splitting. Planned: RecursiveCharacterTextSplitter  
   (~500 tokens, 15% overlap), structure-aware where possible. Rationale: preserves semantic units in historical narratives, avoids splitting events mid-chunk.  
-- **Embeddings**: HuggingFace — chosen for Russian/English.
-- **Vector Store**: Qdrant (Docker) — cosine similarity, top-k=5.
+- **Embeddings**: HuggingFace - chosen for Russian/English.
+- **Vector Store**: Qdrant (Docker) - cosine similarity, top-k=5.
 - **Generation**: Llama 3 8B via Ollama, quantized Q4/Q5 for local 
   inference speed.
 - **Hallucination mitigation**: strict context-grounded system prompt + 
@@ -35,9 +35,9 @@ zero external API calls is a hard requirement, not a default preference.
 - **Source citations**: format_docs currently concatenates raw page_content with no metadata; answers can't currently cite which document/chunk was used.  
 - **Cross-machine portability**: currently relies on localhost defaults for Qdrant/Ollama; environment-variable config exists (QDRANT_HOST, OLLAMA_URL)  
   but hasn't been tested end-to-end on a genuinely separate client/server setup.  
-- **Retrieval**: dense-only (top-k=3), no hybrid/BM25, no reranking, no similarity-score threshold — low-relevance results are currently filtered  
+- **Retrieval**: dense-only (top-k=3), no hybrid/BM25, no reranking, no similarity-score threshold - low-relevance results are currently filtered  
   only via the system prompt, not programmatically.  
-- **No conversation memory** — each query is stateless.
+- **No conversation memory** - each query is stateless.
 
     
 - planned: RAGAS
@@ -72,23 +72,23 @@ Webhook (POST /webhook/exam-submission)
 | `TUTOR_CHAT_ID` | chat_id преподавателя (ветка ошибок) |
 
 > Доступ `$env` в узлах разрешён по умолчанию в self-hosted n8n. Если
-> запрещён (`N8N_BLOCK_ENV_ACCESS_IN_NODE=true`) — снимите запрет или
+> запрещён (`N8N_BLOCK_ENV_ACCESS_IN_NODE=true`) - снимите запрет или
 > впишите значения в узлы напрямую.
 
 ## Credentials
 
 После импорта привяжите: Telegram (бот, созданный через @BotFather) к узлам
 «Telegram …», Notion integration (с доступом к базе) к «Notion Create Page».
-Если поле «Parse Settings/HTML» не подтянулось — включите HTML вручную в
+Если поле «Parse Settings/HTML» не подтянулось - включите HTML вручную в
 узлах «Telegram Short Report» и «Telegram Ack».
 
 ## База Notion
 
-Свойства (английские имена — осознанно, для стабильности API):
+Свойства (английские имена - осознанно, для стабильности API):
 
 | Свойство | Тип | Источник |
 |---|---|---|
-| Name | title | `student_id — дата` |
+| Name | title | `student_id - дата` |
 | Score | number | `total_score` |
 | Percentage | number | `percentage` |
 | NeedsReview | checkbox | `needs_human_review` (вид «Проверить вручную») |
@@ -108,12 +108,12 @@ Webhook (POST /webhook/exam-submission)
 curl -X POST "http://<n8n>/webhook/exam-submission" \
   -H "Content-Type: application/json" \
   -d '{"file_bytes":"<base64>","file_name":"work.txt","submission_type":"standard_test","subject_id":"history","student_id":"tg_12345","answer_key":{"1":"3"}}'
-# 3. В Telegram: ack → через ~2 мин короткий отчёт + файл; в Notion — страница.
+# 3. В Telegram: ack → через ~2 мин короткий отчёт + файл; в Notion - страница.
 ```
 
 ## Загрузка корпуса в Qdrant (для RAG-рекомендаций)
 
-Скрипт: `scripts/upload_corpus.py` — обходит каталог, извлекает текст
+Скрипт: `scripts/upload_corpus.py` - обходит каталог, извлекает текст
 (.txt/.md/.docx/.pdf), режет на чанки (RecursiveCharacterTextSplitter),
 валидирует и грузит в коллекцию `history_docs`.
 
@@ -129,14 +129,14 @@ python scripts/upload_corpus.py --dir D:\\corpus --host localhost --port 6333 --
 - Метаданные: `topic` = имя родительской папки, `doc_date` = год из имени файла.
 - Чанки: 800 символов / перекрытие 150 (настраивается).
 - Пример микрокорпуса для проверки: `scripts/sample_corpus/` (реформы
-  Александра II, 2 файла + карта). Проверка поиска после загрузки — `docker cp`
+  Александра II, 2 файла + карта). Проверка поиска после загрузки - `docker cp`
   `scripts/verify_rag.py` в контейнер и `python /tmp/verify_rag.py`
   (с `-e PYTHONPATH=/srv -w /srv`).
-- Эмбеддинги — та же модель, что при создании коллекции
+- Эмбеддинги - та же модель, что при создании коллекции
   (`paraphrase-multilingual-MiniLM-L12-v2`); смена модели = пересоздание
   коллекции (иначе размерность не совпадёт).
 
-### Иллюстрации (фото людей, карты) — без OCR
+### Иллюстрации (фото людей, карты) - без OCR
 
 ```bash
 # рядом с фото можно положить captions.json: {"файл.jpg": "Подпись для поиска"}
@@ -145,14 +145,14 @@ python scripts/upload_corpus.py --dir scripts\\sample_corpus --images --host loc
 
 - Файлы копируются в `data/media/<topic>/` (bind mount в compose), в Qdrant
   создаётся точка с подписью и полем `image` (относительный путь).
-- Сервис раздаёт их по HTTP: `http://<host>:8000/media/<topic>/<file>` —
+- Сервис раздаёт их по HTTP: `http://<host>:8000/media/<topic>/<file>` -
   эти ссылки попадают в `recommended_topics` отчёта (🖼). Для публичного
   сервера задай `PUBLIC_MEDIA_URL` в `.env` (напр. `http://vps:8000/media`).
 - OCR для иллюстраций не выполняется (по договорённости): вектор строится по
   подписи из `captions.json` или по теме+имени файла. Форматы: jpg/jpeg/png/webp
   (HEIC от телефонов сначала конвертируй в JPEG).
 - Не поддерживается: если подпись-файл не задан и имя файла нерговорящее,
-  поиск найдёт иллюстрацию только по теме — подписи (`captions.json`) сильно
+  поиск найдёт иллюстрацию только по теме - подписи (`captions.json`) сильно
   улучшают поиск.
 
 ---
@@ -160,7 +160,7 @@ python scripts/upload_corpus.py --dir scripts\\sample_corpus --images --host loc
 # Микросервис оценки работ (EGE & Standard Tests)
 
 FastAPI-сервис в `app/`: принимает работу ученика от n8n, распознаёт текст
-(PDF/DOCX напрямую, изображения/сканы — Vision OCR), проверяет и возвращает
+(PDF/DOCX напрямую, изображения/сканы - Vision OCR), проверяет и возвращает
 структурированный отчёт на русском для Notion/Telegram.
 
 ## API
@@ -194,7 +194,7 @@ FastAPI-сервис в `app/`: принимает работу ученика �
 Если эталонов нет нигде, `standard_test` помечается для ручной проверки,
 а не падает.
 
-Выход — `AssessmentResult`: `total_score`, `max_possible_score`, `percentage`,
+Выход - `AssessmentResult`: `total_score`, `max_possible_score`, `percentage`,
 `summary_feedback` (Markdown, русский), `task_breakdown[]` (`status`:
 `Correct | Partially Correct | Incorrect | Not Submitted`, `deduction_reason`,
 `recommended_topics` из RAG), `needs_human_review`, `warnings[]`.
@@ -208,7 +208,7 @@ FastAPI-сервис в `app/`: принимает работу ученика �
 
 ### Асинхронный путь (рекомендуется для n8n)
 
-Полная оценка ЕГЭ занимает минуты — n8n не должен ждать по HTTP. Схема:
+Полная оценка ЕГЭ занимает минуты - n8n не должен ждать по HTTP. Схема:
 webhook → `POST /process-submission/async` → мгновенный ack в Telegram →
 опрос → отправка отчёта.
 
@@ -218,20 +218,20 @@ GET  /results/{job_id}                  # {"status": "queued|running|done|error"
 ```
 
 - Повторный POST того же submission (ученик + файл + ключи + рубрики) →
-  **мгновенный 200 с готовым результатом** и `reused: true` — двойной оплаты
+  **мгновенный 200 с готовым результатом** и `reused: true` - двойной оплаты
   LLM и дубликатов в Notion нет (идемпотентность по SHA-256 входа).
 - Джобы хранятся в SQLite (`JOBS_DB_PATH`, по умолчанию
-  `assessment_jobs.db`) — это же и audit log: кто, когда, с каким файлом,
+  `assessment_jobs.db`) - это же и audit log: кто, когда, с каким файлом,
   с каким результатом/ошибкой. Зависшая (>20 мин) queued/running джоба
   автоматически перезапускается; `error`-джоба перезапускается при повторном
   POST.
 
 ## Как оценивается
 
-- **standard_test** — детерминированно: нормализация (регистр, ё→е, пунктуация,
+- **standard_test** - детерминированно: нормализация (регистр, ё→е, пунктуация,
   числа «03»=«3»), толерантность к опечаткам (fuzzy ≥ 0.85), множества для
   мультивыбора («1,3,4» = «4,1,3»). Баллы бинарные.
-- **ege_exam** — часть 1 по `answer_key`; часть 2 по рубрикам
+- **ege_exam** - часть 1 по `answer_key`; часть 2 по рубрикам
   `data/criteria/{subject}/task_{N}.json` через LLM со строгим JSON-выходом.
   Балл LLM выбирает только из дискретных ступеней рубрики
   (`deduction_ladder`), любое снижение требует дословной цитаты из ответа и
@@ -241,19 +241,19 @@ GET  /results/{job_id}                  # {"status": "queued|running|done|error"
 
 ## Рубрики
 
-Формат — `TaskRubric` из `app/schemas.py`. Инварианты, проверяемые Pydantic:
+Формат - `TaskRubric` из `app/schemas.py`. Инварианты, проверяемые Pydantic:
 `sum(criteria.max_points) == max_points`, у каждого критерия ровно одна
 ступень с `points == max_points` и одна с `points == 0`, уникальные `K*`-ID.
 
-В комплекте: `history/task_18_2025.json` … `task_21_2025.json` — рабочие рубрики
+В комплекте: `history/task_18_2025.json` … `task_21_2025.json` - рабочие рубрики
 2025 г. (аргументация, причинно-следственные связи, анализ ситуации, сравнение).
-`social_studies/examples/essay_mini_2015_2021.json` — **пример** мини-сочинения
-2016–2021 гг.: он не ФИПИ, лежит вне шаблона `task_*.json` и поэтому в
+`social_studies/examples/essay_mini_2015_2021.json` - **пример** мини-сочинения
+2016-2021 гг.: он не ФИПИ, лежит вне шаблона `task_*.json` и поэтому в
 `load_rubrics` не попадает. Официальной рубрики задания 24 (план, критерии
-24.1/24.2) в комплекте нет намеренно — см. `docs/kb_social_studies_task_type_taxonomy.md`,
+24.1/24.2) в комплекте нет намеренно - см. `docs/kb_social_studies_task_type_taxonomy.md`,
 решение D4.
 
-**Как добавить задание 22–27** (скопируйте и заполните):
+**Как добавить задание 22-27** (скопируйте и заполните):
 
 ```json
 {
@@ -280,10 +280,10 @@ GET  /results/{job_id}                  # {"status": "queued|running|done|error"
 ```
 
 Правила: имя файла `task_{N}.json` в папке предмета; сумма
-`criteria[].max_points` строго равна `max_points`; каждая ступень — дискретный
+`criteria[].max_points` строго равна `max_points`; каждая ступень - дискретный
 балл из официальной шкалы. Все файлы автоматически проверяются тестом
-`TestAllRubricsOnDisk` (инварианты + лестницы) — запустите `pytest` после
-добавления. `factcheck_topics` — темы для RAG-фактчека: заполняйте, если
+`TestAllRubricsOnDisk` (инварианты + лестницы) - запустите `pytest` после
+добавления. `factcheck_topics` - темы для RAG-фактчека: заполняйте, если
 критерий может быть нарушен фактической ошибкой (дата, событие, личность).
 
 ## Запуск
@@ -321,11 +321,11 @@ LLM_STRICT_JSON=false   # если модель не поддерживает St
 
 При `LLM_STRICT_JSON=false` сервис переключается на `json_object`-режим:
 схема встраивается в промпт, ответ валидируется Pydantic и при невалидном
-JSON повторяется запрос (retry) — защита от галлюцинаций сохраняется.
+JSON повторяется запрос (retry) - защита от галлюцинаций сохраняется.
 
 ## Известные ограничения
 
-- Vision OCR — только через OpenAI; при `LLM_PROVIDER=ollama` изображения и
+- Vision OCR - только через OpenAI; при `LLM_PROVIDER=ollama` изображения и
   сканы возвращают ошибку 502 с понятным сообщением.
 - `percentage` и статусы считаются кодом, LLM не влияет на подсчёт итогов.
 - Файлы > `MAX_FILE_MB` по `file_url` отклоняются с 413.
@@ -333,9 +333,9 @@ JSON повторяется запрос (retry) — защита от галл�
 ### Telegram-отправка
 
 Ответ содержит готовые пейлоады:
-- `telegram_short` — короткое HTML-сообщение (≤3500 знаков): балл + топ-3
+- `telegram_short` - короткое HTML-сообщение (≤3500 знаков): балл + топ-3
   проблемных задания. Отправлять с `parse_mode=HTML`.
-- `summary_feedback` — полный отчёт; отправлять **файлом** (send_document),
+- `summary_feedback` - полный отчёт; отправлять **файлом** (send_document),
   а не сообщением.
 
 Историю решений и правок по фазам см. `CHANGELOG.md` (рус.) и
@@ -345,21 +345,21 @@ JSON повторяется запрос (retry) — защита от галл�
 
 # Дашборд ученика (HTML)
 
-- `POST /dashboard/token` (JSON: `student_id`, `telegram_chat_id`, `ttl_hours?=72`) —
+- `POST /dashboard/token` (JSON: `student_id`, `telegram_chat_id`, `ttl_hours?=72`) -
   выпускает одноразовую ссылку `{PUBLIC_BASE_URL}/dashboard/{student_id}?token=...`,
   старые токены пары отзываются. Telegram-бот вызывает для команды `/dashboard`.
-- `GET /dashboard/{student_id}?token=...` — русский мобильный HTML: итог,
+- `GET /dashboard/{student_id}?token=...` - русский мобильный HTML: итог,
   последние работы (≤10), разбор заданий, план повторения с материалами.
   Ссылка одноразовая (TTL 72 ч); чат сверяется по БД токена.
 
 ## Материалы для закрепления тем (ведёт учитель)
 
-Два источника; JSON материалов хранится в репозитории, а `data/media/` —
+Два источника; JSON материалов хранится в репозитории, а `data/media/` -
 локальный каталог, игнорируемый git:
-1. `data/media/<тема>/*` — файлы прикрепляются к строке темы **автоматически**
+1. `data/media/<тема>/*` - файлы прикрепляются к строке темы **автоматически**
    (заголовок = имя файла, ссылка `/media/<тема>/<файл>`). Каталог не
    коммитится в git и монтируется в контейнер через bind mount.
-2. `data/materials/{subject_id}.json` — тренажёры и внешние ссылки (в репозитории):
+2. `data/materials/{subject_id}.json` - тренажёры и внешние ссылки (в репозитории):
 
 ```json
 {
@@ -382,13 +382,13 @@ JSON повторяется запрос (retry) — защита от галл�
 
 После успешной оценки `_run_job` выпускает одноразовый токен дашборда и
 планирует неблокирующую отправку (поток-демон, API не ждёт):
-- `NOTION_WEBHOOK_URL=` — POST JSON `NotionSyncPayload` (ученик, тест, балл, %,
-  ISO-дата, `dashboard_url`, `job_id`, флаг ревью). Только по тестам —
+- `NOTION_WEBHOOK_URL=` - POST JSON `NotionSyncPayload` (ученик, тест, балл, %,
+  ISO-дата, `dashboard_url`, `job_id`, флаг ревью). Только по тестам -
   HTML-дашборд, как раньше, ведёт отчётность по всем материалам.
-- `TELEGRAM_WEBHOOK_URL=` — POST JSON `TelegramResultMessage` (HTML ≤4096,
-  текст «Вариант проверен! Ваш результат: X из Y (Z%)», ссылка — отдельным полем).
-- Пусто = канал выключен (тихий пропуск). Ошибки сети — в лог `job=<id>`, API не падает.
-- Оба URL — generic HTTPS-вебхуки n8n-релея (он уже умеет доставлять в Notion/Telegram).
+- `TELEGRAM_WEBHOOK_URL=` - POST JSON `TelegramResultMessage` (HTML ≤4096,
+  текст «Вариант проверен! Ваш результат: X из Y (Z%)», ссылка - отдельным полем).
+- Пусто = канал выключен (тихий пропуск). Ошибки сети - в лог `job=<id>`, API не падает.
+- Оба URL - generic HTTPS-вебхуки n8n-релея (он уже умеет доставлять в Notion/Telegram).
 
 Вход от n8n расширен: `telegram_chat_id` (иначе пуш некому слать),
 `student_name` (иначе в Notion уходит `student_id`).

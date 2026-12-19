@@ -1,7 +1,7 @@
 ## Classification of the Quality of Portuguese White Wines  
     
 **Goal of the Project**  
-Predict wine quality in advance — using physicochemical characteristics, without relying on tasting. 
+Predict wine quality in advance - using physicochemical characteristics, without relying on tasting. 
 
 **Who Needs This**  
 
@@ -42,8 +42,8 @@ the increased complexity, training time, and economic costs associated with impl
 
 #### Future steps:   
 deploy with **SHAP** for interpretability, monitor drift on new vintages, or incorporate external factors like _region_ for enhanced accuracy.  
-Compare feature importances – if alcohol, volatile-acidity, sulphates are on top we confirm wine-expert knowledge.  
-re-check calibration plot – business may prefer a well-calibrated prob-0.7 over a 0.9 that is wrong half the time.  
+Compare feature importances - if alcohol, volatile-acidity, sulphates are on top we confirm wine-expert knowledge.  
+re-check calibration plot - business may prefer a well-calibrated prob-0.7 over a 0.9 that is wrong half the time.  
 Probability threshold 0.5 can be moved later to favour precision or recall depending on business cost.  
 GB usually beats RF on tabular data, but watch for over-fit; use **validation_fraction** early-stop
 
