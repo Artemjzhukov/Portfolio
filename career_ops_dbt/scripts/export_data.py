@@ -19,8 +19,9 @@ This repository is public, so the committed sample is anonymised:
     never the employer that hosts it: a tenant subdomain such as
     "mayflower.recruitee.com" or "acme.wd5.myworkdayjobs.com" collapses to a
     vendor-level host, and a company's own careers domain (careers.acme.com)
-    becomes "careers.example". The path is replaced by the pseudonym plus a
-    hash of the original URL,
+    becomes "careers.example". Job boards and aggregators are not ATS vendors
+    and collapse to "careers.example" too. The path is replaced by the
+    pseudonym plus a hash of the original URL,
   * free-text notes are dropped entirely.
 
 The URL rewrite is deterministic, so a tracker row and its scan-history row
@@ -56,8 +57,12 @@ def digest(value: str) -> str:
 
 
 # ATS vendor domains. The host is part of the anonymised URL only because
-# `extract_ats` reads the vendor off it, so the subdomain — which is the
-# employer on workday/recruitee/icims — is dropped on purpose.
+# `extract_ats` reads the vendor off it, so the subdomain, which is the
+# employer on workday/recruitee/icims, is dropped on purpose.
+#
+# A job board is not an ATS vendor and does not belong here: its postings
+# collapse to FALLBACK_HOST like any other non-ATS source, and `extract_ats`
+# already classifies them as 'other'. self_check pins that for a board host.
 VENDOR_HOSTS: list[tuple[str, str]] = [
     ("greenhouse.io", "boards.greenhouse.io"),
     ("lever.co", "jobs.lever.co"),
@@ -69,7 +74,6 @@ VENDOR_HOSTS: list[tuple[str, str]] = [
     ("workable.com", "workable.com"),
     ("bamboohr.com", "bamboohr.com"),
     ("icims.com", "icims.com"),
-    ("solid.jobs", "solid.jobs"),
 ]
 FALLBACK_HOST = "careers.example"
 
@@ -100,6 +104,7 @@ def self_check() -> None:
         "careers-en-nortal.icims.com": "icims.com",
         "careers.nebius.com": "careers.example",
         "www.adzuna.it": "careers.example",
+        "solid.jobs": "careers.example",
     }
     for host, expected in cases.items():
         actual = anonymised_host(host)

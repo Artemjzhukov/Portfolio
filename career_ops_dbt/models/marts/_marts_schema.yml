@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: dim_company
-    description: One row per company — postings scanned, titles seen, and what the tracker says came of it.
+    description: One row per company - postings scanned, titles seen, and what the tracker says came of it.
     columns:
       - name: company_slug
         description: Lowercased company slug from the scan history; the dimension key.
@@ -24,7 +24,7 @@ models:
       - name: application_yield
         description: >
           Tracked applications divided by postings scanned. NULL when nothing
-          was scanned. Diagnostic only — a high ratio on tiny volume is not a
+          was scanned. Diagnostic only - a high ratio on tiny volume is not a
           good board, and the number says nothing about fit.
         data_tests:
           - dbt_utils.accepted_range:
@@ -38,7 +38,7 @@ models:
     description: Incremental fact of scanned postings, one row per posting URL.
     columns:
       - name: job_url_hash
-        description: md5 of the lowercased posting URL — the join and de-duplication key.
+        description: md5 of the lowercased posting URL - the join and de-duplication key.
         data_tests:
           - unique
           - not_null
@@ -49,7 +49,7 @@ models:
               arguments:
                 values: ['added', 'skipped_expired', 'skipped_no_apply_control']
       - name: title_normalized
-        description: Title with seniority words dropped — joins sibling postings without merging specialties.
+        description: Title with seniority words dropped - joins sibling postings without merging specialties.
         data_tests:
           - not_null
 

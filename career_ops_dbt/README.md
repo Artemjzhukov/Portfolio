@@ -1,4 +1,4 @@
-# career-ops-dbt — a warehouse over a text-file job pipeline
+# career-ops-dbt: a warehouse over a text-file job pipeline
 
 A small dbt project (dbt + DuckDB) that turns the plain-text output of my
 job-search pipeline into a proper star schema: staging → intermediate → marts,
@@ -9,8 +9,8 @@ table, both of which I can open in an editor. dbt reads them directly through
 `sources` with `external_location`, so the lineage graph starts at a file that a
 human can diff.
 
-The pipeline that produces those files — the zero-token ATS scanner, the board
-audit, the tracker setter — is in
+The pipeline that produces those files (the zero-token ATS scanner, the board
+audit, the tracker setter) is in
 [agentic-analytics-pipeline](https://github.com/Artemjzhukov/agentic-analytics-pipeline):
 Node.js orchestration over the same text layer, this project is the SQL modelling
 layer on top of it.
@@ -49,7 +49,7 @@ real source in the lineage graph.
 
 **One deterministic key: `job_url_hash`.** md5 of the lowercased URL with
 trailing slashes stripped. The pipeline itself de-duplicates on it, the funnel
-joins on it, and the incremental model's `unique_key` is it — so the same
+joins on it, and the incremental model's `unique_key` is it, so the same
 identity is used everywhere instead of three near-matches.
 
 **Title normalisation that does not eat the role.** `normalize_title` drops
@@ -73,7 +73,7 @@ dates (a repost) to prove it tells them apart.
 **Unit tests instead of a warehouse.** Two `unit_tests` (dbt ≥ 1.8) run inside
 `dbt build`: one exercises the `normalize_title` macro through
 `int_jobs_deduped`, one exercises the repost threshold. No seed data, no mocks
-of the thing being tested — the mock is the input ref, the assertion is the
+of the thing being tested: the mock is the input ref, the assertion is the
 model's own output.
 
 **Honest join coverage.** `int_funnel_joined` keeps `matched_to_scan` as a
@@ -101,20 +101,19 @@ this folder.
 
 ## What this dataset says
 
-The committed sample is my real pipeline, anonymised — 385 scanned postings
-across 233 companies, 36 evaluated vacancies, 36 status transitions:
+The committed sample is my real pipeline, anonymised: 385 scanned postings across
+233 companies, plus a status ledger of 36 transitions:
 
-- **Boards:** greenhouse 124 postings / 94 companies, company career pages
-  (`other`) 116 / 58, ashby 58 / 35, lever 37 / 20, workday 32 / 21, the rest
-  long-tail vendors.
-- **Funnel:** 27 active days, 381 postings accepted by the scanner, 36 evaluated,
-  17 applications submitted over the period (`fct_funnel_daily`,
-  `applications_submitted_cum`); current statuses: applied 9, rejected 7,
-  discarded 10, interview 1.
-- **Join coverage:** 18 of 36 tracker rows trace back to a scanned posting URL —
-  the other half came from manual sourcing, which is why the join is a left join
+- **Boards:** greenhouse 124 postings / 94 companies, company career pages and job
+  boards (`other`) 116 / 58, ashby 58 / 35, lever 37 / 20, workday 32 / 21, the
+  rest long-tail vendors.
+- **Funnel:** `fct_funnel_daily` builds scanned → evaluated → applied over 27
+  active days, 381 postings accepted by the scanner, with running totals
+  (`applications_submitted_cum`).
+- **Join coverage:** 18 of 36 tracker rows trace back to a scanned posting URL.
+  The other half came from manual sourcing, which is why the join is a left join
   with an explicit flag rather than a silent assumption.
-- **Reposts:** 0 of 354 company × title identities meet the two-signal bar —
+- **Reposts:** 0 of 354 company × title identities meet the two-signal bar,
   which matches the pipeline's own repost detector on the same history. The
   two-signal rule is what keeps multi-city openings from reading as reposts.
 
@@ -124,15 +123,18 @@ The committed TSVs are produced by `scripts/export_data.py`, which:
 
 - replaces company names with stable pseudonyms (`co_1a2b3c`),
 - rewrites posting URLs to keep only the ATS vendor's domain and replace the
-  path with the pseudonym plus a URL hash — a tenant subdomain that names the
+  path with the pseudonym plus a URL hash. A tenant subdomain that names the
   employer (`usfoods.wd1.myworkdayjobs.com`, `mayflower.recruitee.com`)
-  collapses to the vendor host, and a company's own careers domain
-  (`careers.nebius.com`) becomes `careers.example`,
+  collapses to the vendor host, a company's own careers domain
+  (`careers.nebius.com`) becomes `careers.example`, and a job board is not an
+  ATS vendor, so it collapses to `careers.example` as well,
 - drops free-text notes entirely.
 
-The vendor is kept because it is an analytic dimension — `extract_ats` reads it
+The vendor is kept because it is an analytic dimension: `extract_ats` reads it
 off the host, and the ATS mix is one of the questions this project answers.
-`scripts/export_data.py --self-check` pins the host mapping.
+`scripts/export_data.py --self-check` pins the host mapping, including the
+job-board case: a board collapses to `careers.example` like any other non-ATS
+source.
 
 The rewrite is deterministic, so a tracker row and its scan-history row still
 hash to the same `job_url_hash` and the join still works. `--no-anonymize`
@@ -142,5 +144,5 @@ exports a local copy as-is; that output must never be committed.
 
 Small sample: 385 postings over ~3 months is enough to demonstrate the
 modelling, not to draw market conclusions. `application_yield` is a diagnostic,
-not a rating — a high ratio on tiny volume is not a good board. The repost
+not a rating: a high ratio on tiny volume is not a good board. The repost
 threshold is a pair of counts, not a fraud detector.
