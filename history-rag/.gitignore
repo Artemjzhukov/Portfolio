@@ -23,3 +23,13 @@ assessment_jobs.db
 scripts/pilot_social_2024_report.md
 /reports/dumps/
 /reports/ingestion_rtf_pilot.md
+# черновые выгрузки, пробы и разовые скрипты разбора корпуса — не часть приложения
+/app_diff.txt
+/conversion_report.json
+/corpus_ingestion_plan.md
+/corpus_inventory.csv
+/corpus_smoke/
+/create_smoke.py
+/phase_a_prep.py
+/research_facts.txt
+/scripts/verify_*.txt
