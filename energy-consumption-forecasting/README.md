@@ -1,6 +1,6 @@
 # ⚡ AEP Energy Consumption Forecasting
 
-![Python](https://img.shields.io/badge/Python-3.9-3776AB?style=flat&logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat&logo=python&logoColor=white)
 ![Sklearn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikit-learn&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat&logo=pandas&logoColor=white)  
 
@@ -20,8 +20,8 @@ The solution leverages feature engineering (lags, rolling windows, cyclic encodi
 
 ### 1. Feature Engineering
 Time-series models require robust features to capture patterns:
-* **Lag Features:** Added `lag_1h` and `lag_24h` to capture autocorrelation.
-* **Rolling Statistics:** Calculated 24-hour and 7-day rolling means to smooth volatility.
+* **Lag Features:** Added `lag 1h` and `lag 24h` to capture autocorrelation (column names carry a space, matching the notebook).
+* **Rolling Statistics:** Calculated 24-hour and 7-day rolling means to smooth volatility (`mean 24h`, `mean 7d`).
 * **Cyclic Encoding:** Transformed `hour`, `day`, `month`, and `weekday` into Sine/Cosine pairs to preserve temporal continuity (e.g., 23:00 is close to 00:00).
 
 ### 2. Modeling

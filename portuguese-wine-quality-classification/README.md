@@ -21,9 +21,9 @@ Therefore, **F1-score** (which controls the balance of Precision and Recall in t
 and **PR-AUC** (which shows the stability of the model when an important class is selected and works more reliably than Accuracy on unbalanced data)  
 are chosen to evaluate the model.
 
-[Jupyter Notebook](Classification_Portuguese_Wines.ipynb##The-Final)
+[Jupyter Notebook](Classification_Portuguese_Wines.ipynb#the-final)
 
-![Final Results/](Final_results.png)
+![Final Results](Final_results.png)
 
 #### The final Conclusion 
 **The final Ensemble** model proves to be the most robust solution, effectively leveraging the complementary strengths of Gradient Boosting and KNN. 
