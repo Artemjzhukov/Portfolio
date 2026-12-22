@@ -384,6 +384,25 @@ def derive_status(earned: int, max_points: int) -> TaskStatus:
     return "Incorrect"
 
 
+class TaskCriterionResult(BaseModel):
+    """Структурный результат по одному критерию для хранения и отчёта ученику."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    task_number: Union[int, str]
+    criterion_id: str = Field(..., pattern=r"^K\d+$")
+    earned_points: int = Field(..., ge=0)
+    max_points: int = Field(..., ge=0)
+    deduction_reason_ru: str = Field(default="", max_length=2000)
+    factcheck_status: FactCheckStatus = Field(default="not_required")
+
+    @model_validator(mode="after")
+    def _earned_within_max(self) -> "TaskCriterionResult":
+        if self.earned_points > self.max_points:
+            raise ValueError("earned_points не может превышать max_points")
+        return self
+
+
 class AnswerKeyFile(BaseModel):
     """Файл эталонных ответов теста: data/answer_keys/{subject_id}.json."""
 
@@ -520,6 +539,7 @@ class EvaluationRecord(BaseModel):
     max_possible_score: float = Field(..., ge=0)
     percentage: float = Field(..., ge=0.0, le=100.0)
     task_breakdown: list[TaskBreakdown] = Field(default_factory=list)
+    criteria_evaluations: list[TaskCriterionResult] = Field(default_factory=list)
     needs_human_review: bool = False
     evaluated_at: float = Field(default_factory=time.time, ge=0)
 
@@ -539,6 +559,7 @@ class EvaluationRecord(BaseModel):
         *,
         test_name: str | None = None,
         evaluated_at: float | None = None,
+        criteria_evaluations: list[TaskCriterionResult] | None = None,
     ) -> "EvaluationRecord":
         """Единственная точка маппинга AssessmentResult -> строка results."""
         ts = evaluated_at if evaluated_at is not None else time.time()
@@ -553,9 +574,117 @@ class EvaluationRecord(BaseModel):
             max_possible_score=result.max_possible_score,
             percentage=result.percentage,
             task_breakdown=result.task_breakdown,
+            criteria_evaluations=criteria_evaluations or [],
             needs_human_review=result.needs_human_review,
             evaluated_at=ts,
         )
+
+
+class CriterionDiscrepancy(BaseModel):
+    """Расхождение оценки критерия между моделью и репетитором."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    task_number: Union[int, str]
+    criterion_id: str
+    model_earned_points: Optional[int] = None
+    tutor_earned_points: Optional[int] = None
+    delta: int = Field(..., description="Балл репетитора минус балл модели.")
+    model_reason_ru: str = ""
+    tutor_reason_ru: str = ""
+
+
+ReviewStatus = Literal["draft", "approved"]
+
+
+class ReportReview(BaseModel):
+    """Черновик/подтверждённая версия отчёта ученику (report_reviews)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    job_id: str = Field(..., min_length=1)
+    status: ReviewStatus = "draft"
+    model_task_breakdown: list[TaskBreakdown] = Field(default_factory=list)
+    model_criteria_evaluations: list[TaskCriterionResult] = Field(default_factory=list)
+    model_total_score: float = Field(..., ge=0)
+    model_max_possible_score: float = Field(..., ge=0)
+    model_percentage: float = Field(default=0.0, ge=0.0, le=100.0)
+    final_task_breakdown: list[TaskBreakdown] = Field(default_factory=list)
+    final_criteria_evaluations: list[TaskCriterionResult] = Field(default_factory=list)
+    final_total_score: float = Field(..., ge=0)
+    final_max_possible_score: float = Field(..., ge=0)
+    final_percentage: float = Field(default=0.0, ge=0.0, le=100.0)
+    final_comment_ru: str = Field(default="", max_length=4000)
+    version: int = Field(default=1, ge=1)
+    edited_at: Optional[float] = Field(default=None, ge=0)
+    approved_at: Optional[float] = Field(default=None, ge=0)
+
+    @model_validator(mode="after")
+    def _recompute_percentages(self) -> "ReportReview":
+        if self.model_max_possible_score > 0:
+            self.model_percentage = round(
+                self.model_total_score / self.model_max_possible_score * 100, 1
+            )
+        else:
+            self.model_percentage = 0.0
+        if self.final_max_possible_score > 0:
+            self.final_percentage = round(
+                self.final_total_score / self.final_max_possible_score * 100, 1
+            )
+        else:
+            self.final_percentage = 0.0
+        return self
+
+    @classmethod
+    def from_evaluation_record(cls, record: EvaluationRecord) -> "ReportReview":
+        """Создаёт черновик: финальные значения изначально совпадают с моделью."""
+        return cls(
+            job_id=record.job_id,
+            status="draft",
+            model_task_breakdown=record.task_breakdown,
+            model_criteria_evaluations=record.criteria_evaluations,
+            model_total_score=record.total_score,
+            model_max_possible_score=record.max_possible_score,
+            model_percentage=record.percentage,
+            final_task_breakdown=record.task_breakdown,
+            final_criteria_evaluations=record.criteria_evaluations,
+            final_total_score=record.total_score,
+            final_max_possible_score=record.max_possible_score,
+            final_percentage=record.percentage,
+            version=1,
+        )
+
+    def criterion_discrepancies(self) -> list[CriterionDiscrepancy]:
+        """Возвращает только критерии, где балл репетитора отличается от балла модели."""
+        model_map = {
+            (e.task_number, e.criterion_id): e for e in self.model_criteria_evaluations
+        }
+        tutor_map = {
+            (e.task_number, e.criterion_id): e for e in self.final_criteria_evaluations
+        }
+        ordered_keys = list(model_map)
+        ordered_keys.extend(key for key in tutor_map if key not in model_map)
+
+        result: list[CriterionDiscrepancy] = []
+        for key in ordered_keys:
+            model_item = model_map.get(key)
+            tutor_item = tutor_map.get(key)
+            model_points = model_item.earned_points if model_item is not None else None
+            tutor_points = tutor_item.earned_points if tutor_item is not None else None
+            if model_points == tutor_points:
+                continue
+            result.append(
+                CriterionDiscrepancy(
+                    task_number=key[0],
+                    criterion_id=key[1],
+                    model_earned_points=model_points,
+                    tutor_earned_points=tutor_points,
+                    delta=(tutor_points or 0) - (model_points or 0),
+                    model_reason_ru=model_item.deduction_reason_ru if model_item else "",
+                    tutor_reason_ru=tutor_item.deduction_reason_ru if tutor_item else "",
+                )
+            )
+        return result
 
 
 class DashboardTestItem(BaseModel):

@@ -343,8 +343,8 @@ async def _start_task(conn, st, monkeypatch, transcript):
     db.upsert_student(conn, 42, status="active", level="B2")
     import english_tutor.handlers.voice as voice_mod
 
-    async def fake_transcribe(message, bot, llm):
-        return transcript
+    async def fake_transcribe(message, bot, llm, **kwargs):
+        return transcript, "en"
 
     monkeypatch.setattr(voice_mod, "save_and_transcribe", fake_transcribe)
     st.state = lessons_h.LessonSession.voice_task
@@ -413,7 +413,7 @@ async def test_lesson_voice_task_blocks_when_whisper_quota_is_gone(conn, monkeyp
     _set_quota(conn, limits.DAILY_LLM_LIMIT)
     calls = {"n": 0}
 
-    async def fake_transcribe(message, bot, llm):
+    async def fake_transcribe(message, bot, llm, **kwargs):
         calls["n"] += 1
         return "I go to the gym yesterday"
 

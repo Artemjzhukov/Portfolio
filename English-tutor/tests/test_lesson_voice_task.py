@@ -61,8 +61,8 @@ async def test_voice_task_success(conn, st, monkeypatch):
     db.upsert_student(conn, 42, status="active", level="A2")
     import english_tutor.handlers.voice as voice_mod
 
-    async def fake_transcribe(message, bot, llm):
-        return "hello world"
+    async def fake_transcribe(message, bot, llm, **kwargs):
+        return "hello world", "en"
 
     monkeypatch.setattr(voice_mod, "save_and_transcribe", fake_transcribe)
     st.state = lessons_h.LessonSession.voice_task
@@ -84,7 +84,7 @@ async def test_voice_task_whisper_error(conn, st, monkeypatch):
     db.upsert_student(conn, 42, status="active", level="A2")
     import english_tutor.handlers.voice as voice_mod
 
-    async def boom(message, bot, llm):
+    async def boom(message, bot, llm, **kwargs):
         raise RuntimeError("whisper fail")
 
     monkeypatch.setattr(voice_mod, "save_and_transcribe", boom)
@@ -106,8 +106,8 @@ async def test_voice_task_empty_transcript(conn, st, monkeypatch):
     db.upsert_student(conn, 42, status="active", level="A2")
     import english_tutor.handlers.voice as voice_mod
 
-    async def empty(message, bot, llm):
-        return "   "
+    async def empty(message, bot, llm, **kwargs):
+        return "   ", "en"
 
     monkeypatch.setattr(voice_mod, "save_and_transcribe", empty)
     st.state = lessons_h.LessonSession.voice_task
@@ -145,7 +145,7 @@ async def test_voice_task_retry_then_success(conn, st, monkeypatch):
 
     calls = {"n": 0}
 
-    async def flaky(message, bot, llm):
+    async def flaky(message, bot, llm, **kwargs):
         calls["n"] += 1
         if calls["n"] == 1:
             raise RuntimeError("fail")

@@ -51,8 +51,30 @@ CREATE TABLE IF NOT EXISTS results (
     max_possible_score REAL NOT NULL,
     percentage REAL NOT NULL,
     task_breakdown_json TEXT NOT NULL DEFAULT '[]',
+    criteria_evaluations_json TEXT NOT NULL DEFAULT '[]',
     needs_human_review INTEGER NOT NULL DEFAULT 0,
     evaluated_at REAL NOT NULL
+)
+"""
+
+_REPORT_REVIEWS_SCHEMA = """
+CREATE TABLE IF NOT EXISTS report_reviews (
+    job_id TEXT PRIMARY KEY,
+    status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'approved')),
+    model_task_breakdown_json TEXT NOT NULL DEFAULT '[]',
+    model_criteria_evaluations_json TEXT NOT NULL DEFAULT '[]',
+    model_total_score REAL NOT NULL,
+    model_max_possible_score REAL NOT NULL,
+    model_percentage REAL NOT NULL,
+    final_task_breakdown_json TEXT NOT NULL DEFAULT '[]',
+    final_criteria_evaluations_json TEXT NOT NULL DEFAULT '[]',
+    final_total_score REAL NOT NULL,
+    final_max_possible_score REAL NOT NULL,
+    final_percentage REAL NOT NULL,
+    final_comment_ru TEXT NOT NULL DEFAULT '',
+    version INTEGER NOT NULL DEFAULT 1,
+    edited_at REAL,
+    approved_at REAL
 )
 """
 
@@ -77,7 +99,24 @@ class JobStore:
         self._conn.row_factory = sqlite3.Row
         self._conn.execute(_SCHEMA)
         self._conn.execute(_RESULTS_SCHEMA)
+        self._migrate_results_schema()
         self._conn.execute(_TOKENS_SCHEMA)
+        self._conn.execute(_REPORT_REVIEWS_SCHEMA)
+        self._conn.commit()
+
+    def _migrate_results_schema(self) -> None:
+        """Идемпотентно добавляет новые колонки results в старую БД.
+
+        Backfill не выполняется: старые строки получают criteria_evaluations=[].
+        """
+        columns = {
+            row[1] for row in self._conn.execute("PRAGMA table_info(results)").fetchall()
+        }
+        if "criteria_evaluations_json" not in columns:
+            self._conn.execute(
+                "ALTER TABLE results ADD COLUMN criteria_evaluations_json "
+                "TEXT NOT NULL DEFAULT '[]'"
+            )
 
     # ------------------------------------------------------------------
 
@@ -158,12 +197,17 @@ class JobStore:
     def save_result(self, record) -> None:
         """Сохраняет/обновляет строку EvaluationRecord по job_id (идемпотентно)."""
         tasks = [m.model_dump(mode="json") for m in record.task_breakdown]
+        criteria = [
+            m.model_dump(mode="json")
+            for m in getattr(record, "criteria_evaluations", [])
+        ]
         with self._lock:
             self._conn.execute(
                 "INSERT INTO results (job_id, student_id, subject_id, submission_type,"
                 " test_name, test_title, total_score, max_possible_score, percentage,"
-                " task_breakdown_json, needs_human_review, evaluated_at)"
-                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+                " task_breakdown_json, criteria_evaluations_json, needs_human_review,"
+                " evaluated_at)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
                 " ON CONFLICT(job_id) DO UPDATE SET"
                 " student_id = excluded.student_id,"
                 " subject_id = excluded.subject_id,"
@@ -174,6 +218,7 @@ class JobStore:
                 " max_possible_score = excluded.max_possible_score,"
                 " percentage = excluded.percentage,"
                 " task_breakdown_json = excluded.task_breakdown_json,"
+                " criteria_evaluations_json = excluded.criteria_evaluations_json,"
                 " needs_human_review = excluded.needs_human_review,"
                 " evaluated_at = excluded.evaluated_at",
                 (
@@ -181,6 +226,7 @@ class JobStore:
                     record.submission_type, record.test_name, record.test_title,
                     record.total_score, record.max_possible_score, record.percentage,
                     json.dumps(tasks, ensure_ascii=False),
+                    json.dumps(criteria, ensure_ascii=False),
                     1 if record.needs_human_review else 0,
                     record.evaluated_at,
                 ),
@@ -212,7 +258,101 @@ class JobStore:
     def _result_to_dict(row) -> dict:
         data = dict(row)
         data["task_breakdown"] = json.loads(data.pop("task_breakdown_json") or "[]")
+        criteria_raw = data.pop("criteria_evaluations_json", "[]")
+        data["criteria_evaluations"] = json.loads(criteria_raw or "[]")
         data["needs_human_review"] = bool(data["needs_human_review"])
+        return data
+
+    # ------------------------------------------------------------------
+    # Черновики и подтверждение отчёта (таблица report_reviews)
+    # ------------------------------------------------------------------
+
+    def save_report_review(self, review) -> None:
+        """Сохраняет/обновляет report_reviews по job_id (идемпотентно)."""
+        from app.schemas import ReportReview
+
+        if isinstance(review, dict):
+            review = ReportReview(**review)
+        serialized = review.model_dump(mode="json")
+        with self._lock:
+            self._conn.execute(
+                "INSERT INTO report_reviews (job_id, status,"
+                " model_task_breakdown_json, model_criteria_evaluations_json,"
+                " model_total_score, model_max_possible_score, model_percentage,"
+                " final_task_breakdown_json, final_criteria_evaluations_json,"
+                " final_total_score, final_max_possible_score, final_percentage,"
+                " final_comment_ru, version, edited_at, approved_at)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+                " ON CONFLICT(job_id) DO UPDATE SET"
+                " status = excluded.status,"
+                " model_task_breakdown_json = excluded.model_task_breakdown_json,"
+                " model_criteria_evaluations_json = excluded.model_criteria_evaluations_json,"
+                " model_total_score = excluded.model_total_score,"
+                " model_max_possible_score = excluded.model_max_possible_score,"
+                " model_percentage = excluded.model_percentage,"
+                " final_task_breakdown_json = excluded.final_task_breakdown_json,"
+                " final_criteria_evaluations_json = excluded.final_criteria_evaluations_json,"
+                " final_total_score = excluded.final_total_score,"
+                " final_max_possible_score = excluded.final_max_possible_score,"
+                " final_percentage = excluded.final_percentage,"
+                " final_comment_ru = excluded.final_comment_ru,"
+                " version = excluded.version,"
+                " edited_at = excluded.edited_at,"
+                " approved_at = excluded.approved_at",
+                (
+                    review.job_id, review.status,
+                    json.dumps(serialized["model_task_breakdown"], ensure_ascii=False),
+                    json.dumps(serialized["model_criteria_evaluations"], ensure_ascii=False),
+                    review.model_total_score, review.model_max_possible_score,
+                    review.model_percentage,
+                    json.dumps(serialized["final_task_breakdown"], ensure_ascii=False),
+                    json.dumps(serialized["final_criteria_evaluations"], ensure_ascii=False),
+                    review.final_total_score, review.final_max_possible_score,
+                    review.final_percentage,
+                    review.final_comment_ru, review.version,
+                    review.edited_at, review.approved_at,
+                ),
+            )
+            self._conn.commit()
+        logger.info(
+            "job=%s report review saved: status=%s version=%s",
+            review.job_id, review.status, review.version,
+        )
+
+    def get_report_review(self, job_id: str) -> Optional[dict]:
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT * FROM report_reviews WHERE job_id = ?", (job_id,)
+            ).fetchone()
+            return self._review_to_dict(row) if row else None
+
+    def get_or_create_report_review(self, job_id: str) -> Optional[dict]:
+        """Возвращает отчёт; для старой записи без строки review создаёт черновик.
+
+        Ленивое создание не является backfill миграции: старые criteria остаются [].
+        """
+        existing = self.get_report_review(job_id)
+        if existing is not None:
+            return existing
+        record_data = self.get_result_record(job_id)
+        if record_data is None:
+            return None
+        from app.schemas import EvaluationRecord, ReportReview
+
+        record = EvaluationRecord(**record_data)
+        self.save_report_review(ReportReview.from_evaluation_record(record))
+        return self.get_report_review(job_id)
+
+    @staticmethod
+    def _review_to_dict(row) -> dict:
+        data = dict(row)
+        for column, field in (
+            ("model_task_breakdown_json", "model_task_breakdown"),
+            ("model_criteria_evaluations_json", "model_criteria_evaluations"),
+            ("final_task_breakdown_json", "final_task_breakdown"),
+            ("final_criteria_evaluations_json", "final_criteria_evaluations"),
+        ):
+            data[field] = json.loads(data.pop(column, "[]") or "[]")
         return data
 
     # ------------------------------------------------------------------

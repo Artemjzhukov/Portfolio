@@ -239,7 +239,33 @@ async def lesson_flow(message, state: FSMContext, conn, llm):
         else:
             await message.answer("Ответь текстом или голосом 🎤")
             return
-    exercise = data["lesson"]["exercises"][data["ex_idx"]]
+
+    # ---- Bounds guard for exercise indexing (Stage 4G.2 defensive fix) -
+    lesson_exercises = data.get("lesson", {}).get("exercises", [])
+    ex_idx = data.get("ex_idx")
+    if not isinstance(ex_idx, int) or isinstance(ex_idx, bool):
+        await message.answer(
+            "Внутренняя ошибка индекса упражнения. "
+            "Начните новый урок командой /lessons."
+        )
+        return
+    if ex_idx < 0 or ex_idx >= len(lesson_exercises):
+        await message.answer(
+            "Внутренняя ошибка индекса упражнения. "
+            "Начните новый урок командой /lessons."
+        )
+        return
+        # Index out of range or invalid – do not crash, do not auto-reset,
+        # do not delete session or clear FSM. Inform the student and ask
+        # to start a new lesson / resume from the beginning.
+        await message.answer(
+            "Внутренняя ошибка индекса упражнения. "
+            "Начните новый урок командой /lessons или выберите /drill."
+        )
+        return
+    # --------------------------------------------------------------
+
+    exercise = lesson_exercises[ex_idx]
     ok = exercises.check_answer(exercise, answer_text)
     data["correct"] = data.get("correct", 0) + (1 if ok else 0)
     if ok:
@@ -385,7 +411,9 @@ async def lesson_voice_task(message, state, conn, llm):
     from english_tutor.handlers.voice import save_and_transcribe
     from english_tutor.services import limits
     from english_tutor.services.grammar_feedback import (
+        MAX_CORRECTIONS,
         MIN_TRANSCRIPT_WORDS,
+        STATUS_ANALYZED,
         analyze_grammar,
         format_feedback,
     )
@@ -404,7 +432,7 @@ async def lesson_voice_task(message, state, conn, llm):
         await message.answer("Дневной лимит запросов исчерпан.")
         return
     try:
-        transcript = await save_and_transcribe(message, message.bot, llm)
+        transcript, lang = await save_and_transcribe(message, message.bot, llm, with_language=True)
     except Exception:
         await message.answer("Не удалось распознать. Попробуй ещё раз.")
         return
@@ -412,6 +440,21 @@ async def lesson_voice_task(message, state, conn, llm):
         await message.answer("Не расслышал 🎤 Попробуй ещё раз.")
         return
     await message.answer(f"📝 Расшифровка: {transcript}")
+
+    # Stage 4G.3: language guard.
+    # Whisper detected language determines whether grammar analysis proceeds.
+    # Only English ("en") triggers grammar feedback and corrections persistence.
+    # Missing or non-English language: skip analysis, show transcript, complete lesson.
+    if lang != "en":
+        await message.answer(
+            "Разбор грамматики доступен только для английских ответов. "
+            "Пожалуйста, отвечайте на английском языке."
+        )
+        # Still complete the lesson, but skip grammar analysis and correction persistence
+        await message.answer("Задание завершено. /lessons — новый урок, /drill — говорение.")
+        db.delete_lesson_session(conn, message.from_user.id)
+        await state.clear()
+        return
 
     # Stage 4G.2: grammar feedback is best-effort and never blocks completion.
     # A quota unit is reserved only when the analysis will really call the LLM;
@@ -435,6 +478,24 @@ async def lesson_voice_task(message, state, conn, llm):
         if feedback_text:
             for chunk in split_for_telegram(feedback_text):
                 await message.answer(chunk)
+
+        # Stage 4G.3: persist corrections from spoken answer.
+        # We only write to the existing corrections table with source='speaking'.
+        # No SRS cards are created here — that is deferred to 4G.4 if needed.
+        # Errors during persistence never block task completion.
+        if feedback and feedback.get("status") == STATUS_ANALYZED:
+            try:
+                corrections = feedback.get("corrections") or []
+                for c in corrections[:MAX_CORRECTIONS]:
+                    wrong = c.get("original") or ""
+                    right = c.get("corrected") or ""
+                    hint = c.get("explanation_ru") or ""
+                    if wrong and right:
+                        db.insert_correction(
+                            conn, message.from_user.id, wrong, right, hint, source="speaking"
+                        )
+            except Exception:
+                logger.warning("Failed to persist grammar corrections", exc_info=True)
 
     await message.answer("Задание завершено. /lessons — новый урок, /drill — говорение.")
     db.delete_lesson_session(conn, message.from_user.id)

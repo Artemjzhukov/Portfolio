@@ -260,6 +260,28 @@ def insert_correction(conn, student_id, wrong, right, hint_ru, source="chat"):
     conn.commit()
 
 
+def get_speaking_corrections(
+    conn, tg_id, limit, offset
+):
+    """Get speaking corrections for a student."""
+    cur = conn.execute(
+        "SELECT id, wrong, right, hint_ru, created_at "
+        "FROM corrections WHERE student_id=? AND source='speaking' "
+        "ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?",
+        (tg_id, limit, offset),
+    )
+    return cur.fetchall()
+
+
+def count_speaking_corrections(conn, tg_id):
+    """Count speaking corrections for a student."""
+    cur = conn.execute(
+        "SELECT COUNT(*) FROM corrections WHERE student_id=? AND source='speaking'",
+        (tg_id,),
+    )
+    return cur.fetchone()[0]
+
+
 def record_progress(conn, student_id, lesson_id, status="completed", score=None):
     conn.execute(
         "INSERT INTO lesson_progress (student_id, lesson_id, status, score, completed_at) "
@@ -446,7 +468,6 @@ def delete_active_session(conn, student_id: int):
         (student_id,),
     )
     conn.commit()
-
 
 
 def bump_usage(conn, student_id, day: str | None = None) -> int:
