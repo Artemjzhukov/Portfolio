@@ -1,5 +1,10 @@
 # 50 Startups
 
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat&logo=python&logoColor=white)
+![Sklearn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikit-learn&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat&logo=pandas&logoColor=white)
+
+
 Predict startup profit based on spending patterns and company characteristics.
 Use the predictions to identify potentially high-profit startups.
 

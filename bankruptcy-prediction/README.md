@@ -60,10 +60,10 @@ pip install -r requirements.txt
 
 Open `Bancrupcy_features_selection.ipynb` and run all cells.
 
-Next:
-Grid (scoring='average_precision'  
-      'scale_pos_weight': [5, 10, 20] OR 'auto_class_weights': ['Balanced']  
-      'border_count': [128, 254] ??)  
-CatBoost (eval_metric='PRAUC')  
-Delete iteration=2000
+## Next steps
+- tune CatBoost with `scoring='average_precision'`,  
+- try `scale_pos_weight` [5, 10, 20] or `auto_class_weights='Balanced'`;  
+- compare `border_count` 128 against 254;  
+- score with `eval_metric='PRAUC'`;  
+- drop the `iterations=2000` cap and let `early_stopping_rounds=100` decide.
 

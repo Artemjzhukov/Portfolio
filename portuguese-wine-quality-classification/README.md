@@ -30,7 +30,7 @@ are chosen to evaluate the model.
 It *achieves the highest* overall PR-AUC score (~0.833) and F1-score (~0.714), providing the best trade-off between identifying good wines (Recall) and minimizing false positives (Precision).  
 The confusion matrix confirms it correctly identifies a significant portion of the minority class while maintaining high accuracy on the majority class.    
 This demonstrates the power of ensemble methods in leveraging diverse model predictions to improve overall robustness and accuracy.  
-The final model is ready for deployment, with the Voting Classifier being the recommended choice due to its balanced and strong performance across key metrics for our imbalanced classification task.
+The ensemble is the best-scoring model reported above. The exported prediction file `data/WinePredictionsTest.csv` is produced by the tuned **KNN** model, the single model kept as the baseline for this submission.
 
 However, while the **Ensemble** offers peak performance, the **tuned KNN** model remains a compelling alternative due to its simplicity, lower training costs, and ease of deployment.
 In contrast, the **Ensemble model**, though more performant, requires maintaining multiple models, more memory, and longer inference times. 
@@ -40,12 +40,12 @@ the increased complexity, training time, and economic costs associated with impl
 
 ------------------------------------------------
 
-#### Future steps:   
-deploy with **SHAP** for interpretability, monitor drift on new vintages, or incorporate external factors like _region_ for enhanced accuracy.  
-Compare feature importances - if alcohol, volatile-acidity, sulphates are on top we confirm wine-expert knowledge.  
-re-check calibration plot - business may prefer a well-calibrated prob-0.7 over a 0.9 that is wrong half the time.  
-Probability threshold 0.5 can be moved later to favour precision or recall depending on business cost.  
-GB usually beats RF on tabular data, but watch for over-fit; use **validation_fraction** early-stop
+#### Future steps   
+- deploy with **SHAP** for interpretability, monitor drift on new vintages, or add external factors such as _region_.  
+- compare feature importances: if alcohol, volatile acidity and sulphates sit on top, the model agrees with wine-expert knowledge.  
+- re-check the calibration plot: a well-calibrated 0.7 probability can be worth more than a 0.9 that is wrong half the time.  
+- move the 0.5 probability threshold later, once the business cost of a false positive against a missed good wine is known.  
+- watch for over-fitting when tuning Gradient Boosting: use `validation_fraction` for early stopping.
 
 ------------------------------------------------
 
